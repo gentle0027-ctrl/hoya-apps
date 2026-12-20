@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>로드사이클</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --ink: #111827;
+    --muted: #6b7280;
+    --border: #e2e5ec;
+    --accent: #ff4d1c;
+    --accent-soft: rgba(255, 77, 28, 0.12);
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --hero-bg: #14171f;
+    --hero-ink: #f9fafb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0e14;
+      --surface: #151922;
+      --surface-2: #1e2430;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262d3d;
+      --accent: #ff5c33;
+      --accent-soft: rgba(255, 92, 51, 0.16);
+      --hero-bg: #191f2b;
+      --hero-ink: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .hero-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255, 77, 28, 0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .goal-btn {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 560px) {
+    .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .stat {
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .stat-label { font-size: 11px; color: #9ca3af; margin-bottom: 4px; }
+  .stat-val {
+    font-family: 'JetBrains Mono', 'Barlow Condensed', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .stat-unit { font-size: 12px; color: #9ca3af; margin-left: 3px; font-weight: 500; }
+  .progress-wrap { margin-top: 14px; }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #d1d5db;
+    margin-bottom: 6px;
+  }
+  .bar {
+    height: 8px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #ff8a3d);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .period-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .p-tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.08); padding: 3px; border-radius: 9px; }
+  .p-btn {
+    border: 0; background: transparent; color: #9ca3af; font-size: 11px; font-weight: 700;
+    padding: 4px 8px; border-radius: 7px; cursor: pointer; font-family: inherit;
+  }
+  .p-btn.active { background: var(--accent); color: #fff; }
+  .p-nav { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #e5e7eb; font-weight: 700; }
+  .p-nav button {
+    border: 0; background: rgba(255,255,255,0.12); color: #fff; width: 22px; height: 22px;
+    border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 700; line-height: 1;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .btn {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .ride-item {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  .ride-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ride-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ride-course { font-weight: 700; font-size: 15px; }
+  .ride-date { font-size: 12px; color: var(--muted); }
+  .ride-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .chip {
+    background: var(--surface-2);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .ride-memo { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .ride-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .del-btn {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .maint-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .maint-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .maint-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .maint-name { font-weight: 700; font-size: 14px; }
+  .maint-km { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+  .maint-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .maint-fill { height: 100%; border-radius: 999px; }
+  .maint-actions { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .reset-btn {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .ask-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 4px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .hidden { display: none; }
+
+  /* ── Riduck 피트니스 카드 ── */
+  .riduck {
+    --rd-teal: #0d9488;
+    --rd-teal-soft: rgba(13, 148, 136, 0.14);
+    --rd-pink: #e11d48;
+    --rd-amber: #d97706;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 15px 12px;
+    margin-bottom: 12px;
+  }
+  .riduck::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rd-teal), #22d3ee);
+  }
+  @media (prefers-color-scheme: dark) {
+    .riduck {
+      --rd-teal: #2dd4bf;
+      --rd-teal-soft: rgba(45, 212, 191, 0.16);
+      --rd-pink: #fb7185;
+      --rd-amber: #fbbf24;
+    }
+  }
+  .rd-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .rd-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    color: var(--rd-teal);
+  }
+  .rd-when {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+  .rd-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .rd-k { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .rd-v {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .rd-u {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 2px;
+  }
+  .rd-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .rd-gauges {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px 0 11px;
+  }
+  .rd-g-v {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 1px 0 5px;
+    letter-spacing: -0.02em;
+  }
+  .rd-bar { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .rd-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+  .rd-bar i.fit { background: var(--rd-teal); }
+  .rd-bar i.fat { background: var(--rd-pink); }
+  .rd-bar i.bal { background: var(--rd-amber); }
+  .rd-load {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 8px 11px;
+  }
+  .rd-status { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; min-width: 0; }
+  .rd-status span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rd-load-val {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .rd-load-val span {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .rd-spark { display: flex; align-items: flex-end; gap: 6px; margin-top: 10px; }
+  .rd-spark .col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+  }
+  .rd-spark .num { font-size: 9px; font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+  .rd-spark .sb {
+    width: 100%;
+    max-width: 30px;
+    border-radius: 3px 3px 1px 1px;
+    background: var(--rd-teal-soft);
+    border-top: 2px solid var(--rd-teal);
+  }
+  .rd-spark .col.now .sb { border-top-color: var(--accent); background: var(--accent-soft); }
+  .rd-spark .lbl {
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .rd-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 10px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ── 교류조회 탭 · 정적 링크 그리드 (추가) ── */
+  .tabs { gap: 6px; }
+  .tab { padding: 10px 6px; font-size: 13px; white-space: nowrap; }
+  .static-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .static-links .ride-link {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+    margin-top: 0; padding: 7px 9px; border-radius: 10px; min-width: 0; max-width: 100%; overflow: hidden;
+  }
+  .static-links .ride-link::before {
+    content: attr(data-label); display: block; max-width: 100%;
+    font-size: 11px; font-weight: 600; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .static-links .ride-link.off { display: none; }
+  .soc-sub { font-size: 11px; font-weight: 600; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .soc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .soc-head select { width: auto; max-width: 60%; padding: 8px 10px; font-size: 13px; font-weight: 700; }
+  .soc-sum { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+  .soc-sum .chip { color: var(--ink); }
+  .soc-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .soc-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .soc-row:last-child { border-bottom: 0; }
+  .soc-rank { width: 22px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .soc-rank.top { color: var(--accent); }
+  .soc-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+  .soc-bar { flex: none; width: 84px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .soc-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .soc-cnt { width: 40px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; }
+  .soc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .soc-chip { background: var(--surface-2); border-radius: 8px; padding: 5px 9px; font-size: 12.5px; font-weight: 600; }
+  .soc-more { display: block; width: 100%; margin-top: 8px; padding: 9px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .soc-more.hidden { display: none; }
+  .soc-empty { color: var(--muted); font-size: 13px; }
+  .soc-sort { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .soc-sbtn { border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 12px; padding: 7px 10px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .soc-sbtn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .soc-row2 { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .soc-row2:last-child { border-bottom: 0; }
+  .soc-main { flex: 1; min-width: 0; }
+  .soc-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .soc-cnts { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .soc-cnts b { color: var(--ink); }
+  .soc-main .soc-bar { width: 100%; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="quick-actions">
+  <a class="ask-link" href="https://www.strava.com/athlete/training">스트라바 보기 ↗</a>
+  <a class="ask-link" href="https://riduck.com/dashboard">라이덕 보기 ↗</a>
+  <a class="ask-link" href="prompt:로드사이클 미니앱 기록 봐주고 내일 라이딩 날씨 알려줘">라이딩 날씨 →</a>
+</div>
+
+<section class="riduck" id="riduckCard" hidden aria-label="Riduck 피트니스 지표">
+  <div class="rd-head">
+    <span class="rd-brand">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16c3.2 0 3.2-8 6.5-8S14 16 17 16s3-3.6 3.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      RIDUCK 피트니스
+    </span>
+    <span class="rd-when" id="rdWhen"></span>
+  </div>
+  <div class="rd-top">
+    <div>
+      <div class="rd-k">FTP</div>
+      <div class="rd-v" id="rdFtp">–</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="rd-sub" id="rdTte"></div>
+      <div class="rd-sub" id="rdExtra"></div>
+    </div>
+  </div>
+  <div class="rd-gauges">
+    <div>
+      <div class="rd-k">피트니스</div>
+      <div class="rd-g-v" id="rdFit">–</div>
+      <div class="rd-bar"><i class="fit" id="rdFitBar" style="width:0%"></i></div>
+    </div>
+    <div>
+      <div class="rd-k">피로도</div>
+      <div class="rd-g-v" id="rdFat">–</div>
+      <div class="rd-bar"><i class="fat" id="rdFatBar" style="width:0%"></i></div>
+    </div>
+    <div>
+      <div class="rd-k">밸런스</div>
+      <div class="rd-g-v" id="rdBal">–</div>
+      <div class="rd-bar"><i class="bal" id="rdBalBar" style="width:0%"></i></div>
+    </div>
+  </div>
+  <div class="rd-load">
+    <div class="rd-status"><span id="rdEmoji"></span><span id="rdStatus">–</span></div>
+    <div class="rd-load-val"><b id="rdLoad">–</b><span>Load</span></div>
+  </div>
+  <div class="rd-spark" id="rdSpark"></div>
+  <div class="rd-foot" id="rdFoot"></div>
+</section>
+
+<div class="hero">
+  <div class="hero-top">
+    <span class="hero-badge">ROAD CYCLING LOG</span>
+    <button class="goal-btn" id="toggleGoalBtn">목표 변경</button>
+  </div>
+  <div class="period-bar">
+    <div class="p-tabs" id="periodTabs">
+      <button class="p-btn active" type="button" data-p="all">전체</button>
+      <button class="p-btn" type="button" data-p="week">주별</button>
+      <button class="p-btn" type="button" data-p="month">월별</button>
+      <button class="p-btn" type="button" data-p="year">연별</button>
+    </div>
+    <div class="p-nav" id="periodNav" style="display:none;">
+      <button type="button" id="pPrev">◀</button>
+      <span id="pLabel"></span>
+      <button type="button" id="pNext">▶</button>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-label">총 주행 거리</div><div class="stat-val" id="sumKm">0<span class="stat-unit">km</span></div></div>
+    <div class="stat"><div class="stat-label">라이딩 횟수</div><div class="stat-val" id="sumCount">0<span class="stat-unit">회</span></div></div>
+    <div class="stat"><div class="stat-label">평균 속도</div><div class="stat-val" id="sumAvg">0.0<span class="stat-unit">km/h</span></div></div>
+    <div class="stat"><div class="stat-label">누적 획득고도</div><div class="stat-val" id="sumElev">0<span class="stat-unit">m</span></div></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-head">
+      <span>목표 달성률 (<span id="goalLabel">300</span> km)</span>
+      <span id="goalPct">0%</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="goalBar" style="width:0%"></div></div>
+  </div>
+  <div id="goalEditor" class="hidden" style="margin-top:12px; display:none; gap:8px;">
+    <input type="number" id="goalInput" placeholder="목표 거리 (km)" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);">
+    <button class="goal-btn" id="saveGoalBtn" style="background:var(--accent);white-space:nowrap;">저장</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="rides">라이딩 기록</button>
+  <button class="tab" data-tab="maint">소모품 · 정비</button>
+  <button class="tab" data-tab="social">🤝 교류조회</button>
+</div>
+
+<div id="panel-rides">
+  <div class="card">
+    <h2 class="card-title">새 라이딩 추가</h2>
+    <div class="form-grid">
+      <div><label>날짜</label><input type="date" id="rDate"></div>
+      <div><label>코스명</label><input type="text" id="rCourse" placeholder="예: 한강 팔당 왕복"></div>
+      <div><label>거리 (km)</label><input type="number" step="0.1" id="rDist" placeholder="45.5"></div>
+      <div><label>시간 (분)</label><input type="number" id="rMin" placeholder="95"></div>
+      <div><label>획득고도 (m)</label><input type="number" id="rElev" placeholder="320"></div>
+      <div><label>메모</label><input type="text" id="rMemo" placeholder="컨디션, 바람 등"></div>
+      <div class="full"><label>링크 (선택)</label><input type="url" id="rUrl" placeholder="https://www.strava.com/activities/..."></div>
+      <div class="full"><button class="btn" id="addRideBtn">기록 저장</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">주행 내역</h2>
+    <div id="customRideList"></div>
+    <div id="rideEmpty" style="color:var(--muted);font-size:13px;display:none;"></div>
+    <div id="rideList">
+<div class="ride-item" data-static-id="strava_21385058599"><div class="ride-top"><span class="ride-course">춥다 (아무생각이없다) Afternoon Ride</span><span><span class="ride-date">2026-12-18</span> <button class="del-btn" onclick="delRide('strava_21385058599')">삭제</button></span></div><div class="ride-metrics"><span class="chip">74.0 km</span><span class="chip">163 분</span><span class="chip">평속 27.2</span><span class="chip">↗ 444 m</span></div><div class="ride-memo">Strava 기록 · 평속 27.3km/h · 가중파워 168W</div><a class="ride-link" href="https://www.strava.com/activities/21385058599">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21305674706"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-12-11</span> <button class="del-btn" onclick="delRide('strava_21305674706')">삭제</button></span></div><div class="ride-metrics"><span class="chip">7.2 km</span><span class="chip">17 분</span><span class="chip">평속 25.3</span><span class="chip">↗ 16 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21305674706">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21305544795"><div class="ride-top"><span class="ride-course">도신사 무정차 Afternoon Ride</span><span><span class="ride-date">2026-12-11</span> <button class="del-btn" onclick="delRide('strava_21305544795')">삭제</button></span></div><div class="ride-metrics"><span class="chip">52.0 km</span><span class="chip">102 분</span><span class="chip">평속 30.6</span><span class="chip">↗ 578 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21305544795">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21245478381"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-12-06</span> <button class="del-btn" onclick="delRide('strava_21245478381')">삭제</button></span></div><div class="ride-metrics"><span class="chip">2.5 km</span><span class="chip">7 분</span><span class="chip">평속 21.4</span><span class="chip">↗ 4 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21245478381">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21245450118"><div class="ride-top"><span class="ride-course">오이도 메가 커피 솔로라이딩</span><span><span class="ride-date">2026-12-06</span> <button class="del-btn" onclick="delRide('strava_21245450118')">삭제</button></span></div><div class="ride-metrics"><span class="chip">41.6 km</span><span class="chip">81 분</span><span class="chip">평속 30.9</span><span class="chip">↗ 104 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21245450118">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21221559554"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-12-04</span> <button class="del-btn" onclick="delRide('strava_21221559554')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.1 km</span><span class="chip">2 분</span><span class="chip">평속 3.3</span><span class="chip">↗ 1 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21221559554">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21201368464"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-12-02</span> <button class="del-btn" onclick="delRide('strava_21201368464')">삭제</button></span></div><div class="ride-metrics"><span class="chip">7.3 km</span><span class="chip">19 분</span><span class="chip">평속 22.9</span><span class="chip">↗ 15 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21201368464">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21201108310"><div class="ride-top"><span class="ride-course">신마사고 솔라 Evening Ride</span><span><span class="ride-date">2026-12-02</span> <button class="del-btn" onclick="delRide('strava_21201108310')">삭제</button></span></div><div class="ride-metrics"><span class="chip">50.0 km</span><span class="chip">96 분</span><span class="chip">평속 31.3</span><span class="chip">↗ 296 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21201108310">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21161621886"><div class="ride-top"><span class="ride-course">한강 겨울옷걸이 미벨라이딩 Lunch Ride</span><span><span class="ride-date">2026-11-29</span> <button class="del-btn" onclick="delRide('strava_21161621886')">삭제</button></span></div><div class="ride-metrics"><span class="chip">45.2 km</span><span class="chip">155 분</span><span class="chip">평속 17.5</span><span class="chip">↗ 138 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21161621886">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21149375036"><div class="ride-top"><span class="ride-course">수화리 타려다 강풍에 복귀 Lunch Ride</span><span><span class="ride-date">2026-11-28</span> <button class="del-btn" onclick="delRide('strava_21149375036')">삭제</button></span></div><div class="ride-metrics"><span class="chip">27.0 km</span><span class="chip">57 분</span><span class="chip">평속 28.4</span><span class="chip">↗ 150 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21149375036">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21140732527"><div class="ride-top"><span class="ride-course">거북섬 찍 Afternoon Ride</span><span><span class="ride-date">2026-11-27</span> <button class="del-btn" onclick="delRide('strava_21140732527')">삭제</button></span></div><div class="ride-metrics"><span class="chip">37.3 km</span><span class="chip">83 분</span><span class="chip">평속 26.9</span><span class="chip">↗ 101 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21140732527">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_21004682465"><div class="ride-top"><span class="ride-course">3tt 솔라운동 (치과타임어택)</span><span><span class="ride-date">2026-11-16</span> <button class="del-btn" onclick="delRide('strava_21004682465')">삭제</button></span></div><div class="ride-metrics"><span class="chip">90.8 km</span><span class="chip">179 분</span><span class="chip">평속 30.4</span><span class="chip">↗ 455 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/21004682465">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20993139805"><div class="ride-top"><span class="ride-course">추워지기전에 안산1바퀴 단풍라이딩 Lunch Ride</span><span><span class="ride-date">2026-11-15</span> <button class="del-btn" onclick="delRide('strava_20993139805')">삭제</button></span></div><div class="ride-metrics"><span class="chip">59.8 km</span><span class="chip">170 분</span><span class="chip">평속 21.1</span><span class="chip">↗ 192 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20993139805">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20972373349"><div class="ride-top"><span class="ride-course">새벽에 비온다더니.. 뜻밖에 빡구 우중라이딩 Evening Ride</span><span><span class="ride-date">2026-11-13</span> <button class="del-btn" onclick="delRide('strava_20972373349')">삭제</button></span></div><div class="ride-metrics"><span class="chip">57.2 km</span><span class="chip">119 분</span><span class="chip">평속 28.8</span><span class="chip">↗ 400 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20972373349">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20904291393"><div class="ride-top"><span class="ride-course">미벨 단풍라이딩 Afternoon Ride</span><span><span class="ride-date">2026-11-08</span> <button class="del-btn" onclick="delRide('strava_20904291393')">삭제</button></span></div><div class="ride-metrics"><span class="chip">32.6 km</span><span class="chip">125 분</span><span class="chip">평속 15.6</span><span class="chip">↗ 109 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20904291393">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20889518913"><div class="ride-top"><span class="ride-course">치과가기전 시화나래 강풍에 추위 ㄷㄷㄷ Morning Ride</span><span><span class="ride-date">2026-11-07</span> <button class="del-btn" onclick="delRide('strava_20889518913')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.4 km</span><span class="chip">109 분</span><span class="chip">평속 28.3</span><span class="chip">↗ 123 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20889518913">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20788524624"><div class="ride-top"><span class="ride-course">Evening Ride</span><span><span class="ride-date">2026-10-30</span> <button class="del-btn" onclick="delRide('strava_20788524624')">삭제</button></span></div><div class="ride-metrics"><span class="chip">7.1 km</span><span class="chip">18 분</span><span class="chip">평속 23.8</span><span class="chip">↗ 13 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20788524624">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20788324774"><div class="ride-top"><span class="ride-course">역궁평 간만에 솔라 Afternoon Ride</span><span><span class="ride-date">2026-10-30</span> <button class="del-btn" onclick="delRide('strava_20788324774')">삭제</button></span></div><div class="ride-metrics"><span class="chip">85.7 km</span><span class="chip">167 분</span><span class="chip">평속 30.8</span><span class="chip">↗ 534 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20788324774">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20720805234"><div class="ride-top"><span class="ride-course">올해가 가기전에 삼막사 (블링이 첫 삼막사 망해암 도전성공)</span><span><span class="ride-date">2026-10-25</span> <button class="del-btn" onclick="delRide('strava_20720805234')">삭제</button></span></div><div class="ride-metrics"><span class="chip">25.4 km</span><span class="chip">109 분</span><span class="chip">평속 14.0</span><span class="chip">↗ 582 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20720805234">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20708184354"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-10-24</span> <button class="del-btn" onclick="delRide('strava_20708184354')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.4 km</span><span class="chip">5 분</span><span class="chip">평속 16.2</span><span class="chip">↗ 5 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20708184354">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20707880648"><div class="ride-top"><span class="ride-course">옷걸이 안양천 아이유Morning Ride</span><span><span class="ride-date">2026-10-24</span> <button class="del-btn" onclick="delRide('strava_20707880648')">삭제</button></span></div><div class="ride-metrics"><span class="chip">88.3 km</span><span class="chip">187 분</span><span class="chip">평속 28.3</span><span class="chip">↗ 214 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20707880648">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20706452094"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-10-24</span> <button class="del-btn" onclick="delRide('strava_20706452094')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.6 km</span><span class="chip">2 분</span><span class="chip">평속 18.0</span><span class="chip">↗ 1 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20706452094">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20660067873"><div class="ride-top"><span class="ride-course">미벨 Evening Ride</span><span><span class="ride-date">2026-10-20</span> <button class="del-btn" onclick="delRide('strava_20660067873')">삭제</button></span></div><div class="ride-metrics"><span class="chip">7.8 km</span><span class="chip">29 분</span><span class="chip">평속 16.2</span><span class="chip">↗ 110 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20660067873">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20648533844"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-10-19</span> <button class="del-btn" onclick="delRide('strava_20648533844')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.6 km</span><span class="chip">14 분</span><span class="chip">평속 24.0</span><span class="chip">↗ 10 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20648533844">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20648533778"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-10-19</span> <button class="del-btn" onclick="delRide('strava_20648533778')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.7 km</span><span class="chip">14 분</span><span class="chip">평속 24.6</span><span class="chip">↗ 9 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20648533778">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20648533543"><div class="ride-top"><span class="ride-course">나의 첫 에어로 S5 테스트 첫주행 Night Ride</span><span><span class="ride-date">2026-10-19</span> <button class="del-btn" onclick="delRide('strava_20648533543')">삭제</button></span></div><div class="ride-metrics"><span class="chip">24.7 km</span><span class="chip">46 분</span><span class="chip">평속 32.3</span><span class="chip">↗ 60 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20648533543">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20537048917"><div class="ride-top"><span class="ride-course">양구 옛길 한반도섬 Morning Ride</span><span><span class="ride-date">2026-10-11</span> <button class="del-btn" onclick="delRide('strava_20537048917')">삭제</button></span></div><div class="ride-metrics"><span class="chip">88.0 km</span><span class="chip">250 분</span><span class="chip">평속 21.1</span><span class="chip">↗ 966 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20537048917">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20522628574"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-10-10</span> <button class="del-btn" onclick="delRide('strava_20522628574')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.1 km</span><span class="chip">5 분</span><span class="chip">평속 13.8</span><span class="chip">↗ 8 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20522628574">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20522335628"><div class="ride-top"><span class="ride-course">팔당 nsr 시마노 신형 체험 Morning Ride</span><span><span class="ride-date">2026-10-10</span> <button class="del-btn" onclick="delRide('strava_20522335628')">삭제</button></span></div><div class="ride-metrics"><span class="chip">71.1 km</span><span class="chip">158 분</span><span class="chip">평속 27.0</span><span class="chip">↗ 237 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20522335628">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20521416315"><div class="ride-top"><span class="ride-course">듀라에이스 테스팅 Morning Ride</span><span><span class="ride-date">2026-10-10</span> <button class="del-btn" onclick="delRide('strava_20521416315')">삭제</button></span></div><div class="ride-metrics"><span class="chip">12.1 km</span><span class="chip">26 분</span><span class="chip">평속 27.9</span><span class="chip">↗ 84 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20521416315">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20519732030"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-10-10</span> <button class="del-btn" onclick="delRide('strava_20519732030')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.6 km</span><span class="chip">2 분</span><span class="chip">평속 19.2</span><span class="chip">↗ 1 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20519732030">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20512180551"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-10-09</span> <button class="del-btn" onclick="delRide('strava_20512180551')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.8 km</span><span class="chip">3 분</span><span class="chip">평속 15.2</span><span class="chip">↗ 1 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20512180551">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20511702240"><div class="ride-top"><span class="ride-course">남사북 자전거구경 Morning Ride</span><span><span class="ride-date">2026-10-09</span> <button class="del-btn" onclick="delRide('strava_20511702240')">삭제</button></span></div><div class="ride-metrics"><span class="chip">90.2 km</span><span class="chip">231 분</span><span class="chip">평속 23.4</span><span class="chip">↗ 701 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20511702240">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20509043953"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-10-09</span> <button class="del-btn" onclick="delRide('strava_20509043953')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.6 km</span><span class="chip">1 분</span><span class="chip">평속 38.4</span><span class="chip">↗ 1 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20509043953">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20442418983"><div class="ride-top"><span class="ride-course">예(산)홍(성)서(천) 힐링 투어 데이딩 Morning Ride</span><span><span class="ride-date">2026-10-04</span> <button class="del-btn" onclick="delRide('strava_20442418983')">삭제</button></span></div><div class="ride-metrics"><span class="chip">91.0 km</span><span class="chip">226 분</span><span class="chip">평속 24.2</span><span class="chip">↗ 807 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20442418983">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20426313428"><div class="ride-top"><span class="ride-course">비봉남양 Morning Ride</span><span><span class="ride-date">2026-10-03</span> <button class="del-btn" onclick="delRide('strava_20426313428')">삭제</button></span></div><div class="ride-metrics"><span class="chip">56.3 km</span><span class="chip">124 분</span><span class="chip">평속 27.2</span><span class="chip">↗ 541 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20426313428">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20344222169"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-09-27</span> <button class="del-btn" onclick="delRide('strava_20344222169')">삭제</button></span></div><div class="ride-metrics"><span class="chip">7.1 km</span><span class="chip">20 분</span><span class="chip">평속 21.2</span><span class="chip">↗ 11 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20344222169">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20344000628"><div class="ride-top"><span class="ride-course">미드궁평 with 희운</span><span><span class="ride-date">2026-09-27</span> <button class="del-btn" onclick="delRide('strava_20344000628')">삭제</button></span></div><div class="ride-metrics"><span class="chip">63.8 km</span><span class="chip">127 분</span><span class="chip">평속 30.1</span><span class="chip">↗ 355 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20344000628">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20333119440"><div class="ride-top"><span class="ride-course">대부도 칼국수 코스모스 메론 Morning Ride</span><span><span class="ride-date">2026-09-26</span> <button class="del-btn" onclick="delRide('strava_20333119440')">삭제</button></span></div><div class="ride-metrics"><span class="chip">81.5 km</span><span class="chip">211 분</span><span class="chip">평속 23.2</span><span class="chip">↗ 295 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20333119440">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20319169780"><div class="ride-top"><span class="ride-course">역궁평 독주 Morning Ride</span><span><span class="ride-date">2026-09-25</span> <button class="del-btn" onclick="delRide('strava_20319169780')">삭제</button></span></div><div class="ride-metrics"><span class="chip">75.0 km</span><span class="chip">140 분</span><span class="chip">평속 32.2</span><span class="chip">↗ 401 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20319169780">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20310691838"><div class="ride-top"><span class="ride-course">오이도 찍턴 Evening Ride</span><span><span class="ride-date">2026-09-24</span> <button class="del-btn" onclick="delRide('strava_20310691838')">삭제</button></span></div><div class="ride-metrics"><span class="chip">43.4 km</span><span class="chip">99 분</span><span class="chip">평속 26.3</span><span class="chip">↗ 73 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20310691838">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20293170397"><div class="ride-top"><span class="ride-course">시화방조제 찍턴 천천히 Afternoon Ride</span><span><span class="ride-date">2026-09-23</span> <button class="del-btn" onclick="delRide('strava_20293170397')">삭제</button></span></div><div class="ride-metrics"><span class="chip">57.5 km</span><span class="chip">118 분</span><span class="chip">평속 29.3</span><span class="chip">↗ 111 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20293170397">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20274737853"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-09-22</span> <button class="del-btn" onclick="delRide('strava_20274737853')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.7 km</span><span class="chip">3 분</span><span class="chip">평속 14.4</span><span class="chip">↗ 23 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20274737853">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20238741210"><div class="ride-top"><span class="ride-course">평택호 1바퀴 미벨 Afternoon Ride</span><span><span class="ride-date">2026-09-19</span> <button class="del-btn" onclick="delRide('strava_20238741210')">삭제</button></span></div><div class="ride-metrics"><span class="chip">40.6 km</span><span class="chip">153 분</span><span class="chip">평속 15.9</span><span class="chip">↗ 127 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20238741210">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20228790840"><div class="ride-top"><span class="ride-course">역궁평 당근라이딩 Evening Ride</span><span><span class="ride-date">2026-09-18</span> <button class="del-btn" onclick="delRide('strava_20228790840')">삭제</button></span></div><div class="ride-metrics"><span class="chip">94.6 km</span><span class="chip">180 분</span><span class="chip">평속 31.5</span><span class="chip">↗ 385 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20228790840">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20178049901"><div class="ride-top"><span class="ride-course">따릉이 Morning Ride</span><span><span class="ride-date">2026-09-15</span> <button class="del-btn" onclick="delRide('strava_20178049901')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.5 km</span><span class="chip">2 분</span><span class="chip">평속 13.5</span><span class="chip">↗ 25 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20178049901">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20153989075"><div class="ride-top"><span class="ride-course">강경 근대오거리 Afternoon Ride</span><span><span class="ride-date">2026-09-13</span> <button class="del-btn" onclick="delRide('strava_20153989075')">삭제</button></span></div><div class="ride-metrics"><span class="chip">2.7 km</span><span class="chip">13 분</span><span class="chip">평속 12.5</span><span class="chip">↗ 4 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20153989075">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20152734647"><div class="ride-top"><span class="ride-course">논산 중급 코스 투어 Morning Ride</span><span><span class="ride-date">2026-09-13</span> <button class="del-btn" onclick="delRide('strava_20152734647')">삭제</button></span></div><div class="ride-metrics"><span class="chip">63.2 km</span><span class="chip">182 분</span><span class="chip">평속 20.8</span><span class="chip">↗ 594 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20152734647">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20149665551"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-09-13</span> <button class="del-btn" onclick="delRide('strava_20149665551')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.8 km</span><span class="chip">4 분</span><span class="chip">평속 11.4</span><span class="chip">↗ 17 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20149665551">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20138345385"><div class="ride-top"><span class="ride-course">Z12 Lunch Ride</span><span><span class="ride-date">2026-09-12</span> <button class="del-btn" onclick="delRide('strava_20138345385')">삭제</button></span></div><div class="ride-metrics"><span class="chip">67.0 km</span><span class="chip">163 분</span><span class="chip">평속 24.7</span><span class="chip">↗ 292 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20138345385">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20125524109"><div class="ride-top"><span class="ride-course">큰궁평 무복 Morning Ride</span><span><span class="ride-date">2026-09-11</span> <button class="del-btn" onclick="delRide('strava_20125524109')">삭제</button></span></div><div class="ride-metrics"><span class="chip">86.9 km</span><span class="chip">174 분</span><span class="chip">평속 30.0</span><span class="chip">↗ 450 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20125524109">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20111544859"><div class="ride-top"><span class="ride-course">안산1바쿠 (오늘도 역풍;) Morning Ride</span><span><span class="ride-date">2026-09-10</span> <button class="del-btn" onclick="delRide('strava_20111544859')">삭제</button></span></div><div class="ride-metrics"><span class="chip">50.8 km</span><span class="chip">92 분</span><span class="chip">평속 33.1</span><span class="chip">↗ 202 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20111544859">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20097544393"><div class="ride-top"><span class="ride-course">큰대부궁평 (와 역풍강풍 뭐야) Morning Ride</span><span><span class="ride-date">2026-09-09</span> <button class="del-btn" onclick="delRide('strava_20097544393')">삭제</button></span></div><div class="ride-metrics"><span class="chip">107.5 km</span><span class="chip">218 분</span><span class="chip">평속 29.6</span><span class="chip">↗ 476 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20097544393">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20087919788"><div class="ride-top"><span class="ride-course">가을밤 삼막사 Evening Ride</span><span><span class="ride-date">2026-09-08</span> <button class="del-btn" onclick="delRide('strava_20087919788')">삭제</button></span></div><div class="ride-metrics"><span class="chip">44.9 km</span><span class="chip">118 분</span><span class="chip">평속 22.8</span><span class="chip">↗ 510 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20087919788">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20084264317"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-09-08</span> <button class="del-btn" onclick="delRide('strava_20084264317')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.2 km</span><span class="chip">6 분</span><span class="chip">평속 11.9</span><span class="chip">↗ 14 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20084264317">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20083928506"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-09-08</span> <button class="del-btn" onclick="delRide('strava_20083928506')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.4 km</span><span class="chip">6 분</span><span class="chip">평속 13.8</span><span class="chip">↗ 25 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20083928506">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20073012724"><div class="ride-top"><span class="ride-course">미벨 1바퀴 Evening Ride</span><span><span class="ride-date">2026-09-07</span> <button class="del-btn" onclick="delRide('strava_20073012724')">삭제</button></span></div><div class="ride-metrics"><span class="chip">30.0 km</span><span class="chip">108 분</span><span class="chip">평속 16.7</span><span class="chip">↗ 62 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20073012724">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20057559165"><div class="ride-top"><span class="ride-course">청시행 버거 먹으러 팔당턴 Morning Ride</span><span><span class="ride-date">2026-09-06</span> <button class="del-btn" onclick="delRide('strava_20057559165')">삭제</button></span></div><div class="ride-metrics"><span class="chip">91.2 km</span><span class="chip">207 분</span><span class="chip">평속 26.4</span><span class="chip">↗ 351 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20057559165">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20040590636"><div class="ride-top"><span class="ride-course">Z1,2 회복라이딩 개코스 Morning Ride</span><span><span class="ride-date">2026-09-05</span> <button class="del-btn" onclick="delRide('strava_20040590636')">삭제</button></span></div><div class="ride-metrics"><span class="chip">60.0 km</span><span class="chip">138 분</span><span class="chip">평속 26.1</span><span class="chip">↗ 392 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20040590636">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20007025767"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-09-03</span> <button class="del-btn" onclick="delRide('strava_20007025767')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.7 km</span><span class="chip">14 분</span><span class="chip">평속 24.3</span><span class="chip">↗ 12 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20007025767">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_20006726181"><div class="ride-top"><span class="ride-course">가을바람 시원 전곡항 독주 Night Ride</span><span><span class="ride-date">2026-09-02</span> <button class="del-btn" onclick="delRide('strava_20006726181')">삭제</button></span></div><div class="ride-metrics"><span class="chip">70.2 km</span><span class="chip">131 분</span><span class="chip">평속 32.1</span><span class="chip">↗ 334 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/20006726181">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19958726469"><div class="ride-top"><span class="ride-course">김제 열차여행 끝 Afternoon Ride</span><span><span class="ride-date">2026-08-30</span> <button class="del-btn" onclick="delRide('strava_19958726469')">삭제</button></span></div><div class="ride-metrics"><span class="chip">9.3 km</span><span class="chip">29 분</span><span class="chip">평속 19.2</span><span class="chip">↗ 55 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19958726469">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19957559812"><div class="ride-top"><span class="ride-course">김제 지평선 투어 Morning Ride</span><span><span class="ride-date">2026-08-30</span> <button class="del-btn" onclick="delRide('strava_19957559812')">삭제</button></span></div><div class="ride-metrics"><span class="chip">55.5 km</span><span class="chip">137 분</span><span class="chip">평속 24.3</span><span class="chip">↗ 206 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19957559812">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19954841840"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-08-30</span> <button class="del-btn" onclick="delRide('strava_19954841840')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.7 km</span><span class="chip">2 분</span><span class="chip">평속 20.4</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19954841840">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19945737920"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-08-29</span> <button class="del-btn" onclick="delRide('strava_19945737920')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.4 km</span><span class="chip">6 분</span><span class="chip">평속 13.9</span><span class="chip">↗ 6 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19945737920">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19944384642"><div class="ride-top"><span class="ride-course">남산 옷걸이 하트 한바퀴 Z234</span><span><span class="ride-date">2026-08-29</span> <button class="del-btn" onclick="delRide('strava_19944384642')">삭제</button></span></div><div class="ride-metrics"><span class="chip">115.3 km</span><span class="chip">250 분</span><span class="chip">평속 27.7</span><span class="chip">↗ 467 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19944384642">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19941720079"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-08-29</span> <button class="del-btn" onclick="delRide('strava_19941720079')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.3 km</span><span class="chip">5 분</span><span class="chip">평속 15.6</span><span class="chip">↗ 5 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19941720079">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19922699459"><div class="ride-top"><span class="ride-course">시화나래 찍턴 Evening Ride</span><span><span class="ride-date">2026-08-27</span> <button class="del-btn" onclick="delRide('strava_19922699459')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.2 km</span><span class="chip">113 분</span><span class="chip">평속 27.2</span><span class="chip">↗ 90 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19922699459">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19844786379"><div class="ride-top"><span class="ride-course">신마사고 z3z4 타임어택 성공:)</span><span><span class="ride-date">2026-08-22</span> <button class="del-btn" onclick="delRide('strava_19844786379')">삭제</button></span></div><div class="ride-metrics"><span class="chip">57.7 km</span><span class="chip">113 분</span><span class="chip">평속 30.6</span><span class="chip">↗ 290 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19844786379">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19823583939"><div class="ride-top"><span class="ride-course">시화나래 찍턴 블링이 첫 말뚝 Evening Ride</span><span><span class="ride-date">2026-08-20</span> <button class="del-btn" onclick="delRide('strava_19823583939')">삭제</button></span></div><div class="ride-metrics"><span class="chip">50.8 km</span><span class="chip">113 분</span><span class="chip">평속 27.0</span><span class="chip">↗ 87 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19823583939">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19761740090"><div class="ride-top"><span class="ride-course">영흥도 미벨샤방 1바퀴 Afternoon Ride</span><span><span class="ride-date">2026-08-16</span> <button class="del-btn" onclick="delRide('strava_19761740090')">삭제</button></span></div><div class="ride-metrics"><span class="chip">24.1 km</span><span class="chip">103 분</span><span class="chip">평속 14.0</span><span class="chip">↗ 299 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19761740090">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19752765261"><div class="ride-top"><span class="ride-course">비온다니까 배곧 빼뱅 솔라 Evening Ride</span><span><span class="ride-date">2026-08-15</span> <button class="del-btn" onclick="delRide('strava_19752765261')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.2 km</span><span class="chip">97 분</span><span class="chip">평속 31.7</span><span class="chip">↗ 85 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19752765261">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19739033844"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-08-14</span> <button class="del-btn" onclick="delRide('strava_19739033844')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.0 km</span><span class="chip">31 분</span><span class="chip">평속 9.8</span><span class="chip">↗ 19 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19739033844">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19736168389"><div class="ride-top"><span class="ride-course">Evening Ride</span><span><span class="ride-date">2026-08-14</span> <button class="del-btn" onclick="delRide('strava_19736168389')">삭제</button></span></div><div class="ride-metrics"><span class="chip">2.4 km</span><span class="chip">13 분</span><span class="chip">평속 11.1</span><span class="chip">↗ 39 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19736168389">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19735632300"><div class="ride-top"><span class="ride-course">미벨타고 볼일보러 Afternoon Ride</span><span><span class="ride-date">2026-08-14</span> <button class="del-btn" onclick="delRide('strava_19735632300')">삭제</button></span></div><div class="ride-metrics"><span class="chip">7.0 km</span><span class="chip">34 분</span><span class="chip">평속 12.3</span><span class="chip">↗ 139 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19735632300">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19734138907"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-08-14</span> <button class="del-btn" onclick="delRide('strava_19734138907')">삭제</button></span></div><div class="ride-metrics"><span class="chip">2.6 km</span><span class="chip">8 분</span><span class="chip">평속 19.5</span><span class="chip">↗ 7 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19734138907">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19733420770"><div class="ride-top"><span class="ride-course">동부7고개 강도조절 연차라이딩 Morning Ride</span><span><span class="ride-date">2026-08-14</span> <button class="del-btn" onclick="delRide('strava_19733420770')">삭제</button></span></div><div class="ride-metrics"><span class="chip">66.5 km</span><span class="chip">181 분</span><span class="chip">평속 22.0</span><span class="chip">↗ 1402 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19733420770">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19717414401"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-08-13</span> <button class="del-btn" onclick="delRide('strava_19717414401')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.7 km</span><span class="chip">14 분</span><span class="chip">평속 24.5</span><span class="chip">↗ 10 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19717414401">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19717219228"><div class="ride-top"><span class="ride-course">아침운동 거북섬 찍턴 Morning Ride</span><span><span class="ride-date">2026-08-13</span> <button class="del-btn" onclick="delRide('strava_19717219228')">삭제</button></span></div><div class="ride-metrics"><span class="chip">25.2 km</span><span class="chip">44 분</span><span class="chip">평속 34.4</span><span class="chip">↗ 52 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19717219228">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19717219149"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-08-13</span> <button class="del-btn" onclick="delRide('strava_19717219149')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.7 km</span><span class="chip">12 분</span><span class="chip">평속 28.2</span><span class="chip">↗ 7 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19717219149">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19702932763"><div class="ride-top"><span class="ride-course">출근전 아침운동 수화리2 깔딱1 Morning Ride</span><span><span class="ride-date">2026-08-12</span> <button class="del-btn" onclick="delRide('strava_19702932763')">삭제</button></span></div><div class="ride-metrics"><span class="chip">45.2 km</span><span class="chip">101 분</span><span class="chip">평속 26.9</span><span class="chip">↗ 259 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19702932763">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19662262568"><div class="ride-top"><span class="ride-course">시화나래 마실 라이딩 Morning Ride</span><span><span class="ride-date">2026-08-09</span> <button class="del-btn" onclick="delRide('strava_19662262568')">삭제</button></span></div><div class="ride-metrics"><span class="chip">50.4 km</span><span class="chip">120 분</span><span class="chip">평속 25.2</span><span class="chip">↗ 112 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19662262568">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19647850515"><div class="ride-top"><span class="ride-course">쑛궁 타임어택 Morning Ride</span><span><span class="ride-date">2026-08-08</span> <button class="del-btn" onclick="delRide('strava_19647850515')">삭제</button></span></div><div class="ride-metrics"><span class="chip">69.2 km</span><span class="chip">153 분</span><span class="chip">평속 27.2</span><span class="chip">↗ 380 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19647850515">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19582723961"><div class="ride-top"><span class="ride-course">거북섬 회복 Evening Ride</span><span><span class="ride-date">2026-08-03</span> <button class="del-btn" onclick="delRide('strava_19582723961')">삭제</button></span></div><div class="ride-metrics"><span class="chip">36.6 km</span><span class="chip">99 분</span><span class="chip">평속 22.2</span><span class="chip">↗ 74 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19582723961">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19563649563"><div class="ride-top"><span class="ride-course">개코스 1년만인가? 더워ㅠ Morning Ride</span><span><span class="ride-date">2026-08-02</span> <button class="del-btn" onclick="delRide('strava_19563649563')">삭제</button></span></div><div class="ride-metrics"><span class="chip">65.5 km</span><span class="chip">156 분</span><span class="chip">평속 25.2</span><span class="chip">↗ 405 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19563649563">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19550408388"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-08-01</span> <button class="del-btn" onclick="delRide('strava_19550408388')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.9 km</span><span class="chip">3 분</span><span class="chip">평속 18.4</span><span class="chip">↗ 5 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19550408388">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19549951690"><div class="ride-top"><span class="ride-course">Z2 정서진 영종 월미도 Morning Ride</span><span><span class="ride-date">2026-08-01</span> <button class="del-btn" onclick="delRide('strava_19549951690')">삭제</button></span></div><div class="ride-metrics"><span class="chip">74.3 km</span><span class="chip">182 분</span><span class="chip">평속 24.5</span><span class="chip">↗ 145 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19549951690">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19527672692"><div class="ride-top"><span class="ride-course">미벨 저녁 Evening Ride</span><span><span class="ride-date">2026-07-30</span> <button class="del-btn" onclick="delRide('strava_19527672692')">삭제</button></span></div><div class="ride-metrics"><span class="chip">4.1 km</span><span class="chip">17 분</span><span class="chip">평속 14.4</span><span class="chip">↗ 39 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19527672692">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19514589629"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-07-29</span> <button class="del-btn" onclick="delRide('strava_19514589629')">삭제</button></span></div><div class="ride-metrics"><span class="chip">9.7 km</span><span class="chip">29 분</span><span class="chip">평속 20.1</span><span class="chip">↗ 16 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19514589629">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19514111123"><div class="ride-top"><span class="ride-course">인터벌 3셋트 Evening Ride</span><span><span class="ride-date">2026-07-29</span> <button class="del-btn" onclick="delRide('strava_19514111123')">삭제</button></span></div><div class="ride-metrics"><span class="chip">32.3 km</span><span class="chip">75 분</span><span class="chip">평속 25.9</span><span class="chip">↗ 166 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19514111123">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19484363852"><div class="ride-top"><span class="ride-course">Z2 리커버리 Evening Ride</span><span><span class="ride-date">2026-07-27</span> <button class="del-btn" onclick="delRide('strava_19484363852')">삭제</button></span></div><div class="ride-metrics"><span class="chip">33.4 km</span><span class="chip">76 분</span><span class="chip">평속 26.3</span><span class="chip">↗ 70 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19484363852">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19465586687"><div class="ride-top"><span class="ride-course">전곡항 솔플 아침운동 Morning Ride</span><span><span class="ride-date">2026-07-26</span> <button class="del-btn" onclick="delRide('strava_19465586687')">삭제</button></span></div><div class="ride-metrics"><span class="chip">64.9 km</span><span class="chip">122 분</span><span class="chip">평속 31.9</span><span class="chip">↗ 334 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19465586687">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19465586450"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-07-26</span> <button class="del-btn" onclick="delRide('strava_19465586450')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.7 km</span><span class="chip">16 분</span><span class="chip">평속 21.2</span><span class="chip">↗ 9 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19465586450">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19464347488"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-07-26</span> <button class="del-btn" onclick="delRide('strava_19464347488')">삭제</button></span></div><div class="ride-metrics"><span class="chip">6.8 km</span><span class="chip">15 분</span><span class="chip">평속 27.3</span><span class="chip">↗ 9 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19464347488">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19452653780"><div class="ride-top"><span class="ride-course">윤블링이랑 숏궁 Morning Ride</span><span><span class="ride-date">2026-07-25</span> <button class="del-btn" onclick="delRide('strava_19452653780')">삭제</button></span></div><div class="ride-metrics"><span class="chip">68.7 km</span><span class="chip">158 분</span><span class="chip">평속 26.1</span><span class="chip">↗ 395 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19452653780">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19371141001"><div class="ride-top"><span class="ride-course">에스웍 샤방 신고식Morning Ride</span><span><span class="ride-date">2026-07-19</span> <button class="del-btn" onclick="delRide('strava_19371141001')">삭제</button></span></div><div class="ride-metrics"><span class="chip">53.9 km</span><span class="chip">122 분</span><span class="chip">평속 26.5</span><span class="chip">↗ 112 m</span></div><div class="ride-memo">Strava 기록</div><a class="ride-link" href="https://www.strava.com/activities/19371141001">스트라바에서 보기 ↗</a></div>
+<div class="ride-item" data-static-id="strava_19360209767"><div class="ride-top"><span class="ride-course">더워서 코스변경 즉흥 라이딩 Afternoon Ride</span><span><span class="ride-date">2026-07-18</span> <button class="del-btn" onclick="delRide('strava_19360209767')">삭제</button></span></div><div class="ride-metrics"><span class="chip">37.6 km</span><span class="chip">90 분</span><span class="chip">평속 25.1</span><span class="chip">↗ 299 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19337839976"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-07-16</span> <button class="del-btn" onclick="delRide('strava_19337839976')">삭제</button></span></div><div class="ride-metrics"><span class="chip">2.1 km</span><span class="chip">7 분</span><span class="chip">평속 18.3</span><span class="chip">↗ 2 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19335899096"><div class="ride-top"><span class="ride-course">TFR 초보라이딩 Evening Ride</span><span><span class="ride-date">2026-07-16</span> <button class="del-btn" onclick="delRide('strava_19335899096')">삭제</button></span></div><div class="ride-metrics"><span class="chip">57.0 km</span><span class="chip">113 분</span><span class="chip">평속 30.3</span><span class="chip">↗ 296 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19276493582"><div class="ride-top"><span class="ride-course">Lunch Ride</span><span><span class="ride-date">2026-07-12</span> <button class="del-btn" onclick="delRide('strava_19276493582')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.4 km</span><span class="chip">6 분</span><span class="chip">평속 13.8</span><span class="chip">↗ 10 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19276281970"><div class="ride-top"><span class="ride-course">연꽃보러( 더워서 지지 ) Morning Ride</span><span><span class="ride-date">2026-07-12</span> <button class="del-btn" onclick="delRide('strava_19276281970')">삭제</button></span></div><div class="ride-metrics"><span class="chip">28.4 km</span><span class="chip">91 분</span><span class="chip">평속 18.7</span><span class="chip">↗ 101 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19262983878"><div class="ride-top"><span class="ride-course">전곡항 아침 라이딩 (튜블 또 펑 ㅠDNF 할뻔) Morning Ride</span><span><span class="ride-date">2026-07-11</span> <button class="del-btn" onclick="delRide('strava_19262983878')">삭제</button></span></div><div class="ride-metrics"><span class="chip">65.2 km</span><span class="chip">130 분</span><span class="chip">평속 30.1</span><span class="chip">↗ 322 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19260928600"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-07-11</span> <button class="del-btn" onclick="delRide('strava_19260928600')">삭제</button></span></div><div class="ride-metrics"><span class="chip">4.2 km</span><span class="chip">9 분</span><span class="chip">평속 27.7</span><span class="chip">↗ 7 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19163696908"><div class="ride-top"><span class="ride-course">거북섬 시흥써머비트 페스티발Evening Ride</span><span><span class="ride-date">2026-07-03</span> <button class="del-btn" onclick="delRide('strava_19163696908')">삭제</button></span></div><div class="ride-metrics"><span class="chip">38.0 km</span><span class="chip">91 분</span><span class="chip">평속 25.0</span><span class="chip">↗ 88 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19093284218"><div class="ride-top"><span class="ride-course">강화도 시계 한바퀴 Morning Ride</span><span><span class="ride-date">2026-06-28</span> <button class="del-btn" onclick="delRide('strava_19093284218')">삭제</button></span></div><div class="ride-metrics"><span class="chip">82.2 km</span><span class="chip">197 분</span><span class="chip">평속 25.0</span><span class="chip">↗ 630 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19082489748"><div class="ride-top"><span class="ride-course">팔당 양수 아이유고개 (고생한 윤재형 🐁 🐁)</span><span><span class="ride-date">2026-06-27</span> <button class="del-btn" onclick="delRide('strava_19082489748')">삭제</button></span></div><div class="ride-metrics"><span class="chip">126.1 km</span><span class="chip">288 분</span><span class="chip">평속 26.3</span><span class="chip">↗ 423 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19077909860"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-06-27</span> <button class="del-btn" onclick="delRide('strava_19077909860')">삭제</button></span></div><div class="ride-metrics"><span class="chip">6.7 km</span><span class="chip">16 분</span><span class="chip">평속 25.0</span><span class="chip">↗ 41 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19072254917"><div class="ride-top"><span class="ride-course">수화리 2.5바퀴 1깔딱 Afternoon Ride</span><span><span class="ride-date">2026-06-26</span> <button class="del-btn" onclick="delRide('strava_19072254917')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.1 km</span><span class="chip">124 분</span><span class="chip">평속 24.7</span><span class="chip">↗ 303 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19049933651"><div class="ride-top"><span class="ride-course">하양 타막 테스트 Night Ride</span><span><span class="ride-date">2026-06-24</span> <button class="del-btn" onclick="delRide('strava_19049933651')">삭제</button></span></div><div class="ride-metrics"><span class="chip">18.3 km</span><span class="chip">45 분</span><span class="chip">평속 24.5</span><span class="chip">↗ 19 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19035674973"><div class="ride-top"><span class="ride-course">도신사 독주 (벌레와의 전쟁 읔 )Evening Ride</span><span><span class="ride-date">2026-06-23</span> <button class="del-btn" onclick="delRide('strava_19035674973')">삭제</button></span></div><div class="ride-metrics"><span class="chip">59.3 km</span><span class="chip">120 분</span><span class="chip">평속 29.7</span><span class="chip">↗ 450 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_19008207453"><div class="ride-top"><span class="ride-course">경주 따릉이 타실라 Evening Ride</span><span><span class="ride-date">2026-06-21</span> <button class="del-btn" onclick="delRide('strava_19008207453')">삭제</button></span></div><div class="ride-metrics"><span class="chip">4.8 km</span><span class="chip">25 분</span><span class="chip">평속 11.6</span><span class="chip">↗ 37 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18957993353"><div class="ride-top"><span class="ride-course">시화방조제 Evening Ride</span><span><span class="ride-date">2026-06-17</span> <button class="del-btn" onclick="delRide('strava_18957993353')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.7 km</span><span class="chip">118 분</span><span class="chip">평속 26.3</span><span class="chip">↗ 115 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18928907736"><div class="ride-top"><span class="ride-course">해양동 한바퀴 Evening Ride</span><span><span class="ride-date">2026-06-15</span> <button class="del-btn" onclick="delRide('strava_18928907736')">삭제</button></span></div><div class="ride-metrics"><span class="chip">19.8 km</span><span class="chip">75 분</span><span class="chip">평속 15.8</span><span class="chip">↗ 100 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18878171603"><div class="ride-top"><span class="ride-course">거북섬 Evening Ride</span><span><span class="ride-date">2026-06-11</span> <button class="del-btn" onclick="delRide('strava_18878171603')">삭제</button></span></div><div class="ride-metrics"><span class="chip">37.2 km</span><span class="chip">88 분</span><span class="chip">평속 25.4</span><span class="chip">↗ 97 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18850770384"><div class="ride-top"><span class="ride-course">뉴아이템 테스트 신고식 성공적 Night Ride</span><span><span class="ride-date">2026-06-09</span> <button class="del-btn" onclick="delRide('strava_18850770384')">삭제</button></span></div><div class="ride-metrics"><span class="chip">22.9 km</span><span class="chip">55 분</span><span class="chip">평속 24.9</span><span class="chip">↗ 27 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18804720183"><div class="ride-top"><span class="ride-course">숏궁 감기회복 라이딩 Lunch Ride</span><span><span class="ride-date">2026-06-06</span> <button class="del-btn" onclick="delRide('strava_18804720183')">삭제</button></span></div><div class="ride-metrics"><span class="chip">69.0 km</span><span class="chip">134 분</span><span class="chip">평속 30.9</span><span class="chip">↗ 399 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18768294142"><div class="ride-top"><span class="ride-course">미벨 거북섬 Afternoon Ride</span><span><span class="ride-date">2026-06-03</span> <button class="del-btn" onclick="delRide('strava_18768294142')">삭제</button></span></div><div class="ride-metrics"><span class="chip">40.0 km</span><span class="chip">137 분</span><span class="chip">평속 17.5</span><span class="chip">↗ 174 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18763522420"><div class="ride-top"><span class="ride-course">3저수지 (어천 덕우 기천) Morning Ride</span><span><span class="ride-date">2026-06-03</span> <button class="del-btn" onclick="delRide('strava_18763522420')">삭제</button></span></div><div class="ride-metrics"><span class="chip">73.0 km</span><span class="chip">148 분</span><span class="chip">평속 29.6</span><span class="chip">↗ 512 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18725009366"><div class="ride-top"><span class="ride-course">안성 맞춤 평택 1바퀴 미벨 Morning Ride</span><span><span class="ride-date">2026-05-31</span> <button class="del-btn" onclick="delRide('strava_18725009366')">삭제</button></span></div><div class="ride-metrics"><span class="chip">74.5 km</span><span class="chip">287 분</span><span class="chip">평속 15.6</span><span class="chip">↗ 422 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18690523108"><div class="ride-top"><span class="ride-course">주중 남산야라 Night Ride</span><span><span class="ride-date">2026-05-28</span> <button class="del-btn" onclick="delRide('strava_18690523108')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.4 km</span><span class="chip">119 분</span><span class="chip">평속 25.9</span><span class="chip">↗ 386 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18687272312"><div class="ride-top"><span class="ride-course">Go to 신길동 Evening Ride</span><span><span class="ride-date">2026-05-28</span> <button class="del-btn" onclick="delRide('strava_18687272312')">삭제</button></span></div><div class="ride-metrics"><span class="chip">6.8 km</span><span class="chip">16 분</span><span class="chip">평속 25.3</span><span class="chip">↗ 45 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18642222634"><div class="ride-top"><span class="ride-course">안산 1바쿠 오랜만 with 희운</span><span><span class="ride-date">2026-05-25</span> <button class="del-btn" onclick="delRide('strava_18642222634')">삭제</button></span></div><div class="ride-metrics"><span class="chip">58.1 km</span><span class="chip">130 분</span><span class="chip">평속 26.8</span><span class="chip">↗ 182 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18642222492"><div class="ride-top"><span class="ride-course">안산 1바쿠 오랜만 :) with 윤희운짱</span><span><span class="ride-date">2026-05-25</span> <button class="del-btn" onclick="delRide('strava_18642222492')">삭제</button></span></div><div class="ride-metrics"><span class="chip">56.9 km</span><span class="chip">128 분</span><span class="chip">평속 26.7</span><span class="chip">↗ 159 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18634875177"><div class="ride-top"><span class="ride-course">반장화+장미축제 한강헬 -3 -</span><span><span class="ride-date">2026-05-24</span> <button class="del-btn" onclick="delRide('strava_18634875177')">삭제</button></span></div><div class="ride-metrics"><span class="chip">78.0 km</span><span class="chip">205 분</span><span class="chip">평속 22.8</span><span class="chip">↗ 239 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18608595693"><div class="ride-top"><span class="ride-course">미벨마실 Night Ride</span><span><span class="ride-date">2026-05-22</span> <button class="del-btn" onclick="delRide('strava_18608595693')">삭제</button></span></div><div class="ride-metrics"><span class="chip">21.0 km</span><span class="chip">77 분</span><span class="chip">평속 16.4</span><span class="chip">↗ 160 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18633450982"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-05-19</span> <button class="del-btn" onclick="delRide('strava_18633450982')">삭제</button></span></div><div class="ride-metrics"><span class="chip">9.6 km</span><span class="chip">25 분</span><span class="chip">평속 22.9</span><span class="chip">↗ 20 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18567494557"><div class="ride-top"><span class="ride-course">수수정리 야라 초보?운동</span><span><span class="ride-date">2026-05-19</span> <button class="del-btn" onclick="delRide('strava_18567494557')">삭제</button></span></div><div class="ride-metrics"><span class="chip">60.7 km</span><span class="chip">109 분</span><span class="chip">평속 33.4</span><span class="chip">↗ 400 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18554829029"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-05-18</span> <button class="del-btn" onclick="delRide('strava_18554829029')">삭제</button></span></div><div class="ride-metrics"><span class="chip">8.1 km</span><span class="chip">32 분</span><span class="chip">평속 15.1</span><span class="chip">↗ 79 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18553359300"><div class="ride-top"><span class="ride-course">Evening Ride</span><span><span class="ride-date">2026-05-18</span> <button class="del-btn" onclick="delRide('strava_18553359300')">삭제</button></span></div><div class="ride-metrics"><span class="chip">3.5 km</span><span class="chip">13 분</span><span class="chip">평속 16.0</span><span class="chip">↗ 19 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18540769117"><div class="ride-top"><span class="ride-course">미벨타고 대부도 Lunch Ride</span><span><span class="ride-date">2026-05-17</span> <button class="del-btn" onclick="delRide('strava_18540769117')">삭제</button></span></div><div class="ride-metrics"><span class="chip">70.8 km</span><span class="chip">237 분</span><span class="chip">평속 17.9</span><span class="chip">↗ 178 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18524787922"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-05-16</span> <button class="del-btn" onclick="delRide('strava_18524787922')">삭제</button></span></div><div class="ride-metrics"><span class="chip">12.7 km</span><span class="chip">35 분</span><span class="chip">평속 21.7</span><span class="chip">↗ 75 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18524784271"><div class="ride-top"><span class="ride-course">궁평항 안막힌 펑크..DnF 할뻔 ㅠMorning Ride</span><span><span class="ride-date">2026-05-16</span> <button class="del-btn" onclick="delRide('strava_18524784271')">삭제</button></span></div><div class="ride-metrics"><span class="chip">61.6 km</span><span class="chip">142 분</span><span class="chip">평속 26.0</span><span class="chip">↗ 562 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18505057645"><div class="ride-top"><span class="ride-course">새옷 수트 입고 오랜만 시화나래 야라 Evening Ride</span><span><span class="ride-date">2026-05-14</span> <button class="del-btn" onclick="delRide('strava_18505057645')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.2 km</span><span class="chip">111 분</span><span class="chip">평속 27.7</span><span class="chip">↗ 126 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18448240980"><div class="ride-top"><span class="ride-course">큰궁평 블링이 100k 첫도전</span><span><span class="ride-date">2026-05-10</span> <button class="del-btn" onclick="delRide('strava_18448240980')">삭제</button></span></div><div class="ride-metrics"><span class="chip">102.4 km</span><span class="chip">252 분</span><span class="chip">평속 24.4</span><span class="chip">↗ 507 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18435014815"><div class="ride-top"><span class="ride-course">EMG 미벨벙 완 Afternoon Ride</span><span><span class="ride-date">2026-05-09</span> <button class="del-btn" onclick="delRide('strava_18435014815')">삭제</button></span></div><div class="ride-metrics"><span class="chip">21.2 km</span><span class="chip">73 분</span><span class="chip">평속 17.4</span><span class="chip">↗ 60 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18431809280"><div class="ride-top"><span class="ride-course">아침운동 수화리 2바쿠 Morning Ride</span><span><span class="ride-date">2026-05-09</span> <button class="del-btn" onclick="delRide('strava_18431809280')">삭제</button></span></div><div class="ride-metrics"><span class="chip">37.1 km</span><span class="chip">88 분</span><span class="chip">평속 25.3</span><span class="chip">↗ 188 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18367577895"><div class="ride-top"><span class="ride-course">미벨 타고 볼일 Lunch Ride</span><span><span class="ride-date">2026-05-04</span> <button class="del-btn" onclick="delRide('strava_18367577895')">삭제</button></span></div><div class="ride-metrics"><span class="chip">3.8 km</span><span class="chip">19 분</span><span class="chip">평속 11.9</span><span class="chip">↗ 33 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18366576562"><div class="ride-top"><span class="ride-course">전곡항 대부 쏠라 (어후 욕풍 ㅡㅡ)</span><span><span class="ride-date">2026-05-04</span> <button class="del-btn" onclick="delRide('strava_18366576562')">삭제</button></span></div><div class="ride-metrics"><span class="chip">65.1 km</span><span class="chip">119 분</span><span class="chip">평속 32.8</span><span class="chip">↗ 369 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18366576450"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-05-04</span> <button class="del-btn" onclick="delRide('strava_18366576450')">삭제</button></span></div><div class="ride-metrics"><span class="chip">5.5 km</span><span class="chip">14 분</span><span class="chip">평속 23.8</span><span class="chip">↗ 19 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18365645621"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-05-04</span> <button class="del-btn" onclick="delRide('strava_18365645621')">삭제</button></span></div><div class="ride-metrics"><span class="chip">6.7 km</span><span class="chip">16 분</span><span class="chip">평속 24.9</span><span class="chip">↗ 11 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18340695784"><div class="ride-top"><span class="ride-course">Lunch Ride</span><span><span class="ride-date">2026-05-02</span> <button class="del-btn" onclick="delRide('strava_18340695784')">삭제</button></span></div><div class="ride-metrics"><span class="chip">7.5 km</span><span class="chip">17 분</span><span class="chip">평속 26.4</span><span class="chip">↗ 18 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18340446147"><div class="ride-top"><span class="ride-course">나홀로 3TT? (백구추격 호러쇼 ㅠ)</span><span><span class="ride-date">2026-05-02</span> <button class="del-btn" onclick="delRide('strava_18340446147')">삭제</button></span></div><div class="ride-metrics"><span class="chip">80.0 km</span><span class="chip">150 분</span><span class="chip">평속 32.0</span><span class="chip">↗ 489 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18306382401"><div class="ride-top"><span class="ride-course">윤재형 물뺑1 랜턴이슈.. Evening Ride</span><span><span class="ride-date">2026-04-29</span> <button class="del-btn" onclick="delRide('strava_18306382401')">삭제</button></span></div><div class="ride-metrics"><span class="chip">46.0 km</span><span class="chip">113 분</span><span class="chip">평속 24.5</span><span class="chip">↗ 269 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18260110680"><div class="ride-top"><span class="ride-course">Lunch Ride</span><span><span class="ride-date">2026-04-26</span> <button class="del-btn" onclick="delRide('strava_18260110680')">삭제</button></span></div><div class="ride-metrics"><span class="chip">3.1 km</span><span class="chip">18 분</span><span class="chip">평속 10.4</span><span class="chip">↗ 39 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18259351079"><div class="ride-top"><span class="ride-course">2026 안산 자전거 축전Morning Ride</span><span><span class="ride-date">2026-04-26</span> <button class="del-btn" onclick="delRide('strava_18259351079')">삭제</button></span></div><div class="ride-metrics"><span class="chip">24.8 km</span><span class="chip">85 분</span><span class="chip">평속 17.5</span><span class="chip">↗ 224 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18258593299"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-04-26</span> <button class="del-btn" onclick="delRide('strava_18258593299')">삭제</button></span></div><div class="ride-metrics"><span class="chip">3.9 km</span><span class="chip">14 분</span><span class="chip">평속 16.8</span><span class="chip">↗ 84 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18246524478"><div class="ride-top"><span class="ride-course">큰궁평 솔라 Morning Ride</span><span><span class="ride-date">2026-04-25</span> <button class="del-btn" onclick="delRide('strava_18246524478')">삭제</button></span></div><div class="ride-metrics"><span class="chip">101.1 km</span><span class="chip">194 분</span><span class="chip">평속 31.3</span><span class="chip">↗ 464 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18212256819"><div class="ride-top"><span class="ride-course">배곧 추어탕 찍턴 Evening Ride</span><span><span class="ride-date">2026-04-22</span> <button class="del-btn" onclick="delRide('strava_18212256819')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.8 km</span><span class="chip">137 분</span><span class="chip">평속 22.7</span><span class="chip">↗ 124 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18167091746"><div class="ride-top"><span class="ride-course">하여하 덥다!! Lunch Ride</span><span><span class="ride-date">2026-04-19</span> <button class="del-btn" onclick="delRide('strava_18167091746')">삭제</button></span></div><div class="ride-metrics"><span class="chip">41.8 km</span><span class="chip">143 분</span><span class="chip">평속 17.5</span><span class="chip">↗ 510 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18152730959"><div class="ride-top"><span class="ride-course">물왕뺑3 (덥고 다리힘은 안들가 후)</span><span><span class="ride-date">2026-04-18</span> <button class="del-btn" onclick="delRide('strava_18152730959')">삭제</button></span></div><div class="ride-metrics"><span class="chip">47.5 km</span><span class="chip">105 분</span><span class="chip">평속 27.1</span><span class="chip">↗ 374 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18141225297"><div class="ride-top"><span class="ride-course">남사북 오랜만 솔라 Morning Ride</span><span><span class="ride-date">2026-04-17</span> <button class="del-btn" onclick="delRide('strava_18141225297')">삭제</button></span></div><div class="ride-metrics"><span class="chip">102.7 km</span><span class="chip">232 분</span><span class="chip">평속 26.6</span><span class="chip">↗ 822 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18118106527"><div class="ride-top"><span class="ride-course">솔라이딩 전곡항 쥐나서 낙오.. ㅠ Evening Ride</span><span><span class="ride-date">2026-04-15</span> <button class="del-btn" onclick="delRide('strava_18118106527')">삭제</button></span></div><div class="ride-metrics"><span class="chip">70.9 km</span><span class="chip">130 분</span><span class="chip">평속 32.7</span><span class="chip">↗ 351 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18118106417"><div class="ride-top"><span class="ride-course">Evening Ride</span><span><span class="ride-date">2026-04-15</span> <button class="del-btn" onclick="delRide('strava_18118106417')">삭제</button></span></div><div class="ride-metrics"><span class="chip">6.7 km</span><span class="chip">16 분</span><span class="chip">평속 25.2</span><span class="chip">↗ 11 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18104771378"><div class="ride-top"><span class="ride-course">오랜만 거북섬 Evening Ride</span><span><span class="ride-date">2026-04-14</span> <button class="del-btn" onclick="delRide('strava_18104771378')">삭제</button></span></div><div class="ride-metrics"><span class="chip">41.5 km</span><span class="chip">119 분</span><span class="chip">평속 20.9</span><span class="chip">↗ 92 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18075093101"><div class="ride-top"><span class="ride-course">덕소 시우리 딸기농장 Lunch Ride</span><span><span class="ride-date">2026-04-12</span> <button class="del-btn" onclick="delRide('strava_18075093101')">삭제</button></span></div><div class="ride-metrics"><span class="chip">54.8 km</span><span class="chip">155 분</span><span class="chip">평속 21.2</span><span class="chip">↗ 352 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18064872916"><div class="ride-top"><span class="ride-course">로또명당찾아 미벨 안산 한바퀴 Afternoon Ride</span><span><span class="ride-date">2026-04-11</span> <button class="del-btn" onclick="delRide('strava_18064872916')">삭제</button></span></div><div class="ride-metrics"><span class="chip">21.9 km</span><span class="chip">90 분</span><span class="chip">평속 14.6</span><span class="chip">↗ 169 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18061115672"><div class="ride-top"><span class="ride-course">블링이 적응라이딩 Morning Ride</span><span><span class="ride-date">2026-04-11</span> <button class="del-btn" onclick="delRide('strava_18061115672')">삭제</button></span></div><div class="ride-metrics"><span class="chip">31.8 km</span><span class="chip">94 분</span><span class="chip">평속 20.3</span><span class="chip">↗ 197 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18027277099"><div class="ride-top"><span class="ride-course">도신사 윤재 형이랑 :] Evening Ride</span><span><span class="ride-date">2026-04-08</span> <button class="del-btn" onclick="delRide('strava_18027277099')">삭제</button></span></div><div class="ride-metrics"><span class="chip">52.3 km</span><span class="chip">117 분</span><span class="chip">평속 26.8</span><span class="chip">↗ 452 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17984245649"><div class="ride-top"><span class="ride-course">호수공원 벚꽃 anding Afternoon Ride</span><span><span class="ride-date">2026-04-05</span> <button class="del-btn" onclick="delRide('strava_17984245649')">삭제</button></span></div><div class="ride-metrics"><span class="chip">8.0 km</span><span class="chip">40 분</span><span class="chip">평속 11.9</span><span class="chip">↗ 74 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17975377499"><div class="ride-top"><span class="ride-course">포켓몬물통 셔틀 Night Ride</span><span><span class="ride-date">2026-04-04</span> <button class="del-btn" onclick="delRide('strava_17975377499')">삭제</button></span></div><div class="ride-metrics"><span class="chip">3.2 km</span><span class="chip">14 분</span><span class="chip">평속 13.7</span><span class="chip">↗ 14 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17962066193"><div class="ride-top"><span class="ride-course">Night Ride</span><span><span class="ride-date">2026-04-03</span> <button class="del-btn" onclick="delRide('strava_17962066193')">삭제</button></span></div><div class="ride-metrics"><span class="chip">6.8 km</span><span class="chip">22 분</span><span class="chip">평속 18.6</span><span class="chip">↗ 22 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17960663252"><div class="ride-top"><span class="ride-course">Evening Ride</span><span><span class="ride-date">2026-04-03</span> <button class="del-btn" onclick="delRide('strava_17960663252')">삭제</button></span></div><div class="ride-metrics"><span class="chip">2.6 km</span><span class="chip">14 분</span><span class="chip">평속 11.3</span><span class="chip">↗ 33 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17949908001"><div class="ride-top"><span class="ride-course">속도계 테스트 겸 Night Ride</span><span><span class="ride-date">2026-04-02</span> <button class="del-btn" onclick="delRide('strava_17949908001')">삭제</button></span></div><div class="ride-metrics"><span class="chip">13.2 km</span><span class="chip">39 분</span><span class="chip">평속 20.3</span><span class="chip">↗ 22 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17883622828"><div class="ride-top"><span class="ride-course">함백산을 찾아서 (중간복귀) Morning Ride</span><span><span class="ride-date">2026-03-28</span> <button class="del-btn" onclick="delRide('strava_17883622828')">삭제</button></span></div><div class="ride-metrics"><span class="chip">61.8 km</span><span class="chip">149 분</span><span class="chip">평속 24.9</span><span class="chip">↗ 634 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17882403001"><div class="ride-top"><span class="ride-course">Morning Ride</span><span><span class="ride-date">2026-03-28</span> <button class="del-btn" onclick="delRide('strava_17882403001')">삭제</button></span></div><div class="ride-metrics"><span class="chip">12.2 km</span><span class="chip">29 분</span><span class="chip">평속 25.3</span><span class="chip">↗ 44 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17874672946"><div class="ride-top"><span class="ride-course">시화나래 찍턴 (로발좋다!) Afternoon Ride</span><span><span class="ride-date">2026-03-27</span> <button class="del-btn" onclick="delRide('strava_17874672946')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.7 km</span><span class="chip">102 분</span><span class="chip">평속 30.4</span><span class="chip">↗ 76 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17827155883"><div class="ride-top"><span class="ride-course">나의 첫 기함휠 래피드 clx2 테스트 잘부탁한다 헿</span><span><span class="ride-date">2026-03-23</span> <button class="del-btn" onclick="delRide('strava_17827155883')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.7 km</span><span class="chip">3 분</span><span class="chip">평속 14.8</span><span class="chip">↗ 1 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17810908706"><div class="ride-top"><span class="ride-course">화성 100 메디오폰도 (큰강아지?) Morning Ride</span><span><span class="ride-date">2026-03-22</span> <button class="del-btn" onclick="delRide('strava_17810908706')">삭제</button></span></div><div class="ride-metrics"><span class="chip">100.5 km</span><span class="chip">222 분</span><span class="chip">평속 27.2</span><span class="chip">↗ 837 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17797985545"><div class="ride-top"><span class="ride-course">YB벙 수화리 3바퀴 Morning Ride</span><span><span class="ride-date">2026-03-21</span> <button class="del-btn" onclick="delRide('strava_17797985545')">삭제</button></span></div><div class="ride-metrics"><span class="chip">51.1 km</span><span class="chip">113 분</span><span class="chip">평속 27.1</span><span class="chip">↗ 254 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18640680375"><div class="ride-top"><span class="ride-course">Lunch Ride</span><span><span class="ride-date">2026-03-15</span> <button class="del-btn" onclick="delRide('strava_18640680375')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.1 km</span><span class="chip">5 분</span><span class="chip">평속 12.7</span><span class="chip">↗ 5 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18640680354"><div class="ride-top"><span class="ride-course">미벨타고 아라뱃길 청라하늘대교 월미도 Afternoon Ride</span><span><span class="ride-date">2026-03-15</span> <button class="del-btn" onclick="delRide('strava_18640680354')">삭제</button></span></div><div class="ride-metrics"><span class="chip">39.7 km</span><span class="chip">168 분</span><span class="chip">평속 14.2</span><span class="chip">↗ 140 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17727588408"><div class="ride-top"><span class="ride-course">김포 ~ 영종 ~ 월미, 인천 미벨 Afternoon Ride</span><span><span class="ride-date">2026-03-15</span> <button class="del-btn" onclick="delRide('strava_17727588408')">삭제</button></span></div><div class="ride-metrics"><span class="chip">39.3 km</span><span class="chip">162 분</span><span class="chip">평속 14.5</span><span class="chip">↗ 131 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17726075790"><div class="ride-top"><span class="ride-course">Lunch Ride</span><span><span class="ride-date">2026-03-15</span> <button class="del-btn" onclick="delRide('strava_17726075790')">삭제</button></span></div><div class="ride-metrics"><span class="chip">1.3 km</span><span class="chip">7 분</span><span class="chip">평속 11.4</span><span class="chip">↗ 8 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17714685576"><div class="ride-top"><span class="ride-course">수화리 5회전 바람..ㅎㄷㄷ Lunch Ride</span><span><span class="ride-date">2026-03-14</span> <button class="del-btn" onclick="delRide('strava_17714685576')">삭제</button></span></div><div class="ride-metrics"><span class="chip">65.1 km</span><span class="chip">141 분</span><span class="chip">평속 27.7</span><span class="chip">↗ 362 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17584094972"><div class="ride-top"><span class="ride-course">첨가본 도신사 솔라 Lunch Ride</span><span><span class="ride-date">2026-03-03</span> <button class="del-btn" onclick="delRide('strava_17584094972')">삭제</button></span></div><div class="ride-metrics"><span class="chip">58.5 km</span><span class="chip">127 분</span><span class="chip">평속 27.6</span><span class="chip">↗ 459 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_18640680655"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-03-02</span> <button class="del-btn" onclick="delRide('strava_18640680655')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.0 km</span><span class="chip">11 분</span><span class="chip">평속 0.0</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_17548953097"><div class="ride-top"><span class="ride-course">26년 첫필드 청라하늘대교 Lunch Ride</span><span><span class="ride-date">2026-02-28</span> <button class="del-btn" onclick="delRide('strava_17548953097')">삭제</button></span></div><div class="ride-metrics"><span class="chip">81.6 km</span><span class="chip">194 분</span><span class="chip">평속 25.2</span><span class="chip">↗ 202 m</span></div><div class="ride-memo">Strava 기록</div></div>
+<div class="ride-item" data-static-id="strava_16919381234"><div class="ride-top"><span class="ride-course">Afternoon Ride</span><span><span class="ride-date">2026-01-03</span> <button class="del-btn" onclick="delRide('strava_16919381234')">삭제</button></span></div><div class="ride-metrics"><span class="chip">0.0 km</span><span class="chip">46 분</span><span class="chip">평속 0.0</span></div><div class="ride-memo">Strava 기록</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 소모품 · 정비 -->
+<div id="panel-maint" class="hidden">
+  <div class="card">
+    <h2 class="card-title">소모품 교체 · 정비 주기</h2>
+    <div id="maintList"></div>
+  </div>
+</div>
+
+<!-- 🤝 교류조회 -->
+<div id="panel-social" class="hidden">
+  <div class="card">
+    <div class="soc-head">
+      <h2 class="card-title" style="margin:0;">🤝 스트라바 교류 조회</h2>
+      <select id="socPeriod" aria-label="조회 기간">
+        <option value="year" selected>2026년 전체</option>
+        <option value="2026-12">2026년 12월</option>
+        <option value="2026-11">2026년 11월</option>
+        <option value="2026-10">2026년 10월</option>
+        <option value="2026-09">2026년 9월</option>
+        <option value="2026-08">2026년 8월</option>
+        <option value="2026-07">2026년 7월</option>
+        <option value="2026-06">2026년 6월</option>
+        <option value="2026-05">2026년 5월</option>
+        <option value="2026-04">2026년 4월</option>
+        <option value="2026-03">2026년 3월</option>
+        <option value="2026-02">2026년 2월</option>
+        <option value="2026-01">2026년 1월</option>
+      </select>
+    </div>
+    <div class="soc-sum" id="socSummary"></div>
+    <div class="soc-note" id="socNote"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">팔로워 교류 순위 <span class="soc-sub" id="socRankSub"></span></h2>
+    <div class="soc-sort" id="socSortBar">
+      <button type="button" class="soc-sbtn active" data-sort="many">교류 많은순</button>
+      <button type="button" class="soc-sbtn" data-sort="few">교류 적은순</button>
+      <button type="button" class="soc-sbtn" data-sort="kudos">따봉순</button>
+      <button type="button" class="soc-sbtn" data-sort="comments">댓글순</button>
+      <button type="button" class="soc-sbtn" data-sort="name">이름순</button>
+    </div>
+    <div id="socRank"></div>
+    <button type="button" class="soc-more hidden" id="socMore"></button>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">따봉 안 눌러준 팔로워 <span class="soc-sub" id="socKZeroSub"></span></h2>
+    <div class="soc-chips" id="socKZero"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">댓글 안 남긴 팔로워 <span class="soc-sub" id="socCZeroSub"></span></h2>
+    <div class="soc-chips" id="socCZero"></div>
+  </div>
+</div>
+
+</div>
+
+<script type="application/json" id="socialData">{"f":[["92608662","Seok Kang (샤방 라이더)"],["119252484","범열 최"],["188925098","Y SY"],["108214014","정지 @"],["160719679","최 준호"],["9416835","김 기진"],["137564561","se jung oh"],["157806046","윤 블링"],["86529235","태현 황"],["23030071","김남윤 ."],["103605302","현경 이"],["138161996","남 상욱"],["670272677","성美 김"],["138548549","정상운 햄찌"],["180060603","Aidana J"],["82694149","[TFR] 변상혁"],["133851713","김현수 [T.O.C]"],["171065775","장 재봉"],["29181629","김 민서"],["95221493","이광일 (JJM, 어리)"],["66328397","[솔라이딩][ATT] 쩡이♡"],["61256842","라미네이트 귀뚜"],["98090252","YooNSiK 수호아빠"],["144324035","윤재 조"],["134211888","bohwa 🎶"],["86357060","꼬마돈까스 권홍"],["100378394","선광 양"],["55426370","YONGJOO AHN"],["10585765","태희 이"],["56607986","임성현 [RED-SCOTT]"],["36575426","Marselino Kim"],["85690248","향남이 형"],["47565605","원규 주"],["39136153","[MIRAL] 둥이아빠"],["2194022","JeonG ZiinN iiL EnhakorE 정지일🚵‍♂️"],["14551707","Changsuk Paek"],["85688350","[솔라이딩/자몽] 에스프레소 김태영"],["41128196","Keonwang(지구인) LEE"],["9867784","속초 탁"],["107334685","태묵 정"],["140949044","내이름은준영 [AERO FACTORY]"],["97506418","기리기리 길"],["3975134","이윤상 이윤상"],["87478530","누리 한"],["18599356","윤현수 [RED-SCOTT]"],["102963260","다정 박"],["85391337","(솔라이딩) 조태희"],["94397422","Hwan Yun"],["43691463","[독불사/솔라이딩] 최영희"],["130764738","z1 LEE"],["148925593","호호 장"],["17501048","[YNRA/솔라이딩] 무무수호"],["133809659","김 은석"],["16288274","심민관 🔱"],["44080533","익성 김"],["59453057","이중길 [RED-SCOTT]"],["76859073","명호  서"],["101102335","자린이 안산"],["4993917","[C.U][쑝쑝] 쑝!"],["63236686","Paul (sun il)"],["70697130","(솔라이딩/AS2030)상민 이"],["109088798","최민우 🐢"],["115343880","수화리 머털이[승환]"],["150275664","하하 캬"],["149902467","수정 채"],["148645364","혜진 박"]],"n":{"92608662":"Seok Kang (샤방 라이더)","119252484":"범열 최","188925098":"Y SY","108214014":"정지 @","160719679":"최 준호","9416835":"김 기진","137564561":"se jung oh","157806046":"윤 블링","86529235":"태현 황","23030071":"김남윤 .","103605302":"현경 이","138161996":"남 상욱","670272677":"성美 김","138548549":"정상운 햄찌","180060603":"Aidana J","82694149":"[TFR] 변상혁","133851713":"김현수 [T.O.C]","171065775":"장 재봉","29181629":"김 민서","95221493":"이광일 (JJM, 어리)","66328397":"[솔라이딩][ATT] 쩡이♡","61256842":"라미네이트 귀뚜","98090252":"YooNSiK 수호아빠","144324035":"윤재 조","134211888":"bohwa 🎶","86357060":"꼬마돈까스 권홍","100378394":"선광 양","55426370":"YONGJOO AHN","10585765":"태희 이","56607986":"임성현 [RED-SCOTT]","36575426":"Marselino Kim","85690248":"향남이 형","47565605":"원규 주","39136153":"[MIRAL] 둥이아빠","2194022":"JeonG ZiinN iiL EnhakorE 정지일🚵‍♂️","14551707":"Changsuk Paek","85688350":"[솔라이딩/자몽] 에스프레소 김태영","41128196":"Keonwang(지구인) LEE","9867784":"속초 탁","107334685":"태묵 정","140949044":"내이름은준영 [AERO FACTORY]","97506418":"기리기리 길","3975134":"이윤상 이윤상","87478530":"누리 한","18599356":"윤현수 [RED-SCOTT]","102963260":"다정 박","85391337":"(솔라이딩) 조태희","94397422":"Hwan Yun","43691463":"[독불사/솔라이딩] 최영희","130764738":"z1 LEE","148925593":"호호 장","17501048":"[YNRA/솔라이딩] 무무수호","133809659":"김 은석","16288274":"심민관 🔱","44080533":"익성 김","59453057":"이중길 [RED-SCOTT]","76859073":"명호 서","101102335":"자린이 안산","4993917":"[C.U][쑝쑝] 쑝!","63236686":"Paul (sun il)","70697130":"(솔라이딩/AS2030)상민 이","109088798":"최민우 🐢","115343880":"수화리 머털이[승환]","150275664":"하하 캬","149902467":"수정 채","148645364":"혜진 박","42038971":"Jin’s Travel 진쓰레블","92922480":"이 유니🌙","77959081":"🚴🏼‍🇪🇸 JJ Mullor 🇪🇸🚴🏼‍","pro:wolfgang_brandl":"Wolfgang Brandl","89665783":"영철(진짱) [Team. 바람소리,육남매]","55748234":"Hae Sung [AtoZ][솔라이딩]"},"x":[["16919381234","2026-01-03",[],[]],["17548953097","2026-02-28",["36575426","44080533","100378394","144324035","171065775","107334685","157806046","130764738","97506418","134211888","92922480"],[]],["18640680655","2026-03-02",[],[]],["17584094972","2026-03-03",["95221493","171065775","44080533","107334685","180060603","134211888","77959081","92922480"],[]],["17714685576","2026-03-14",["144324035","130764738","134211888","94397422","85690248","44080533","180060603","76859073","107334685","17501048","70697130","171065775","100378394","157806046","16288274","92922480"],[]],["17726075790","2026-03-15",["144324035","44080533","157806046","107334685","134211888","171065775"],[]],["17727588408","2026-03-15",["76859073","66328397","144324035","44080533","107334685","180060603","157806046","77959081"],[]],["18640680354","2026-03-15",[],[]],["18640680375","2026-03-15",[],[]],["17797985545","2026-03-21",["180060603","44080533","94397422","670272677","107334685","134211888","138161996","171065775","87478530","70697130","17501048","144324035","92922480","pro:wolfgang_brandl"],[]],["17810908706","2026-03-22",["130764738","76859073","85690248","44080533","180060603","171065775","94397422","134211888","138548549","41128196","144324035","100378394","107334685","138161996","92922480"],[]],["17827155883","2026-03-23",[],[]],["17874672946","2026-03-27",["130764738","97506418","107334685","94397422","670272677","134211888","44080533","144324035","92922480"],["670272677","134211888"]],["17882403001","2026-03-28",["670272677","100378394","44080533","130764738","180060603","107334685","97506418","144324035"],[]],["17883622828","2026-03-28",["85690248","76859073","670272677","134211888","97506418","94397422","41128196","44080533","130764738","180060603","138548549","100378394","144324035","107334685","171065775","92922480"],[]],["17949908001","2026-04-02",["94397422","180060603","44080533","138161996","670272677","134211888","130764738","157806046","107334685","144324035","89665783"],[]],["17960663252","2026-04-03",["130764738","76859073","85690248","670272677","144324035","157806046","107334685"],[]],["17962066193","2026-04-03",["130764738","76859073","138548549","107334685","85690248","670272677","180060603","144324035","157806046","89665783"],[]],["17975377499","2026-04-04",["29181629","103605302","144324035","157806046","670272677","130764738","180060603","85690248","107334685","76859073","92922480","89665783"],[]],["17984245649","2026-04-05",["103605302","44080533","144324035","85690248","134211888","157806046","670272677","138161996","76859073","107334685","97506418","180060603","29181629","92922480","89665783"],["134211888"]],["18027277099","2026-04-08",["29181629","148925593","76859073","138161996","94397422","44080533","180060603","144324035","670272677","107334685","89665783"],[]],["18061115672","2026-04-11",["29181629","103605302","100378394","134211888","94397422","157806046","180060603","76859073","130764738","144324035","138548549","107334685","148925593","70697130","17501048","44080533","89665783"],["157806046","134211888"]],["18064872916","2026-04-11",["29181629","180060603","138161996","130764738","36575426","103605302","76859073","100378394","171065775","44080533","86357060","17501048","70697130","107334685","670272677","157806046","144324035","89665783"],[]],["18075093101","2026-04-12",["29181629","94397422","103605302","41128196","138548549","180060603","138161996","44080533","171065775","107334685","134211888","670272677","130764738","157806046","144324035","89665783"],[]],["18104771378","2026-04-14",["29181629","76859073","23030071","100378394","670272677","44080533","103605302","180060603","138161996","107334685","94397422","144324035","157806046","86357060","55748234","89665783"],[]],["18118106417","2026-04-15",["29181629","157806046","70697130","103605302","44080533","144324035","76859073","130764738","59453057","180060603","670272677","97506418","17501048","107334685","89665783"],[]],["18118106527","2026-04-15",["29181629","100378394","138161996","82694149","94397422","44080533","144324035","76859073","130764738","70697130","180060603","670272677","97506418","87478530","17501048","36575426","107334685","23030071","55748234","89665783"],[]],["18141225297","2026-04-17",["29181629","100378394","66328397","44080533","180060603","76859073","70697130","138161996","86357060","94397422","670272677","107334685","134211888","144324035","89665783","55748234","77959081"],[]],["18152730959","2026-04-18",["29181629","23030071","100378394","97506418","670272677","66328397","138161996","138548549","94397422","157806046","144324035","44080533","180060603","107334685","76859073","59453057","86357060","87478530","55748234"],[]],["18167091746","2026-04-19",["29181629","670272677","138161996","44080533","86357060","171065775","76859073","100378394","17501048","138548549","36575426","107334685","180060603","47565605","97506418","157806046","144324035","55748234"],["157806046"]],["18212256819","2026-04-22",["29181629","103605302","36575426","130764738","94397422","144324035","95221493","44080533","82694149","66328397","180060603","670272677","23030071","107334685","76859073","157806046","55748234"],[]],["18246524478","2026-04-25",["103605302","29181629","157806046","94397422","138161996","130764738","180060603","59453057","144324035","100378394","17501048","134211888","70697130","107334685","87478530","76859073","55748234"],["144324035"]],["18258593299","2026-04-26",["29181629","144324035","157806046","130764738","138161996","76859073","107334685","44080533","670272677","100378394","97506418"],[]],["18259351079","2026-04-26",["103605302","29181629","180060603","157806046","130764738","144324035","70697130","23030071","138161996","76859073","107334685","44080533","86357060","670272677","134211888","100378394","55748234","89665783"],["134211888"]],["18260110680","2026-04-26",["29181629","76859073","670272677","138161996","157806046","130764738","59453057","97506418","144324035","86357060","107334685","44080533","77959081","55748234"],[]],["18306382401","2026-04-29",["100378394","76859073","180060603","157806046","36575426","107334685","97506418","103605302","17501048","130764738","144324035","670272677","55748234","92922480"],[]],["18340446147","2026-05-02",["670272677","144324035","138161996","157806046","180060603","100378394","44080533","107334685","134211888","171065775","23030071","76859073","55748234"],[]],["18340695784","2026-05-02",[],[]],["18365645621","2026-05-04",["157806046","44080533","180060603","29181629","97506418","138161996","76859073","144324035","107334685","55748234"],[]],["18366576450","2026-05-04",[],[]],["18366576562","2026-05-04",["103605302","23030071","44080533","36575426","180060603","157806046","29181629","130764738","171065775","107334685","4993917","97506418","138161996","86357060","76859073","144324035","16288274","55748234"],["144324035"]],["18367577895","2026-05-04",["4993917","138161996","44080533","180060603","157806046","29181629","144324035","107334685","100378394","130764738","171065775","55748234"],[]],["18431809280","2026-05-09",["103605302","180060603","70697130","107334685","130764738","86357060","95221493","44080533","144324035","138161996","100378394","76859073","670272677","171065775","157806046","55748234"],[]],["18435014815","2026-05-09",["103605302","180060603","76859073","138161996","171065775","44080533","97506418","85690248","144324035","29181629","70697130","107334685","130764738","100378394","157806046","134211888","55748234"],[]],["18448240980","2026-05-10",["36575426","103605302","180060603","100378394","29181629","44080533","70697130","76859073","82694149","130764738","144324035","107334685","10585765","94397422","97506418","157806046","138161996","171065775"],[]],["18505057645","2026-05-14",["103605302","100378394","82694149","76859073","180060603","134211888","144324035","670272677","17501048","44080533","36575426","86357060","130764738","138161996","157806046"],["103605302"]],["18524784271","2026-05-16",["97506418","103605302","44080533","85690248","41128196","134211888","36575426","144324035","180060603","100378394","94397422","82694149","171065775","86529235","670272677","87478530","138161996","107334685","17501048","76859073","157806046"],["103605302"]],["18524787922","2026-05-16",[],[]],["18540769117","2026-05-17",["86529235","103605302","4993917","180060603","130764738","171065775","138161996","44080533","670272677","85690248","157806046","144324035","76859073","107334685","97506418","100378394","134211888"],["144324035","4993917","103605302"]],["18553359300","2026-05-18",["66328397","86529235","103605302","157806046","29181629","97506418","85690248","44080533","76859073","107334685","171065775","670272677","144324035"],[]],["18554829029","2026-05-18",["66328397","86529235","103605302","130764738","157806046","29181629","144324035","97506418","85690248","44080533","76859073","107334685","171065775","138161996"],[]],["18567494557","2026-05-19",["670272677","55426370","4993917","103605302","144324035","180060603","70697130","66328397","76859073","171065775","10585765","87478530","138161996","82694149","107334685","23030071","157806046"],["171065775","144324035"]],["18633450982","2026-05-19",["180060603"],[]],["18608595693","2026-05-22",["144324035","138161996","670272677","85690248","70697130","100378394","76859073","107334685","157806046","4993917"],[]],["18634875177","2026-05-24",["29181629","44080533","70697130","144324035","100378394","130764738","76859073","107334685","94397422","180060603","670272677","171065775","157806046","97506418"],[]],["18642222492","2026-05-25",[],[]],["18642222634","2026-05-25",["29181629","138161996","44080533","180060603","670272677","85690248","70697130","36575426","157806046","144324035","138548549","107334685","94397422","76859073","10585765","17501048","100378394","4993917","171065775"],[]],["18687272312","2026-05-28",["157806046","29181629","44080533","144324035","171065775","138161996","97506418","107334685","87478530","36575426","76859073"],[]],["18690523108","2026-05-28",["86529235","85690248","100378394","157806046","180060603","138161996","76859073","29181629","97506418","107334685","87478530","44080533","144324035","171065775"],[]],["18725009366","2026-05-31",["144324035","134211888","55426370","670272677","44080533","36575426","85690248","171065775","76859073","138161996","41128196","94397422","4993917","97506418","107334685","17501048","100378394","180060603","157806046","70697130"],[]],["18763522420","2026-06-03",["44080533","85690248","134211888","670272677","103605302","94397422","171065775","144324035","138161996","86529235","76859073","180060603","100378394","157806046","107334685","41128196","70697130"],["70697130"]],["18768294142","2026-06-03",["180060603","86529235","44080533","130764738","138161996","85690248","76859073","107334685","171065775","157806046","70697130"],[]],["18804720183","2026-06-06",["86529235","180060603","94397422","44080533","670272677","100378394","36575426","157806046","59453057","87478530","107334685","39136153","97506418"],[]],["18850770384","2026-06-09",["103605302","61256842","86529235","138161996","85690248","44080533","180060603","87478530","157806046","171065775"],[]],["18878171603","2026-06-11",["103605302","76859073","86529235","82694149","85690248","180060603","44080533","138161996","157806046"],[]],["18928907736","2026-06-15",["86529235","157806046","36575426","180060603","85690248","76859073","44080533","70697130","94397422","134211888","103605302","171065775","138161996"],[]],["18957993353","2026-06-17",["86529235","94397422","134211888","180060603","171065775","82694149","138161996","10585765","157806046"],[]],["19008207453","2026-06-21",["144324035","55426370","157806046","138161996","23030071","171065775"],[]],["19035674973","2026-06-23",["144324035","180060603","85690248","157806046","171065775","36575426","94397422","87478530","44080533","670272677","97506418","138161996"],[]],["19049933651","2026-06-24",["144324035","134211888","44080533","85690248","97506418","36575426","180060603","70697130","138161996","171065775","157806046"],[]],["19072254917","2026-06-26",["144324035","171065775","36575426","76859073","97506418","85690248","180060603","148925593","100378394","157806046","94397422","138161996"],[]],["19077909860","2026-06-27",[],[]],["19082489748","2026-06-27",["9416835","103605302","47565605","100378394","36575426","180060603","76859073","157806046","144324035","670272677","97506418","171065775","59453057","94397422","138161996","29181629"],[]],["19093284218","2026-06-28",["103605302","44080533","134211888","86529235","670272677","36575426","47565605","41128196","138161996","94397422","171065775","100378394","76859073","157806046"],[]],["19163696908","2026-07-03",["144324035","94397422","76859073","44080533","138161996","171065775","180060603","157806046","29181629"],[]],["19260928600","2026-07-11",["134211888","144324035","107334685","171065775","157806046","9416835"],[]],["19262983878","2026-07-11",["36575426","94397422","138161996","87478530","670272677","29181629","138548549","107334685","97506418","144324035","157806046","180060603","70697130","171065775","17501048","85690248","9416835"],[]],["19276281970","2026-07-12",["76859073","66328397","44080533","107334685","95221493","180060603","41128196","171065775","29181629","94397422","85690248","134211888","138161996","17501048","138548549","9416835"],[]],["19276493582","2026-07-12",[],[]],["19335899096","2026-07-16",["85690248","160719679","107334685","138161996","94397422","56607986","23030071","9416835","171065775","87478530","59453057"],["87478530"]],["19337839976","2026-07-16",[],[]],["19360209767","2026-07-18",["138161996","23030071","107334685","670272677","76859073","85690248","137564561","160719679","17501048","134211888","94397422","157806046","9416835"],[]],["19371141001","2026-07-19",["36575426","171065775","138161996","85690248","76859073","160719679","107334685","180060603","17501048","138548549","94397422","87478530","70697130","157806046","9416835"],[]],["19452653780","2026-07-25",["144324035","180060603","160719679","138161996","87478530","94397422","59453057","670272677","23030071","157806046","85690248","171065775","76859073","29181629"],["157806046"]],["19464347488","2026-07-26",["144324035","138161996","107334685","171065775","157806046","9416835"],[]],["19465586450","2026-07-26",[],[]],["19465586687","2026-07-26",["144324035","138161996","76859073","23030071","134211888","17501048","86529235","107334685","180060603","94397422","171065775","70697130","9416835","157806046"],[]],["19484363852","2026-07-27",["144324035","180060603","76859073","171065775","157806046","107334685","17501048","9416835"],[]],["19514111123","2026-07-29",[],[]],["19514589629","2026-07-29",[],[]],["19527672692","2026-07-30",[],[]],["19549951690","2026-08-01",["29181629","85690248","23030071","107334685","157806046","138161996","94397422","100378394","180060603","134211888","670272677","144324035","9416835","70697130","76859073"],["134211888"]],["19550408388","2026-08-01",[],[]],["19563649563","2026-08-02",["29181629","100378394","76859073","670272677","9416835","138161996","59453057","85690248","16288274","144324035","134211888","160719679","180060603","107334685","94397422","70697130","157806046"],[]],["19582723961","2026-08-03",[],[]],["19647850515","2026-08-08",["4993917","157806046","100378394","180060603","138161996","66328397","160719679","97506418","14551707","70697130","670272677","76859073","134211888","17501048","9416835","107334685"],[]],["19662262568","2026-08-09",["4993917","85690248","138161996","100378394","134211888","23030071","70697130","76859073","171065775","180060603","157806046","16288274","107334685","670272677","9416835"],[]],["19702932763","2026-08-12",["36575426","171065775","180060603","130764738","157806046","100378394","85690248","107334685","70697130","670272677","17501048","160719679","9416835","138161996","76859073"],[]],["21385058599","2026-12-18",["171065775","180060603","134211888","4993917","108214014"],["134211888"]]],"total":178,"collected":99,"m":{"2026-01":[1,1],"2026-02":[1,1],"2026-03":[13,13],"2026-04":[21,21],"2026-05":[24,24],"2026-06":[14,14],"2026-07":[17,17],"2026-08":[7,26],"2026-09":[0,25],"2026-10":[0,20],"2026-11":[0,8],"2026-12":[1,8]},"asOf":"2026-12-19"}</script>
+
+<script>
+(function () {
+  try {
+    document.querySelectorAll('#rideList .ride-item[data-static-id]').forEach(function (el) {
+      var id = el.getAttribute('data-static-id');
+      if (!id || localStorage.getItem('rc_ride_' + id)) return;
+      var q = function (sel) { var n = el.querySelector(sel); return n ? (n.textContent || '').trim() : ''; };
+      var dist = 0, min = 0, elev = 0;
+      el.querySelectorAll('.ride-metrics .chip').forEach(function (c) {
+        var t = (c.textContent || '').trim(), m;
+        if ((m = t.match(/^([\d.]+)\s*km$/))) dist = parseFloat(m[1]) || 0;
+        else if ((m = t.match(/^([\d.]+)\s*분$/))) min = parseFloat(m[1]) || 0;
+        else if ((m = t.match(/↗\s*([\d,]+)\s*m/))) elev = parseFloat(m[1].replace(/,/g, '')) || 0;
+      });
+      var link = el.querySelector('a.ride-link');
+      var rec = { id: id, date: q('.ride-date'), course: q('.ride-course'), dist: dist, min: min, elev: elev, memo: q('.ride-memo'), url: link ? link.href : '' };
+      localStorage.setItem('rc_ride_' + id, JSON.stringify(rec));
+    });
+  } catch (e) {}
+})();
+</script>
+<script>
+const DEFAULT_MAINT = [
+  { id: 'lube', name: '체인 오일 · 왁싱', interval: 250, lastKm: 0 },
+  { id: 'chain', name: '체인 교체 점검', interval: 3000, lastKm: 0 },
+  { id: 'tire', name: '타이어 마모 점검', interval: 4000, lastKm: 0 },
+  { id: 'brake', name: '브레이크 패드', interval: 3500, lastKm: 0 },
+  { id: 'tape', name: '바테이프 교체', interval: 5000, lastKm: 0 }
+];
+
+const $ = id => document.getElementById(id);
+const todayStr = () => new Date().toISOString().slice(0, 10);
+$('rDate').value = todayStr();
+
+function getGoal() {
+  const v = Number(localStorage.getItem('rc_goal_km'));
+  return v > 0 ? v : 300;
+}
+
+function getRides() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('rc_ride_')) {
+      try { out.push(JSON.parse(localStorage.getItem(k))); } catch {}
+    }
+  }
+  return out.sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)));
+}
+
+function getMaint() {
+  return DEFAULT_MAINT.map(m => {
+    const raw = localStorage.getItem('rc_maint_' + m.id);
+    if (raw) {
+      try { return { ...m, ...JSON.parse(raw) }; } catch {}
+    }
+    return m;
+  });
+}
+
+let PERIOD = 'all';
+let P_OFFSET = 0;
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+function ymd(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+
+function getPeriodRange() {
+  if (PERIOD === 'all') return null;
+  const base = new Date();
+  base.setHours(0, 0, 0, 0);
+  if (PERIOD === 'week') {
+    const day = (base.getDay() + 6) % 7;
+    const start = new Date(base);
+    start.setDate(base.getDate() - day + P_OFFSET * 7);
+    const end = new Date(start);
+    end.setDate(start.getDate() + 6);
+    const label = P_OFFSET === 0 ? '이번 주' : `${start.getMonth() + 1}/${start.getDate()}~${end.getMonth() + 1}/${end.getDate()}`;
+    return { start: ymd(start), end: ymd(end), label };
+  }
+  if (PERIOD === 'month') {
+    const start = new Date(base.getFullYear(), base.getMonth() + P_OFFSET, 1);
+    const end = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+    return { start: ymd(start), end: ymd(end), label: `${start.getFullYear()}.${pad2(start.getMonth() + 1)}` };
+  }
+  const yr = base.getFullYear() + P_OFFSET;
+  return { start: `${yr}-01-01`, end: `${yr}-12-31`, label: `${yr}년` };
+}
+
+function renderStaticLinks(rides, allRides) {
+  const wrap = $('staticLinks');
+  if (!wrap) return;
+  const byId = new Map(allRides.map(r => [r.id, r]));
+  const inPeriod = new Set(rides.map(r => r.id));
+  let shown = 0;
+  wrap.querySelectorAll('a.ride-link[data-ride-id]').forEach(a => {
+    const id = a.getAttribute('data-ride-id');
+    const on = inPeriod.has(id);
+    a.classList.toggle('off', !on);
+    if (on) shown++;
+    const r = byId.get(id);
+    if (r) {
+      const d = String(r.date || '').slice(5).replace('-', '/');
+      a.setAttribute('data-label', d + ' · ' + (r.course || '라이딩'));
+      a.setAttribute('title', (r.date || '') + ' ' + (r.course || ''));
+    }
+  });
+  const cnt = $('staticLinksCount');
+  if (cnt) cnt.textContent = shown + '개';
+}
+
+function render() {
+  const allRides = getRides();
+  const range = getPeriodRange();
+  const rides = range ? allRides.filter(r => r.date && r.date >= range.start && r.date <= range.end) : allRides;
+  const nav = $('periodNav');
+  if (range) {
+    nav.style.display = 'flex';
+    $('pLabel').textContent = range.label;
+    $('pNext').disabled = P_OFFSET >= 0;
+    $('pNext').style.opacity = P_OFFSET >= 0 ? '0.35' : '1';
+  } else {
+    nav.style.display = 'none';
+  }
+
+  const totalKmAll = allRides.reduce((s, r) => s + (Number(r.dist) || 0), 0);
+  const totalKm = rides.reduce((s, r) => s + (Number(r.dist) || 0), 0);
+  const totalMin = rides.reduce((s, r) => s + (Number(r.min) || 0), 0);
+  const totalElev = rides.reduce((s, r) => s + (Number(r.elev) || 0), 0);
+  const avgSpd = totalMin > 0 ? (totalKm / (totalMin / 60)) : 0;
+
+  $('sumKm').innerHTML = `${totalKm.toFixed(1)}<span class="stat-unit">km</span>`;
+  $('sumCount').innerHTML = `${rides.length}<span class="stat-unit">회</span>`;
+  $('sumAvg').innerHTML = `${avgSpd.toFixed(1)}<span class="stat-unit">km/h</span>`;
+  $('sumElev').innerHTML = `${Math.round(totalElev)}<span class="stat-unit">m</span>`;
+
+  const goal = getGoal();
+  const pct = Math.min(100, Math.round((totalKm / goal) * 100));
+  $('goalLabel').textContent = goal;
+  $('goalPct').textContent = pct + '%';
+  $('goalBar').style.width = pct + '%';
+
+  const list = $('rideList');
+  const customBox = $('customRideList');
+  const emptyBox = $('rideEmpty');
+  const staticIds = new Set();
+  const inPeriod = new Set(rides.map(r => r.id));
+  list.querySelectorAll('.ride-item[data-static-id]').forEach(el => {
+    const id = el.getAttribute('data-static-id');
+    staticIds.add(id);
+    const show = inPeriod.has(id);
+    el.style.display = show ? '' : 'none';
+  });
+  const customRides = rides.filter(r => !staticIds.has(r.id));
+  if (customBox) {
+    customBox.innerHTML = customRides.map(r => {
+      const spd = r.min > 0 ? (r.dist / (r.min / 60)).toFixed(1) : '-';
+      return `
+        <div class="ride-item" data-item-id="${esc(r.id)}">
+          <div class="ride-top">
+            <span class="ride-course">${esc(r.course || '자유 라이딩')}</span>
+            <span><span class="ride-date">${esc(r.date)}</span> <button class="del-btn" onclick="delRide('${esc(r.id)}')">삭제</button></span>
+          </div>
+          <div class="ride-metrics">
+            <span class="chip">${Number(r.dist).toFixed(1)} km</span>
+            <span class="chip">${r.min || 0} 분</span>
+            <span class="chip">평속 ${spd}</span>
+            ${r.elev ? `<span class="chip">↗ ${r.elev} m</span>` : ''}
+          </div>
+          ${r.memo ? `<div class="ride-memo">${esc(r.memo)}</div>` : ''}
+          ${r.url ? `<div class="ride-memo" style="word-break:break-all;">${esc(r.url)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+  if (emptyBox) {
+    emptyBox.style.display = rides.length ? 'none' : 'block';
+    emptyBox.textContent = range ? range.label + '에 기록이 없어요.' : '아직 기록이 없어요. 첫 라이딩을 남겨보세요!';
+  }
+
+  const maint = getMaint();
+  $('maintList').innerHTML = maint.map(m => {
+    const used = Math.max(0, totalKmAll - (Number(m.lastKm) || 0));
+    const ratio = Math.min(100, Math.round((used / m.interval) * 100));
+    const color = ratio >= 90 ? 'var(--danger)' : ratio >= 70 ? 'var(--warn)' : 'var(--ok)';
+    const remain = Math.max(0, m.interval - used);
+    return `
+      <div class="maint-item">
+        <div class="maint-top">
+          <span class="maint-name">${m.name}</span>
+          <span class="maint-km">${used.toFixed(0)} / ${m.interval} km</span>
+        </div>
+        <div class="maint-bar"><div class="maint-fill" style="width:${ratio}%;background:${color};"></div></div>
+        <div class="maint-actions">
+          <span style="color:var(--muted);">교체까지 약 ${remain.toFixed(0)} km</span>
+          <button class="reset-btn" onclick="resetMaint('${m.id}', ${totalKmAll})">정비 완료</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  renderRiduck();
+}
+
+function rdMetrics() {
+  try { return JSON.parse(localStorage.getItem('rc_riduck_metrics') || 'null'); } catch { return null; }
+}
+
+function rdShortDate(s) {
+  const p = String(s || '').split('-');
+  return p.length === 3 ? `${Number(p[1])}/${Number(p[2])}` : String(s || '');
+}
+
+function renderRiduck() {
+  const card = $('riduckCard');
+  if (!card) return;
+  const m = rdMetrics();
+  if (!m || m.ftpW === undefined || m.ftpW === null) { card.hidden = true; return; }
+  card.hidden = false;
+
+  const num = v => (v === null || v === undefined || v === '' || isNaN(Number(v)) ? null : Number(v));
+  const pct = v => Math.min(100, Math.max(0, Math.round(v)));
+
+  $('rdWhen').textContent = m.asOf ? rdShortDate(m.asOf) + ' 기준' : '';
+  $('rdFtp').innerHTML = `${num(m.ftpW)}<span class="rd-u">W</span>`;
+  $('rdTte').textContent = num(m.tteMin) !== null ? `TTE ${num(m.tteMin)}분` : '';
+
+  const extra = [];
+  if (num(m.vo2max) !== null) extra.push(`VO₂max ${num(m.vo2max)}`);
+  if (num(m.hrmax) !== null) extra.push(`HRmax ${num(m.hrmax)}`);
+  $('rdExtra').textContent = extra.join(' · ');
+
+  const fit = num(m.fitness), fat = num(m.fatigue), bal = num(m.balance);
+  $('rdFit').textContent = fit === null ? '–' : fit;
+  $('rdFat').textContent = fat === null ? '–' : fat;
+  $('rdBal').textContent = bal === null ? '–' : (bal > 0 ? '+' + bal : String(bal));
+  if (fit !== null) $('rdFitBar').style.width = pct(fit / 60 * 100) + '%';
+  if (fat !== null) $('rdFatBar').style.width = pct(fat / 60 * 100) + '%';
+  if (bal !== null) $('rdBalBar').style.width = pct((bal + 30) / 60 * 100) + '%';
+
+  $('rdEmoji').textContent = m.shortTermEmoji || '';
+  $('rdStatus').textContent = m.shortTermLoad || '상태 정보 없음';
+  $('rdLoad').textContent = num(m.weeklyLoad) !== null ? num(m.weeklyLoad) : '–';
+
+  const hist = Array.isArray(m.loadHistory) ? m.loadHistory : [];
+  if (hist.length) {
+    const maxV = Math.max(100, ...hist.map(h => Number(h.load) || 0));
+    $('rdSpark').innerHTML = hist.map((h, i) => {
+      const v = Number(h.load) || 0;
+      const hpx = Math.max(3, Math.round(v / maxV * 30));
+      const cls = i === hist.length - 1 ? ' now' : '';
+      return `<div class="col${cls}"><div class="num">${v}</div><div class="sb" style="height:${hpx}px"></div><div class="lbl">${esc(h.w || '')}</div></div>`;
+    }).join('');
+  } else {
+    $('rdSpark').innerHTML = '';
+  }
+
+  const last = m.lastActivity || {};
+  const left = m.longTermLoad ? `장기 부하 ${esc(m.longTermLoad)}` : '';
+  const right = last.date
+    ? `최근 ${esc(rdShortDate(last.date))} · Load ${num(last.load) !== null ? num(last.load) : '–'}`
+    : '';
+  $('rdFoot').innerHTML = `${left ? `<span>${left}</span>` : ''}${right ? `<span>${right}</span>` : ''}`;
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+window.delRide = id => {
+  localStorage.removeItem('rc_ride_' + id);
+  render();
+};
+
+window.resetMaint = (id, curKm) => {
+  localStorage.setItem('rc_maint_' + id, JSON.stringify({ lastKm: curKm, updatedAt: todayStr() }));
+  render();
+};
+
+$('addRideBtn').onclick = () => {
+  const dist = parseFloat($('rDist').value);
+  const min = parseInt($('rMin').value, 10) || 0;
+  if (!(dist > 0)) return;
+  const id = String(Date.now());
+  const item = {
+    id,
+    date: $('rDate').value || todayStr(),
+    course: $('rCourse').value.trim(),
+    dist,
+    min,
+    elev: parseInt($('rElev').value, 10) || 0,
+    memo: $('rMemo').value.trim(),
+    url: $('rUrl').value.trim()
+  };
+  localStorage.setItem('rc_ride_' + id, JSON.stringify(item));
+  $('rCourse').value = '';
+  $('rDist').value = '';
+  $('rMin').value = '';
+  $('rElev').value = '';
+  $('rMemo').value = '';
+  $('rUrl').value = '';
+  render();
+};
+
+$('toggleGoalBtn').onclick = () => {
+  const ed = $('goalEditor');
+  const open = ed.style.display === 'flex';
+  ed.style.display = open ? 'none' : 'flex';
+  if (!open) $('goalInput').value = getGoal();
+};
+
+$('saveGoalBtn').onclick = () => {
+  const v = parseFloat($('goalInput').value);
+  if (v > 0) localStorage.setItem('rc_goal_km', String(v));
+  $('goalEditor').style.display = 'none';
+  render();
+};
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const t = btn.dataset.tab;
+    $('panel-rides').classList.toggle('hidden', t !== 'rides');
+    $('panel-maint').classList.toggle('hidden', t !== 'maint');
+    $('panel-social').classList.toggle('hidden', t !== 'social');
+    if (t === 'social') socRender();
+  };
+});
+
+document.querySelectorAll('#periodTabs .p-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#periodTabs .p-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    PERIOD = btn.dataset.p;
+    P_OFFSET = 0;
+    render();
+  };
+});
+$('pPrev').onclick = () => { P_OFFSET -= 1; render(); };
+$('pNext').onclick = () => { if (P_OFFSET < 0) { P_OFFSET += 1; render(); } };
+
+
+/* ── 🤝 교류조회 ── */
+const SOCIAL = (() => { try { return JSON.parse(document.getElementById('socialData').textContent); } catch (e) { return null; } })();
+let SOC_PERIOD = 'year';
+let SOC_SORT = 'many';
+let SOC_EXPANDED = false;
+const SOC_SORT_LABEL = { many: '교류 많은순', few: '교류 적은순', kudos: '따봉순', comments: '댓글순', name: '이름순' };
+
+function socActs() {
+  const all = (SOCIAL && SOCIAL.x) || [];
+  return all.filter(a => SOC_PERIOD === 'year' ? a[1].slice(0, 4) === '2026' : a[1].slice(0, 7) === SOC_PERIOD);
+}
+
+function socRender() {
+  if (!SOCIAL) return;
+  const acts = socActs();
+  const kc = new Map(), cc = new Map();
+  let totK = 0, totC = 0;
+  acts.forEach(a => {
+    (a[2] || []).forEach(id => { kc.set(id, (kc.get(id) || 0) + 1); totK++; });
+    (a[3] || []).forEach(id => { cc.set(id, (cc.get(id) || 0) + 1); totC++; });
+  });
+  const followers = SOCIAL.f || [];
+
+  $('socSummary').innerHTML = `<span class="chip">라이딩 ${acts.length}회</span><span class="chip">따봉 ${totK}개</span>`
+    + `<span class="chip">댓글 ${totC}개</span><span class="chip">팔로워 ${followers.length}명</span>`;
+
+  const cov = SOC_PERIOD === 'year' ? [SOCIAL.collected, SOCIAL.total] : ((SOCIAL.m || {})[SOC_PERIOD] || [0, 0]);
+  const note = $('socNote');
+  if (cov[0] === 0) {
+    note.textContent = '이 기간은 아직 수집 전이에요. (스트라바 교류 데이터 수집 중)';
+  } else {
+    note.textContent = `스트라바 교류 데이터 ${cov[0]}/${cov[1]}건 수집 기준 (${SOCIAL.asOf})`
+      + (cov[0] < cov[1] ? ' · 나머지 수집 중' : '') + ' · 정렬 버튼을 눌러 순위를 바꿔 보세요.';
+  }
+
+  const rows = followers.map(f => ({ id: f[0], name: f[1], k: kc.get(f[0]) || 0, c: cc.get(f[0]) || 0 }));
+  const cmp = {
+    many: (a, b) => (b.k + b.c) - (a.k + a.c) || b.k - a.k || String(a.name).localeCompare(String(b.name), 'ko'),
+    few: (a, b) => (a.k + a.c) - (b.k + b.c) || a.k - b.k || String(a.name).localeCompare(String(b.name), 'ko'),
+    kudos: (a, b) => b.k - a.k || b.c - a.c || String(a.name).localeCompare(String(b.name), 'ko'),
+    comments: (a, b) => b.c - a.c || b.k - a.k || String(a.name).localeCompare(String(b.name), 'ko'),
+    name: (a, b) => String(a.name).localeCompare(String(b.name), 'ko'),
+  }[SOC_SORT];
+  rows.sort(cmp);
+  const val = r => SOC_SORT === 'kudos' ? r.k : SOC_SORT === 'comments' ? r.c : r.k + r.c;
+  const maxVal = Math.max(1, ...rows.map(val));
+  const LIMIT = 20;
+  const shown = SOC_EXPANDED ? rows : rows.slice(0, LIMIT);
+  const topClass = (i, r) => (i < 3 && val(r) > 0 && SOC_SORT !== 'few' && SOC_SORT !== 'name') ? ' top' : '';
+  $('socRank').innerHTML = rows.length ? shown.map((r, i) =>
+    `<div class="soc-row2"><span class="soc-rank${topClass(i, r)}">${i + 1}</span>`
+    + `<div class="soc-main"><div class="soc-line"><span class="soc-name">${esc(r.name)}</span>`
+    + `<span class="soc-cnts">👍 <b>${r.k}</b> · 💬 <b>${r.c}</b></span></div>`
+    + `<div class="soc-bar"><i style="width:${Math.round(val(r) / maxVal * 100)}%"></i></div></div></div>`
+  ).join('') : '<div class="soc-empty">팔로워 정보가 없어요.</div>';
+  $('socRankSub').textContent = `${rows.length}명 · ${SOC_SORT_LABEL[SOC_SORT]}`;
+  $('socMore').classList.toggle('hidden', rows.length <= LIMIT);
+  $('socMore').textContent = SOC_EXPANDED ? '접기' : `더 보기 (${rows.length - LIMIT}명)`;
+
+  const kZero = followers.filter(f => !(kc.get(f[0]) > 0)).map(f => f[1]).sort((a, b) => String(a).localeCompare(String(b), 'ko'));
+  const cZero = followers.filter(f => !(cc.get(f[0]) > 0)).map(f => f[1]).sort((a, b) => String(a).localeCompare(String(b), 'ko'));
+
+  const partial = cov[0] < cov[1];
+  const warn = partial ? `<div class="soc-note" style="margin:0 0 8px;">이 기간은 ${cov[0]}/${cov[1]}건만 수집돼 아래 목록이 일부만 반영돼요.</div>` : '';
+  $('socKZeroSub').textContent = `${kZero.length}명`;
+  $('socKZero').innerHTML = warn + (kZero.length
+    ? kZero.map(n => `<span class="soc-chip">${esc(n)}</span>`).join('')
+    : '<div class="soc-empty">모든 팔로워가 따봉을 눌러줬어요! 🎉</div>');
+
+  $('socCZeroSub').textContent = `${cZero.length}명`;
+  $('socCZero').innerHTML = warn + (cZero.length
+    ? cZero.map(n => `<span class="soc-chip">${esc(n)}</span>`).join('')
+    : '<div class="soc-empty">모든 팔로워가 댓글을 남겼어요! 🎉</div>');
+}
+
+if ($('socPeriod')) {
+  $('socPeriod').onchange = () => { SOC_PERIOD = $('socPeriod').value; SOC_EXPANDED = false; socRender(); };
+  $('socMore').onclick = () => { SOC_EXPANDED = !SOC_EXPANDED; socRender(); };
+  document.querySelectorAll('#socSortBar .soc-sbtn').forEach(btn => {
+    btn.onclick = () => {
+      SOC_SORT = btn.dataset.sort; SOC_EXPANDED = false;
+      document.querySelectorAll('#socSortBar .soc-sbtn').forEach(b => b.classList.toggle('active', b === btn));
+      socRender();
+    };
+  });
+}
+
+render();
+socRender();
+</script>
+</body>
+</html>

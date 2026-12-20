@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>호야님 미니앱 15개</title>
+<style>
+  :root{
+    --bg:#f2f4f8; --card:#ffffff; --ink:#0d1726; --dim:#5f6c82; --line:#dde3ee;
+    --accent:#1c56d6; --accent-soft:rgba(28,86,214,.10); --shadow:0 6px 18px rgba(15,32,64,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070b13; --card:#101827; --ink:#eaf0fb; --dim:#8a9ab4; --line:#1c2738;
+      --accent:#6d9dff; --accent-soft:rgba(109,157,255,.14); --shadow:0 6px 18px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    line-height:1.45;-webkit-text-size-adjust:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 14px calc(34px + env(safe-area-inset-bottom))}
+  header{padding:6px 4px 18px}
+  h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .sub{margin-top:6px;font-size:13px;color:var(--dim)}
+  .pill{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:11.5px;vertical-align:1px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (min-width:560px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} }
+  @media (min-width:820px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} }
+  a.card{display:flex;flex-direction:column;gap:6px;min-height:108px;min-width:0;
+    padding:14px 13px;border-radius:18px;background:var(--card);border:1px solid var(--line);
+    color:inherit;text-decoration:none;box-shadow:var(--shadow);
+    transition:transform .12s ease, border-color .12s ease}
+  a.card:active{transform:scale(.975);border-color:var(--accent)}
+  a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .ico{font-size:26px;line-height:1}
+  .name{font-size:15.5px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+  .desc{font-size:12px;color:var(--dim);line-height:1.4;word-break:keep-all}
+  footer{margin-top:20px;padding:14px 6px 0;border-top:1px solid var(--line);
+    font-size:12px;color:var(--dim);line-height:1.55}
+  footer b{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>호야님 미니앱</h1>
+    <div class="sub">2026.12.20 스냅샷 · 15개 앱<span class="pill">Cloudflare Pages</span></div>
+  </header>
+  <main class="grid">
+    <a class="card" href="./upbit/"><span class="ico">🔵</span><span class="name">업비트 전체</span><span class="desc">원화 마켓 307종목 시세·히트맵·김프</span></a>
+    <a class="card" href="./binance/"><span class="ico">🟡</span><span class="name">바이낸스 전체</span><span class="desc">USDT 마켓 518종목 시세판</span></a>
+    <a class="card" href="./kospi/"><span class="ico">📈</span><span class="name">코스피 전체</span><span class="desc">코스피 320종목 시세·산업군</span></a>
+    <a class="card" href="./nasdaq/"><span class="ico">🇺🇸</span><span class="name">나스닥 전체</span><span class="desc">나스닥 300종목 시세·산업군</span></a>
+    <a class="card" href="./ridingazua/"><span class="ico">🗺️</span><span class="name">라이딩가즈아 코스</span><span class="desc">공개 코스 검색·코스 모양 썸네일</span></a>
+    <a class="card" href="./used-finder/"><span class="ico">🔎</span><span class="name">중고물품 검색</span><span class="desc">당근·중고나라 로드바이크 중고 100건</span></a>
+    <a class="card" href="./bored-what/"><span class="ico">🎲</span><span class="name">심심해 뭐할까?</span><span class="desc">주말 놀거리 36곳 추천</span></a>
+    <a class="card" href="./food-spots/"><span class="ico">🍽️</span><span class="name">맛집 찾기</span><span class="desc">안산·서울·경기 맛집 90곳</span></a>
+    <a class="card" href="./shopping/"><span class="ico">🛒</span><span class="name">쇼핑 노트</span><span class="desc">14개 마켓 특가·인기 상품 149개</span></a>
+    <a class="card" href="./youtube/"><span class="ico">🎬</span><span class="name">유튜브</span><span class="desc">주제별 인기·급등 영상</span></a>
+    <a class="card" href="./granfondo/"><span class="ico">🏆</span><span class="name">그란폰도 대회</span><span class="desc">2027 대회 일정·접수 D-day</span></a>
+    <a class="card" href="./music/"><span class="ico">🎵</span><span class="name">음악 추천</span><span class="desc">날씨·감성별 80곡 추천</span></a>
+    <a class="card" href="./side-income/"><span class="ico">💰</span><span class="name">부수입 용돈벌기</span><span class="desc">공모전·리뷰·서포터즈 모음</span></a>
+    <a class="card" href="./recipes/"><span class="ico">🍳</span><span class="name">요리 레시피</span><span class="desc">요리 유튜버 레시피 모음</span></a>
+    <a class="card" href="./road-cycle/"><span class="ico">🚴</span><span class="name">로드사이클</span><span class="desc">스트라바 라이딩 기록·라이덕 지표</span></a>
+  </main>
+  <footer>
+    <b>정적 스냅샷 안내</b> — 서버 없이 열리는 Cloudflare Pages용 사본이에요.
+    화면에 담긴 시점의 데이터로 필터·정렬·메모는 그대로 쓸 수 있고,
+    실시간 시세 갱신·지도 검색·GPX 다운로드처럼 서버가 필요한 기능은 원래 미니앱에서 동작해요.
+  </footer>
+</div>
+</body>
+</html>

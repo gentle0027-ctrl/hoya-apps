@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script>
+/* [Cloudflare Pages 정적 스냅샷용 fetch 심(shim)]
+   원본 미니앱의 백엔드(app.py) 응답을 data.json 스냅샷으로 대체합니다. */
+(function () {
+  var APP = "youtube";
+  var STATIC_DATA = {"collected_at":"2026-12-20T04:05:06+09:00","feed":[{"age":"1시간 전","cat":"로드사이클","channel":"Janine Delaney","cls":"road","hot":true,"hours":0.8,"icon":"🚴","id":"I5qC_Ps9El4","length":"7:29","note":"","pace":47845,"period":"오늘","published":"48분 전","seed":false,"title":"Amflow UE Carbon Pro Commuter E-Bike Review | A Smarter,More Comfortable Way to Ride?","topic":"로드자전거","views":38276},{"age":"8시간 전","cat":"정치","channel":"핫소스","cls":"pol","hot":true,"hours":8.0,"icon":"🏛️","id":"Dj0Obrlst4k","length":"11:16","note":"","pace":42374,"period":"오늘","published":"8시간 전","seed":false,"title":"정치 문제로 친구 나락 보내기 ㅋㅋㅋ","topic":"정치","views":338991},{"age":"11시간 전","cat":"동물","channel":"언더월드 UNDER WORLD","cls":"ani","hot":true,"hours":11.0,"icon":"🐾","id":"LL7lGZ3mffg","length":"16:27","note":"","pace":34553,"period":"오늘","published":"11시간 전","seed":false,"title":"고양이들이랑 미리 크리스마스   🎅🏻🎄","topic":"동물","views":380084},{"age":"4시간 전","cat":"동물","channel":"초보의 여정","cls":"ani","hot":true,"hours":4.0,"icon":"🐾","id":"ghkpmaiziNY","length":"2:38:16","note":"","pace":26070,"period":"오늘","published":"스트리밍 시간: 4시간 전","seed":false,"title":"🐾 동물 사냥 이번엔 신맵 나오겠지? ㅎㅎ 업데이트 기대 중!! 새로운 모험 가자🔥 | Roblox LIVE","topic":"동물","views":104280},{"age":"1일 전","cat":"음식","channel":"tzuyang쯔양","cls":"food","hot":true,"hours":30.2,"icon":"🍜","id":"F2UmjCxjmvg","length":"13:46","note":"","pace":25459,"period":"오늘","published":"1일 전","seed":false,"title":"\"우리 음식 맛없는데...\" 전메뉴 5900원 식당은 어떨까?🤔 서울 한복판 10년째 같은가격?! 제육 돈까스 라면","topic":"음식","views":769369},{"age":"8시간 전","cat":"정치","channel":"뉴스토마토","cls":"pol","hot":true,"hours":8.0,"icon":"🏛️","id":"P5Gno9BJlus","length":"26:24","note":"","pace":17327,"period":"오늘","published":"8시간 전","seed":false,"title":"미군 철수로 밀어붙인 트럼프...이 대통령, 면전에서 웃으며 자주국방으로 맞받았다!! #한미정상회담 #이재명 #트럼프 #정치 (1219_토)","topic":"정치","views":138614},{"age":"2일 전","cat":"재테크/코인","channel":"재테크읽어주는 파일럿","cls":"fin","hot":true,"hours":48.0,"icon":"📈","id":"TxrAlMXBoOg","length":"10:51","note":"","pace":15513,"period":"이번주","published":"2일 전","seed":false,"title":"미친 듯이 떨어지는 금값... 도대체 무슨일이?","topic":"재테크","views":744613},{"age":"19시간 전","cat":"재테크/코인","channel":"이데일리TV","cls":"fin","hot":true,"hours":19.0,"icon":"📈","id":"YOMiqSh1riU","length":"27:16","note":"","pace":13741,"period":"오늘","published":"19시간 전","seed":false,"title":"알상무 \"2027년 반도체 빼고 다 조심해라\" | 알상무 / 김묘성  [돈 워리+] #반도체 #삼성전자 #sk하이닉스 ","topic":"재테크","views":261080},{"age":"8시간 전","cat":"정치","channel":"KBC 뉴스","cls":"pol","hot":true,"hours":8.0,"icon":"🏛️","id":"kGTpcdAlLZw","length":"12:21","note":"","pace":10915,"period":"오늘","published":"8시간 전","seed":false,"title":"“60조 원이 이재명한테 갑니다!” 이진숙 충격 폭로에 현장 ‘웅성웅성’ / 국민의힘 규탄대회","topic":"정치","views":87318},{"age":"9시간 전","cat":"동물","channel":"소녀의행성 Girlsplanet","cls":"ani","hot":true,"hours":9.0,"icon":"🐾","id":"aPqpKif-DTI","length":"18:08","note":"","pace":10351,"period":"오늘","published":"9시간 전","seed":false,"title":"수영에 미친 리트리버에게 뜨끈한 온탕을 마련해 줬더니…","topic":"동물","views":93159},{"age":"1일 전","cat":"재테크/코인","channel":"KBS News","cls":"fin","hot":true,"hours":26.2,"icon":"📈","id":"DlMnQYK7uTs","length":"11:51","note":"","pace":10323,"period":"오늘","published":"스트리밍 시간: 20시간 전","seed":false,"title":"[이슈] \"금값 40% 폭락\" 개미들 절규하는 동안 한은, 560억 베팅...눈 뒤집힐 파격 전망/2026년 12월 18일(금)/KBS","topic":"재테크","views":270664},{"age":"1일 전","cat":"음식","channel":"김진순 점심시간","cls":"food","hot":true,"hours":28.2,"icon":"🍜","id":"_yy5JSaY2sM","length":"18:09","note":"","pace":9939,"period":"오늘","published":"22시간 전","seed":false,"title":"팥 2컵 남겨주세요! 맛있다고 온동네 소문났던 진짜... 찐~한 동지팥죽 레시피","topic":"음식","views":280468},{"age":"1일 전","cat":"로드사이클","channel":"Tierison","cls":"road","hot":true,"hours":29.1,"icon":"🚴","id":"8fohEB-im7c","length":"5:58:30","note":"","pace":9043,"period":"오늘","published":"스트리밍 시간: 12시간 전","seed":false,"title":"SEPEDA BARU BABA","topic":"로드자전거","views":262789},{"age":"2일 전","cat":"음식","channel":"인디애나 주영 Indiana Jooyoung","cls":"food","hot":true,"hours":41.8,"icon":"🍜","id":"dVJFUYBgNmw","length":"21:21","note":"","pace":8252,"period":"오늘","published":"23시간 전","seed":false,"title":"🇺🇸미국일상 | 명절 음식도 아직 못 다 먹었는데 벌써 다음 명절 준비?!😅","topic":"음식","views":344917},{"age":"1일 전","cat":"로드사이클","channel":"0.1통 아지트","cls":"road","hot":false,"hours":24.0,"icon":"🚴","id":"sennjJ_P4FQ","length":"8:01","note":"","pace":3818,"period":"오늘","published":"1일 전","seed":false,"title":"중고로 사온 써벨로 짭이라고??","topic":"로드자전거","views":91628}],"schema":1,"spot":{"age":"1주 전","cat":"동물","channel":"길거리캐스팅","cls":"ani","hot":true,"hours":196.8,"icon":"🐾","id":"cYcn5O-ceZg","length":"0:21","note":"6일 만에 910만 — 이번 주 동물 주제 압도적 1위","pace":46278,"period":"이번주","published":"6일 전","seed":true,"title":"아기 강아지들의 배변 훈련 #강아지 #귀여운강아지 #배변훈련 #shorts #동물","topic":"동물","views":9105119},"stats":{"feed":15,"hot":11,"topics":5,"videos":30},"topics":[{"cls":"road","count":6,"fetched_at":"2026-12-20T04:05:04+09:00","icon":"🚴","key":"로드자전거","status":"ok"},{"cls":"pol","count":6,"fetched_at":"2026-12-20T04:05:04+09:00","icon":"🏛️","key":"정치","status":"ok"},{"cls":"ani","count":6,"fetched_at":"2026-12-20T04:05:05+09:00","icon":"🐾","key":"동물","status":"ok"},{"cls":"food","count":6,"fetched_at":"2026-12-20T04:05:06+09:00","icon":"🍜","key":"음식","status":"ok"},{"cls":"fin","count":6,"fetched_at":"2026-12-20T04:05:06+09:00","icon":"📈","key":"재테크","status":"ok"}],"videos":{"3Z3061zvF6E":{"age":"2주 전","cat":"정치","channel":" YTN","cls":"pol","hot":false,"hours":388.8,"icon":"🏛️","id":"3Z3061zvF6E","length":"27:31","note":"2주 전 YTN 정치ON 클립","pace":70,"period":"이번달","published":"2주 전","seed":true,"title":"유시민 \"민주당 망해가는 증상\"...\"극단행태, 안타깝다\" [정치ON] / YTN","topic":"정치","views":27019},"5W1pJa0x0t8":{"age":"2일 전","cat":"로드사이클","channel":"평지요정","cls":"road","hot":false,"hours":48.0,"icon":"🚴","id":"5W1pJa0x0t8","length":"13:20","note":"값비싼 로드바이크 가격 비교 · 오늘 올라온 국산 채널","pace":370,"period":"오늘","published":"2일 전","seed":true,"title":"캐니언 1,400만 원 vs 피나렐로 2,200만 원, 로드바이크 가격표의 진실","topic":"로드자전거","views":17763},"6PguARmkXyY":{"age":"1주 전","cat":"동물","channel":"서울행","cls":"ani","hot":true,"hours":220.8,"icon":"🐾","id":"6PguARmkXyY","length":"0:45","note":"7일 만에 341만 — 감동 사연형","pace":15466,"period":"이번주","published":"7일 전","seed":true,"title":"쫓겨나도 다시 다가온 펭귄 그토록 절박했던 이유","topic":"동물","views":3414226},"6ZYonxBMdnM":{"age":"2주 전","cat":"동물","channel":"SBS STORY","cls":"ani","hot":false,"hours":388.8,"icon":"🐾","id":"6ZYonxBMdnM","length":"14:48","note":"이번 달 동물 주제 롱폼 최다 조회","pace":367,"period":"이번달","published":"2주 전","seed":true,"title":"[새롭동물농장] 🚨 귀여움 주의!🚨 이 구역의 짱 귀요미들 짱이 & 슈바오 나가요~ / EP.1298 #동물농장 #animalfarm","topic":"동물","views":142622},"7uT_4nyVol0":{"age":"3일 전","cat":"정치","channel":"손상대TV2","cls":"pol","hot":true,"hours":75.8,"icon":"🏛️","id":"7uT_4nyVol0","length":"2:37","note":"하루 만에 81만 — 오늘 정치 주제 최고 조회","pace":10747,"period":"오늘","published":"23시간 전","seed":true,"title":"투명인간 이재명ㅋㅋㅋ #트럼프 #이재명 #g20","topic":"정치","views":814069},"95zWteJi-Hw":{"age":"2일 전","cat":"동물","channel":"낭만박상환","cls":"ani","hot":true,"hours":56.8,"icon":"🐾","id":"95zWteJi-Hw","length":"1:13","note":"4시간 만에 48만 — 오늘 최고 상승 속도","pace":8602,"period":"오늘","published":"4시간 전","seed":true,"title":"이 마을은 동물을 부르면 동물이 됨","topic":"동물","views":488165},"Amqe5kh5tvo":{"age":"2주 전","cat":"음식","channel":"이엑스피 EXP","cls":"food","hot":false,"hours":388.8,"icon":"🍜","id":"Amqe5kh5tvo","length":"0:31","note":"2주 만에 145만 — 이번 달 음식 주제 최다 조회","pace":3754,"period":"이번달","published":"2주 전","seed":true,"title":"매일 같은 음식을 먹는다는 노르웨이 식사","topic":"음식","views":1459251},"Dz77DH52ff0":{"age":"3일 전","cat":"로드사이클","channel":"The Bicycle Station","cls":"road","hot":false,"hours":74.4,"icon":"🚴","id":"Dz77DH52ff0","length":"17:09","note":"타이어·셋업 실측 비교, 오늘 해외 로드 채널 중 조회수 1위","pace":199,"period":"오늘","published":"22시간 전","seed":true,"title":"WTB Macro vs Silca RCG 4 Timed Test","topic":"로드자전거","views":14843},"FlVtZJ4IiYM":{"age":"1주 전","cat":"재테크/코인","channel":"재테크읽어주는 파일럿","cls":"fin","hot":false,"hours":198.2,"icon":"📈","id":"FlVtZJ4IiYM","length":"11:09","note":"6일 만에 24만 — 코스피 급락 해설","pace":1232,"period":"이번주","published":"8일 전","seed":true,"title":"공포에 빠진 코스피… 이번에는 또 무슨 일이 벌어진 걸까?","topic":"재테크","views":244278},"HMXrgPWbexA":{"age":"3일 전","cat":"로드사이클","channel":"NERO Cycling","cls":"road","hot":false,"hours":82.8,"icon":"🚴","id":"HMXrgPWbexA","length":"1:22:39","note":"에어로 휠 실측 토크, 해외 로드 채널 인기","pace":470,"period":"이번주","published":"1일 전","seed":true,"title":"The Fastest Aero Wheels Aren't What You'd Expect | NERO Show","topic":"로드자전거","views":38912},"L1kRazcox6k":{"age":"6일 전","cat":"동물","channel":"똥꾸뇨옹","cls":"ani","hot":true,"hours":148.8,"icon":"🐾","id":"L1kRazcox6k","length":"0:24","note":"4일 만에 530만","pace":35637,"period":"이번주","published":"4일 전","seed":true,"title":"동물에게서 묘한 낯선 기운을 느낀 남자","topic":"동물","views":5300960},"L2rHbTWRiI4":{"age":"3일 전","cat":"동물","channel":"Oops Zoo","cls":"ani","hot":true,"hours":74.8,"icon":"🐾","id":"L2rHbTWRiI4","length":"0:25","note":"숏폼 · 하루 만에 81만","pace":10930,"period":"오늘","published":"22시간 전","seed":true,"title":"Ranking Dogs Getting Wrecked🐶🤪 #funnyanimals  #ranking  #oopszoo #handdrawn","topic":"동물","views":817022},"MuDKDwLF_c8":{"age":"5일 전","cat":"정치","channel":"뉴스브런치","cls":"pol","hot":true,"hours":124.8,"icon":"🏛️","id":"MuDKDwLF_c8","length":"0:42","note":"3일 만에 101만 — 조희대 탄핵 이슈","pace":8124,"period":"이번주","published":"3일 전","seed":true,"title":"조희대가 한 짓은 30년 전 정치검찰도 회피했던 일!","topic":"정치","views":1013432},"UVPcD8g4swk":{"age":"1주 전","cat":"재테크/코인","channel":"재테크읽어주는 파일럿","cls":"fin","hot":false,"hours":220.8,"icon":"📈","id":"UVPcD8g4swk","length":"18:29","note":"7일 만에 38만 — 금리·집값 이슈","pace":1727,"period":"이번주","published":"7일 전","seed":true,"title":"금리 또 올렸다! 집값은 이렇게 됩니다","topic":"재테크","views":381138},"UbXsoMafV8Y":{"age":"6일 전","cat":"음식","channel":"웃기시네","cls":"food","hot":false,"hours":150.2,"icon":"🍜","id":"UbXsoMafV8Y","length":"4:25","note":"4일 만에 56만 · 스케치 코미디","pace":3823,"period":"이번주","published":"6일 전","seed":true,"title":"공화춘에 불닭볶음면","topic":"음식","views":574262},"UmpNRD7vorc":{"age":"1주 전","cat":"정치","channel":"브리핑코리아","cls":"pol","hot":false,"hours":172.8,"icon":"🏛️","id":"UmpNRD7vorc","length":"0:27","note":"5일 만에 47만","pace":2747,"period":"이번주","published":"5일 전","seed":true,"title":"“대한민국에 정치가 있어요?” 정일영 교수의 직언","topic":"정치","views":474594},"XsitMZMhjhg":{"age":"1주 전","cat":"재테크/코인","channel":"월급쟁이부자들TV","cls":"fin","hot":false,"hours":246.2,"icon":"📈","id":"XsitMZMhjhg","length":"17:27","note":"8일 만에 101만 — 이번 달 재테크 최다 조회","pace":4327,"period":"이번달","published":"10일 전","seed":true,"title":"\"현금 이 정도 있다면 무작정 모으는 걸 멈추세요.\" 3천만원→10억을 만드는 과정을 알려드릴게요 (직장인 재테크 필수 강의 | 잔쟈니)","topic":"재테크","views":1065483},"YR2gmSkOPQI":{"age":"3일 전","cat":"재테크/코인","channel":"월급쟁이부자들TV","cls":"fin","hot":false,"hours":67.4,"icon":"📈","id":"YR2gmSkOPQI","length":"13:41","note":"오늘 재테크 주제 최고 조회","pace":220,"period":"오늘","published":"1일 전","seed":true,"title":"저는 이렇게 '저평가된 주식'을 찾아냅니다 (이재용 회계사)","topic":"재테크","views":14805},"cYcn5O-ceZg":{"age":"1주 전","cat":"동물","channel":"길거리캐스팅","cls":"ani","hot":true,"hours":196.8,"icon":"🐾","id":"cYcn5O-ceZg","length":"0:21","note":"6일 만에 910만 — 이번 주 동물 주제 압도적 1위","pace":46278,"period":"이번주","published":"6일 전","seed":true,"title":"아기 강아지들의 배변 훈련 #강아지 #귀여운강아지 #배변훈련 #shorts #동물","topic":"동물","views":9105119},"ei-b8k51LOU":{"age":"3일 전","cat":"정치","channel":"자유한국","cls":"pol","hot":true,"hours":62.8,"icon":"🏛️","id":"ei-b8k51LOU","length":"1:28","note":"10시간 만에 43만 — 시간당 상승폭 최상위","pace":6975,"period":"오늘","published":"10시간 전","seed":true,"title":"민주당의 조희대 대법원장 탄핵에 대한 검은 속내를 제대로 까발리는 개혁신당 천하람의원","topic":"정치","views":437689},"gdA1jT3Mld8":{"age":"4일 전","cat":"재테크/코인","channel":"재테크읽어주는 파일럿","cls":"fin","hot":false,"hours":100.4,"icon":"📈","id":"gdA1jT3Mld8","length":"11:06","note":"2일 만에 22만 — 가장 빠른 상승","pace":2221,"period":"이번주","published":"2일 전","seed":true,"title":"오늘 코스피가 갑자기 무너진 이유…하락 직전 무슨 일이 있었나","topic":"재테크","views":223050},"hx6_GSzfTBw":{"age":"2주 전","cat":"재테크/코인","channel":"재테크읽어주는 파일럿","cls":"fin","hot":false,"hours":388.8,"icon":"📈","id":"hx6_GSzfTBw","length":"10:28","note":"2주 만에 25만 — 내년 금리 전망","pace":661,"period":"이번달","published":"2주 전","seed":true,"title":"2027년 금리인상 시대 온다... 주식 다 팔아야 할까?","topic":"재테크","views":256778},"mYAAUMPtw1o":{"age":"5일 전","cat":"정치","channel":"정치신세계","cls":"pol","hot":true,"hours":124.8,"icon":"🏛️","id":"mYAAUMPtw1o","length":"1:00","note":"이번 주 정치 주제 조회수 1위 (3일 만에 114만)","pace":9173,"period":"이번주","published":"3일 전","seed":true,"title":"김재원이 서영교에게 '서팔계'로 고소당한 썰","topic":"정치","views":1144275},"oMfv0NZsOQM":{"age":"3일 전","cat":"로드사이클","channel":"대한민국 프로젝트","cls":"road","hot":false,"hours":72.0,"icon":"🚴","id":"oMfv0NZsOQM","length":"27:11","note":"하루 만에 13만 — 이번 주 자전거 주제 최고 상승","pace":3190,"period":"이번주","published":"3일 전","seed":true,"title":"한국의 새 발명품이 자전거를 영원히 바꿀 수 있다 — 유럽이 긴장하고 있다","topic":"로드자전거","views":229668},"rR3LUWG-pFQ":{"age":"3일 전","cat":"음식","channel":"Sorted Food","cls":"food","hot":false,"hours":73.8,"icon":"🍜","id":"rR3LUWG-pFQ","length":"21:58","note":"연말 홈파티 메뉴 비교 · 오늘 음식 주제 최고 조회","pace":4601,"period":"오늘","published":"21시간 전","seed":true,"title":"크리스마스 사이드 메뉴, 직접 만드는 게 나을까? | Sorted Food","topic":"음식","views":339318},"sh2vIgby9f8":{"age":"2주 전","cat":"로드사이클","channel":"민디_Mindy","cls":"road","hot":false,"hours":388.8,"icon":"🚴","id":"sh2vIgby9f8","length":"17:36","note":"이번 달 로드자전거 주제 최다 조회","pace":395,"period":"이번달","published":"2주 전","seed":true,"title":"드디어 기변했습니다! 피나렐로 도그마, 왜? 최고의 로드자전거 인지 직접 타보니 다르긴 하네요, pinarello dogma f","topic":"로드자전거","views":153625},"uina9mJI4bc":{"age":"6일 전","cat":"로드사이클","channel":"자전거는 임프로","cls":"road","hot":false,"hours":139.4,"icon":"🚴","id":"uina9mJI4bc","length":"18:21","note":"리들리 노아 패스트 3.0 리뷰 · 연말 할인 정보","pace":267,"period":"이번주","published":"5일 전","seed":true,"title":"무게 7kg대 ㄷㄷ 벨기에의 에어로 머신! 55% 할인 리들리 노아 패스트 3.0","topic":"로드자전거","views":37275},"wRYbWI-nEik":{"age":"2주 전","cat":"음식","channel":"셀럽의 인생템","cls":"food","hot":false,"hours":364.8,"icon":"🍜","id":"wRYbWI-nEik","length":"0:18","note":"13일 만에 62만","pace":1710,"period":"이번달","published":"13일 전","seed":true,"title":"맛잘알 한고은부부가 극찬하는 전자레인지 1분 음식","topic":"음식","views":623814},"xozJ9IE771Q":{"age":"1주 전","cat":"음식","channel":"만렙백수","cls":"food","hot":true,"hours":196.8,"icon":"🍜","id":"xozJ9IE771Q","length":"0:32","note":"6일 만에 100만 — 올해 유행 음식 정리","pace":5094,"period":"이번주","published":"6일 전","seed":true,"title":"2026년 한국에서 바이럴됐던 음식요약","topic":"음식","views":1002246},"zOitUjW9Wls":{"age":"1주 전","cat":"음식","channel":"할명수","cls":"food","hot":true,"hours":196.8,"icon":"🍜","id":"zOitUjW9Wls","length":"23:21","note":"6일 만에 223만 — 이번 주 음식 주제 1위","pace":11373,"period":"이번주","published":"6일 전","seed":true,"title":"(ENG) 성심당 잘한다 잘한다 하니까 한도 끝도 없구나 욕심쟁이 성심당(p) | 성심당 부띠끄 케이크 리뷰 | 할명수 ep.310","topic":"음식","views":2237571}}};
+  var REC = {};
+  var HOT = {};
+  window.__STATIC_DATA__ = STATIC_DATA;
+  window.initialData = STATIC_DATA;
+  var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(obj, status) {
+    return new Response(JSON.stringify(obj), {
+      status: status || 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+  function param(url, name) {
+    var q = url.indexOf("?");
+    if (q < 0) return "";
+    var parts = url.slice(q + 1).split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var k = kv[0] || "";
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var raw = kv.slice(1).join("=") || "";
+        try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+      }
+    }
+    return "";
+  }
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      if (!origFetch) { dataPromise = Promise.resolve(STATIC_DATA); return dataPromise; }
+      dataPromise = origFetch("./data.json?t=" + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+        .then(function (d) { return mapData(d); })
+        .catch(function () { return STATIC_DATA; });
+    }
+    return dataPromise;
+  }
+  function mapData(d) {
+    if (!d || typeof d !== "object") return d;
+    return d;
+  }
+  function handle(ep, url, D) {
+    
+    if (ep === "load" || ep === "refresh") return jsonResponse(D);
+    if (ep === "thumb") return new Response(null, { status: 404 });
+    if (ep === "health") return jsonResponse({ ok: true, static: true });
+
+    return jsonResponse({ ok: false, message: "이 기능은 정적 스냅샷에서 지원되지 않아요." }, 404);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var path = url.split("?")[0];
+    var m = path.match(/(?:^|\/)api\/([A-Za-z0-9_]+)$/);
+    if (!m) return origFetch ? origFetch(input, init) : Promise.reject(new Error("offline"));
+    var ep = m[1];
+    return loadData().then(function (D) { return handle(ep, url, D); });
+  };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>유튜브</title>
+<style>
+  :root {
+    --bg: #f4f4f5;
+    --surface: #ffffff;
+    --surface-2: #ededf0;
+    --ink: #0f0f0f;
+    --muted: #6b6b76;
+    --border: #e3e3e8;
+    --accent: #ff0033;
+    --accent-soft: rgba(255, 0, 51, 0.10);
+    --board: #141416;
+    --board-2: #1e1e23;
+    --board-ink: #f5f5f7;
+    --board-muted: #9a9aa6;
+    --gold: #ffb703;
+    --shadow: 0 2px 10px rgba(15,15,40,0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #08080a;
+      --surface: #15151a;
+      --surface-2: #22222a;
+      --ink: #f2f2f5;
+      --muted: #95959f;
+      --border: #2a2a33;
+      --accent: #ff3b5c;
+      --accent-soft: rgba(255, 59, 92, 0.16);
+      --board: #111114;
+      --board-2: #1b1b21;
+      --board-ink: #f5f5f7;
+      --board-muted: #9090a0;
+      --shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.45; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 14px calc(30px + env(safe-area-inset-bottom)); }
+
+  /* ── 탭 바 ── */
+  .tabbar { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6px; padding: 10px 0 8px; background: var(--bg); }
+  .tab { border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 11px 6px; border-radius: 12px; cursor: pointer; }
+  .tab.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(255,0,51,0.22); }
+
+  /* ── 차트 보드 헤더 ── */
+  .board { background: var(--board); color: var(--board-ink); border-radius: 20px; padding: 16px 18px 18px;
+    margin-bottom: 14px; overflow: hidden; position: relative; }
+  .board::after { content: ""; position: absolute; right: -46px; top: -60px; width: 150px; height: 150px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,0,51,0.28), transparent 70%); }
+  .board-kicker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.18em;
+    color: #ff6b81; margin: 0 0 6px; }
+  .board-title { font-family: 'Black Han Sans', 'Pretendard', sans-serif; font-size: 25px; line-height: 1.15;
+    margin: 0 0 4px; letter-spacing: -0.02em; }
+  .board-sub { font-size: 12px; color: var(--board-muted); margin: 0 0 14px; }
+  .board-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; position: relative; }
+  .bstat { background: rgba(255,255,255,0.055); border-radius: 11px; padding: 8px 9px; }
+  .bstat b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 16px; }
+  .bstat span { font-size: 10px; color: var(--board-muted); }
+
+  /* ── 급등 픽 ── */
+  .spot { display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .spot .vthumb { width: 96px; height: 54px; }
+  .spot-body { min-width: 0; flex: 1; }
+  .spot-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: #b07800; margin: 0 0 4px; }
+  .spot-title { font-size: 14.5px; font-weight: 800; margin: 0 0 3px; }
+  .spot-sub { font-size: 11.5px; color: var(--muted); margin: 0; }
+
+  /* ── 필터 ── */
+  .filters { margin-bottom: 12px; }
+  .frow { display: flex; flex-wrap: wrap; gap: 5px; overflow-x: visible; padding-bottom: 2px; min-width: 0; }
+  .frow .chip { flex: 0 0 auto; }
+  .flabel { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); margin: 10px 0 5px; }
+  .chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+  .chip i { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.65; }
+  .chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .sorts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  .sort { border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+    font-family: inherit; font-size: 12px; font-weight: 700; padding: 9px 4px; border-radius: 10px; cursor: pointer; }
+  .sort.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .countline { font-size: 11.5px; color: var(--muted); margin: 8px 0 10px; font-family: 'JetBrains Mono', monospace; }
+
+  /* ── 카드 ── */
+  .vcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 13px 11px; margin-bottom: 9px; box-shadow: var(--shadow); }
+  .vcard.hide { display: none; }
+  .vcard-top { display: flex; gap: 11px; align-items: flex-start; }
+  .vthumb { position: relative; flex: 0 0 auto; width: 112px; height: 63px; border-radius: 10px;
+    overflow: hidden; background: var(--surface-2); }
+  .vthumb img.v-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vthumb.noimg img.v-thumb { display: none; }
+  .vthumb.noimg::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--surface-2) 0%, var(--border) 100%); }
+  .vthumb .rank { position: absolute; left: 4px; top: 4px; min-width: 19px; height: 19px;
+    display: flex; align-items: center; justify-content: center; padding: 0 5px;
+    border-radius: 6px; background: rgba(8,8,12,0.74); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; line-height: 1; }
+  @media (min-width: 560px) {
+    .vthumb { width: 120px; height: 68px; }
+  }
+  .vmeta { min-width: 0; flex: 1; }
+  .vtags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 5px; }
+  .topic-tag, .period-tag, .hot { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+  .topic-tag { background: var(--surface-2); color: var(--ink); }
+  .topic-tag.road { background: rgba(0,140,255,0.12); color: #0b6ec7; }
+  .topic-tag.pol { background: rgba(120,80,200,0.13); color: #6d4bc0; }
+  .topic-tag.ani { background: rgba(0,160,110,0.13); color: #0a8a5f; }
+  .topic-tag.food { background: rgba(240,140,0,0.15); color: #b06600; }
+  .topic-tag.fin { background: rgba(220,40,60,0.12); color: #c0182e; }
+  .period-tag { background: var(--accent-soft); color: var(--accent); }
+  .hot { background: rgba(255,183,3,0.18); color: #a86b00; }
+  .vtitle { font-size: 14.5px; font-weight: 800; margin: 0 0 3px; line-height: 1.32; letter-spacing: -0.01em; }
+  .vsub { font-size: 11.5px; color: var(--muted); margin: 0 0 4px; }
+  .vnote { font-size: 11.5px; color: var(--ink); opacity: 0.72; margin: 0; }
+  .vfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
+  .vnum b { font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+  .vnum span { font-size: 10.5px; color: var(--muted); margin-left: 4px; }
+  .vactions { display: flex; gap: 6px; }
+  .vid-link { display: inline-block; text-decoration: none; background: var(--accent); color: #fff;
+    font-size: 11.5px; font-weight: 800; padding: 7px 11px; border-radius: 9px; white-space: nowrap; }
+  .add-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 10px; border-radius: 9px;
+    cursor: pointer; white-space: nowrap; }
+  .add-btn.done { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 28px 10px; }
+  .footnote { font-size: 10.5px; line-height: 1.6; color: var(--muted); margin: 16px 2px 0; }
+
+  /* ── 실시간 동기화 상태바 ── */
+  .livebar { display: flex; align-items: center; gap: 8px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; padding: 8px 9px 8px 12px;
+    margin: 0 0 12px; box-shadow: var(--shadow); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa0aa; flex: 0 0 auto; }
+  .livebar.on .live-dot { background: var(--accent); animation: livePulse 2.6s infinite; }
+  .livebar.busy .live-dot { background: var(--gold); animation: livePulse 1s infinite; }
+  @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(255,0,51,0.45); }
+    70% { box-shadow: 0 0 0 7px rgba(255,0,51,0); } 100% { box-shadow: 0 0 0 0 rgba(255,0,51,0); } }
+  .live-text { flex: 1; min-width: 0; font-size: 11px; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; line-height: 1.4; }
+  .live-btn { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800;
+    padding: 7px 10px; border-radius: 9px; cursor: pointer; }
+  .live-btn:disabled { opacity: 0.55; }
+
+  /* ── 실시간 새 인기 영상 피드 ── */
+  .livefeed { margin-top: 20px; }
+  .lf-head { margin-bottom: 9px; }
+  .lf-title { font-family: 'Black Han Sans', 'Pretendard', sans-serif; font-size: 17px;
+    margin: 0 0 3px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+  .lf-count { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 999px; }
+  .lf-sub { font-size: 11.5px; color: var(--muted); margin: 0; }
+  .lcard { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 14px; padding: 11px 13px; margin-bottom: 9px; box-shadow: var(--shadow); }
+  .lcard-top { display: flex; gap: 11px; align-items: flex-start; }
+  .lbody { min-width: 0; flex: 1; }
+  .lcard-top + .lfoot { margin-top: 9px; }
+  .ltags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 5px; }
+  .lwhen { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
+  .ltitle { font-size: 14px; font-weight: 800; margin: 0 0 3px; line-height: 1.32; letter-spacing: -0.01em; }
+  .lsub { font-size: 11.5px; color: var(--muted); margin: 0 0 8px; }
+  .lfoot { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ask-sm { display: inline-block; text-decoration: none; background: var(--accent); color: #fff;
+    border: 0; font-family: inherit; cursor: pointer; -webkit-appearance: none;
+    font-size: 11.5px; font-weight: 800; padding: 8px 12px; border-radius: 9px; white-space: nowrap;
+    min-height: 34px; }
+  .ask-sm:active { transform: scale(0.97); }
+  .lcard-top { cursor: pointer; border-radius: 10px; }
+  .lcard-top:active { background: var(--accent-soft); }
+
+  /* ── 영상 보기 바텀시트 ── */
+  .lmask { position: fixed; inset: 0; background: rgba(6,6,10,0.55); opacity: 0;
+    transition: opacity 0.18s ease; z-index: 60; }
+  .lsheet-wrap { position: fixed; inset: 0; z-index: 61; display: none; }
+  .lsheet-wrap.on { display: block; }
+  .lsheet-wrap.on .lmask { opacity: 1; }
+  .lsheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88vh; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; background: var(--surface); color: var(--ink);
+    border-radius: 20px 20px 0 0; border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
+    padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(14px); transition: transform 0.2s ease; }
+  .lsheet-wrap.on .lsheet { transform: translateY(0); }
+  @media (min-width: 620px) {
+    .lsheet { left: 50%; right: auto; width: 520px; margin-left: -260px; border-radius: 20px;
+      bottom: 24px; padding-bottom: 18px; }
+  }
+  .lgrip { width: 44px; height: 4px; border-radius: 999px; background: var(--border); margin: 4px auto 12px; }
+  .lprev { position: relative; border-radius: 13px; overflow: hidden; background: var(--surface-2);
+    aspect-ratio: 16 / 9; margin-bottom: 12px; }
+  .lprev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lprev.noimg img { display: none; }
+  .lsheet-title { font-size: 15.5px; font-weight: 800; line-height: 1.34; letter-spacing: -0.01em; margin: 0 0 5px; }
+  .lsheet-sub { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+  .lurl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink);
+    background: var(--surface-2); border: 1px dashed var(--border); border-radius: 10px;
+    padding: 9px 10px; word-break: break-all; line-height: 1.5; user-select: all; }
+  .lcopied { display: none; font-size: 12px; font-weight: 800; color: #0a8f4a; margin: 8px 0 0; }
+  .lcopied.on { display: block; }
+  @media (prefers-color-scheme: dark) { .lcopied { color: #3ddc84; } }
+  .lacts { display: grid; gap: 8px; margin-top: 12px; }
+  .yt-open-btn, .yt-chat-btn { display: flex; align-items: center; justify-content: center; min-height: 48px;
+    border-radius: 13px; text-decoration: none; font-weight: 800; font-size: 14px; text-align: center; }
+  .yt-open-btn { background: var(--accent); color: #fff; }
+  .yt-chat-btn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
+  .yt-open-btn:active, .yt-chat-btn:active { transform: scale(0.985); }
+  .lfoot2 { display: flex; gap: 8px; margin-top: 8px; }
+  .lfoot2 .add-btn { flex: 1; min-height: 44px; font-size: 12.5px; }
+  .lclose { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12.5px;
+    font-weight: 700; cursor: pointer; }
+
+  /* ── 내 영상 리스트 탭 ── */
+  .quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .ask-link { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 8px;
+    border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+    text-decoration: none; font-weight: 700; font-size: 12.5px; }
+  .hero { background: var(--board); color: #fff; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; }
+  .hero-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    color: #ff6b81; background: rgba(255,59,92,0.16); padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .kpi { background: rgba(255,255,255,0.06); border-radius: 11px; padding: 9px; }
+  .kpi-label { font-size: 10.5px; color: #a1a1aa; margin-bottom: 3px; }
+  .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 14px; margin-bottom: 12px; }
+  .card-title { font-size: 14.5px; font-weight: 800; margin: 0 0 11px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--ink); font-size: 13.5px; font-family: inherit; }
+  .btn { width: 100%; padding: 11px; border: 0; border-radius: 11px; background: var(--accent); color: #fff;
+    font-weight: 800; font-size: 13.5px; cursor: pointer; margin-top: 2px; }
+  .item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .chk { width: 21px; height: 21px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+  .item-body { flex: 1; min-width: 0; }
+  .item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .item-title { font-weight: 700; font-size: 14px; }
+  .item.done .item-title { text-decoration: line-through; color: var(--muted); }
+  .cat-tag { display: inline-block; background: var(--accent-soft); color: var(--accent); padding: 2px 7px;
+    border-radius: 6px; font-size: 10.5px; font-weight: 800; margin-right: 5px; }
+  .item-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; word-break: break-all; }
+  .item-meta a { color: var(--accent); text-decoration: none; }
+  .del { background: transparent; border: 0; color: var(--muted); font-size: 11.5px; cursor: pointer; padding: 2px 6px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabbar">
+    <button class="tab on" id="tabHot">🔥 주제별 인기·급등</button>
+    <button class="tab" id="tabList">📝 내 영상 리스트</button>
+  </div>
+
+  <!-- ══════════ TAB 1 : 주제별 인기·급등 ══════════ -->
+  <section id="paneHot">
+    <div class="livebar" id="liveBar">
+      <span class="live-dot" id="liveDot"></span>
+      <span class="live-text" id="liveText">실시간 동기화 준비 중…</span>
+      <button class="live-btn" id="liveBtn" type="button">지금 동기화</button>
+    </div>
+
+    <div class="board">
+      <p class="board-kicker">TOPIC CHART · KR</p>
+      <h1 class="board-title">오늘·이번주·이번달<br>주제별 인기 급등 차트</h1>
+      <p class="board-sub" id="boardSub">실시간 동기화 · 로드자전거 · 정치 · 동물 · 음식 · 재테크</p>
+      <div class="board-stats">
+        <div class="bstat"><b id="statCount">30</b><span>영상</span></div>
+        <div class="bstat"><b>5</b><span>주제</span></div>
+        <div class="bstat"><b id="statHot">14</b><span>급등</span></div>
+        <div class="bstat"><b>3</b><span>기간</span></div>
+      </div>
+    </div>
+
+    <a class="spot" id="spotLink" href="https://www.youtube.com/watch?v=95zWteJi-Hw">
+      <div class="vthumb">
+        <img class="v-thumb" id="spotThumb" src="thumbs/95zWteJi-Hw.jpg" alt="" width="96" height="54" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+      </div>
+      <div class="spot-body">
+        <p class="spot-label">⚡ 지금 가장 빠른 상승</p>
+        <p class="spot-title" id="spotTitle">이 마을은 동물을 부르면 동물이 됨</p>
+        <p class="spot-sub" id="spotSub">낭만박상환 · 4시간 전 · 조회수 488,165회 · 시간당 ≈122,041회 페이스</p>
+      </div>
+    </a>
+
+    <div class="filters">
+      <div class="flabel">주제</div>
+      <div class="frow" id="topicChips">
+        <button class="chip active" data-topic="전체">전체 <i>30</i></button>
+        <button class="chip" data-topic="로드자전거">🚴 로드자전거 <i>6</i></button>
+        <button class="chip" data-topic="정치">🏛️ 정치 <i>6</i></button>
+        <button class="chip" data-topic="동물">🐾 동물 <i>6</i></button>
+        <button class="chip" data-topic="음식">🍜 음식 <i>6</i></button>
+        <button class="chip" data-topic="재테크">📈 재테크 <i>6</i></button>
+      </div>
+      <div class="flabel">기간</div>
+      <div class="frow" id="periodChips">
+        <button class="chip active" data-period="전체">전체 <i>30</i></button>
+        <button class="chip" data-period="오늘">오늘 <i>8</i></button>
+        <button class="chip" data-period="이번주">이번주 <i>15</i></button>
+        <button class="chip" data-period="이번달">이번달 <i>7</i></button>
+      </div>
+      <div class="flabel">정렬 <span style="font-weight:600;letter-spacing:0;opacity:0.75">(다시 누르면 ↑/↓ 반대로)</span></div>
+      <div class="sorts">
+        <button class="sort active" data-sort="views">↓ 조회수순</button>
+        <button class="sort" data-sort="hot">↓ 급등·인기순</button>
+        <button class="sort" data-sort="latest">↓ 최신순</button>
+      </div>
+      <div class="countline" id="countLine">30개 영상</div>
+    </div>
+
+    <section class="livefeed" id="liveFeedWrap" style="margin-top:0;margin-bottom:14px">
+      <div class="lf-head">
+        <h2 class="lf-title">🔴 오늘 실시간 새 인기 영상 <span class="lf-count" id="feedCount">0</span></h2>
+        <p class="lf-sub">매일·열 때마다 유튜브에서 새로 긁어온 인기 영상이에요 — 누르면 바로 열어볼 수 있어요.</p>
+      </div>
+      <div id="liveFeed"><div class="empty">실시간 새 인기 영상을 불러오는 중이에요...</div></div>
+    </section>
+
+    <div id="chartList">
+      <article class="vcard" data-topic="로드자전거" data-period="오늘" data-views="2017" data-hours="3" data-hot="0" data-id="5W1pJa0x0t8">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/5W1pJa0x0t8.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag road">🚴 로드자전거</span><span class="period-tag p-today">오늘</span></div>
+            <h3 class="vtitle">캐니언 1,400만 원 vs 피나렐로 2,200만 원, 로드바이크 가격표의 진실</h3>
+            <p class="vsub">평지요정 · 3시간 전 · 13:20</p>
+            <p class="vnote">값비싼 로드바이크 가격 비교 · 오늘 올라온 국산 채널</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>2,017</b><span>회 · 2천 · ≈672/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="5W1pJa0x0t8" href="https://www.youtube.com/watch?v=5W1pJa0x0t8">영상 보기 ↗</a>
+            <button class="add-btn" data-add="5W1pJa0x0t8">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="로드자전거" data-period="오늘" data-views="14802" data-hours="22" data-hot="0" data-id="Dz77DH52ff0">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/Dz77DH52ff0.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag road">🚴 로드자전거</span><span class="period-tag p-today">오늘</span></div>
+            <h3 class="vtitle">WTB Macro vs Silca RCG 4 Timed Test</h3>
+            <p class="vsub">The Bicycle Station · 22시간 전 · 17:09</p>
+            <p class="vnote">타이어·셋업 실측 비교, 오늘 해외 로드 채널 중 조회수 1위</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>14,802</b><span>회 · 1.4만 · ≈672/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="Dz77DH52ff0" href="https://www.youtube.com/watch?v=Dz77DH52ff0">영상 보기 ↗</a>
+            <button class="add-btn" data-add="Dz77DH52ff0">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="로드자전거" data-period="이번주" data-views="132115" data-hours="30" data-hot="0" data-id="oMfv0NZsOQM">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/oMfv0NZsOQM.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag road">🚴 로드자전거</span><span class="period-tag p-week">이번주</span></div>
+            <h3 class="vtitle">한국의 새 발명품이 자전거를 영원히 바꿀 수 있다 — 유럽이 긴장하고 있다</h3>
+            <p class="vsub">대한민국 프로젝트 · 1일 전 · 27:11</p>
+            <p class="vnote">하루 만에 13만 — 이번 주 자전거 주제 최고 상승</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>132,115</b><span>회 · 13만 · ≈4.4천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="oMfv0NZsOQM" href="https://www.youtube.com/watch?v=oMfv0NZsOQM">영상 보기 ↗</a>
+            <button class="add-btn" data-add="oMfv0NZsOQM">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="로드자전거" data-period="이번주" data-views="38912" data-hours="30" data-hot="0" data-id="HMXrgPWbexA">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/HMXrgPWbexA.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag road">🚴 로드자전거</span><span class="period-tag p-week">이번주</span></div>
+            <h3 class="vtitle">The Fastest Aero Wheels Aren&#x27;t What You&#x27;d Expect | NERO Show</h3>
+            <p class="vsub">NERO Cycling · 1일 전 · 1:22:39</p>
+            <p class="vnote">에어로 휠 실측 토크, 해외 로드 채널 인기</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>38,912</b><span>회 · 3.8만 · ≈1.3천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="HMXrgPWbexA" href="https://www.youtube.com/watch?v=HMXrgPWbexA">영상 보기 ↗</a>
+            <button class="add-btn" data-add="HMXrgPWbexA">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="로드자전거" data-period="이번주" data-views="33675" data-hours="72" data-hot="0" data-id="uina9mJI4bc">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/uina9mJI4bc.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag road">🚴 로드자전거</span><span class="period-tag p-week">이번주</span></div>
+            <h3 class="vtitle">무게 7kg대 ㄷㄷ 벨기에의 에어로 머신! 55% 할인 리들리 노아 패스트 3.0</h3>
+            <p class="vsub">자전거는 임프로 · 3일 전 · 18:21</p>
+            <p class="vnote">리들리 노아 패스트 3.0 리뷰 · 연말 할인 정보</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>33,675</b><span>회 · 3.3만 · ≈467/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="uina9mJI4bc" href="https://www.youtube.com/watch?v=uina9mJI4bc">영상 보기 ↗</a>
+            <button class="add-btn" data-add="uina9mJI4bc">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="로드자전거" data-period="이번달" data-views="152179" data-hours="336" data-hot="0" data-id="sh2vIgby9f8">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/sh2vIgby9f8.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag road">🚴 로드자전거</span><span class="period-tag p-month">이번달</span></div>
+            <h3 class="vtitle">드디어 기변했습니다! 피나렐로 도그마, 왜? 최고의 로드자전거 인지 직접 타보니 다르긴 하네요, pinarello dogma f</h3>
+            <p class="vsub">민디_Mindy · 2주 전 · 17:36</p>
+            <p class="vnote">이번 달 로드자전거 주제 최다 조회</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>152,179</b><span>회 · 15만 · ≈452/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="sh2vIgby9f8" href="https://www.youtube.com/watch?v=sh2vIgby9f8">영상 보기 ↗</a>
+            <button class="add-btn" data-add="sh2vIgby9f8">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="정치" data-period="오늘" data-views="814069" data-hours="23" data-hot="1" data-id="7uT_4nyVol0">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/7uT_4nyVol0.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag pol">🏛️ 정치</span><span class="period-tag p-today">오늘</span><span class="hot">🔥 급등 ≈3.5만/h</span></div>
+            <h3 class="vtitle">투명인간 이재명ㅋㅋㅋ #트럼프 #이재명 #g20</h3>
+            <p class="vsub">손상대TV2 · 23시간 전 · 2:37</p>
+            <p class="vnote">하루 만에 81만 — 오늘 정치 주제 최고 조회</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>814,069</b><span>회 · 81만 · ≈3.5만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="7uT_4nyVol0" href="https://www.youtube.com/watch?v=7uT_4nyVol0">영상 보기 ↗</a>
+            <button class="add-btn" data-add="7uT_4nyVol0">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="정치" data-period="오늘" data-views="437689" data-hours="10" data-hot="1" data-id="ei-b8k51LOU">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/ei-b8k51LOU.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag pol">🏛️ 정치</span><span class="period-tag p-today">오늘</span><span class="hot">🔥 급등 ≈4.4만/h</span></div>
+            <h3 class="vtitle">민주당의 조희대 대법원장 탄핵에 대한 검은 속내를 제대로 까발리는 개혁신당 천하람의원</h3>
+            <p class="vsub">자유한국 · 10시간 전 · 1:28</p>
+            <p class="vnote">10시간 만에 43만 — 시간당 상승폭 최상위</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>437,689</b><span>회 · 43만 · ≈4.4만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="ei-b8k51LOU" href="https://www.youtube.com/watch?v=ei-b8k51LOU">영상 보기 ↗</a>
+            <button class="add-btn" data-add="ei-b8k51LOU">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="정치" data-period="이번주" data-views="1144275" data-hours="72" data-hot="1" data-id="mYAAUMPtw1o">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/mYAAUMPtw1o.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag pol">🏛️ 정치</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈1.6만/h</span></div>
+            <h3 class="vtitle">김재원이 서영교에게 &#x27;서팔계&#x27;로 고소당한 썰</h3>
+            <p class="vsub">정치신세계 · 3일 전 · 1:00</p>
+            <p class="vnote">이번 주 정치 주제 조회수 1위 (3일 만에 114만)</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>1,144,275</b><span>회 · 114만 · ≈1.6만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="mYAAUMPtw1o" href="https://www.youtube.com/watch?v=mYAAUMPtw1o">영상 보기 ↗</a>
+            <button class="add-btn" data-add="mYAAUMPtw1o">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="정치" data-period="이번주" data-views="1013432" data-hours="72" data-hot="1" data-id="MuDKDwLF_c8">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/MuDKDwLF_c8.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag pol">🏛️ 정치</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈1.4만/h</span></div>
+            <h3 class="vtitle">조희대가 한 짓은 30년 전 정치검찰도 회피했던 일!</h3>
+            <p class="vsub">뉴스브런치 · 3일 전 · 0:42</p>
+            <p class="vnote">3일 만에 101만 — 조희대 탄핵 이슈</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>1,013,432</b><span>회 · 101만 · ≈1.4만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="MuDKDwLF_c8" href="https://www.youtube.com/watch?v=MuDKDwLF_c8">영상 보기 ↗</a>
+            <button class="add-btn" data-add="MuDKDwLF_c8">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="정치" data-period="이번주" data-views="474594" data-hours="120" data-hot="0" data-id="UmpNRD7vorc">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/UmpNRD7vorc.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag pol">🏛️ 정치</span><span class="period-tag p-week">이번주</span></div>
+            <h3 class="vtitle">“대한민국에 정치가 있어요?” 정일영 교수의 직언</h3>
+            <p class="vsub">브리핑코리아 · 5일 전 · 0:27</p>
+            <p class="vnote">5일 만에 47만</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>474,594</b><span>회 · 47만 · ≈4.0천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="UmpNRD7vorc" href="https://www.youtube.com/watch?v=UmpNRD7vorc">영상 보기 ↗</a>
+            <button class="add-btn" data-add="UmpNRD7vorc">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="정치" data-period="이번달" data-views="26695" data-hours="336" data-hot="0" data-id="3Z3061zvF6E">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/3Z3061zvF6E.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag pol">🏛️ 정치</span><span class="period-tag p-month">이번달</span></div>
+            <h3 class="vtitle">유시민 &quot;민주당 망해가는 증상&quot;...&quot;극단행태, 안타깝다&quot; [정치ON] / YTN</h3>
+            <p class="vsub">YTN · 2주 전 · 27:31</p>
+            <p class="vnote">2주 전 YTN 정치ON 클립</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>26,695</b><span>회 · 2.6만 · ≈79/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="3Z3061zvF6E" href="https://www.youtube.com/watch?v=3Z3061zvF6E">영상 보기 ↗</a>
+            <button class="add-btn" data-add="3Z3061zvF6E">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="동물" data-period="오늘" data-views="817022" data-hours="22" data-hot="1" data-id="L2rHbTWRiI4">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/L2rHbTWRiI4.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag ani">🐾 동물</span><span class="period-tag p-today">오늘</span><span class="hot">🔥 급등 ≈3.7만/h</span></div>
+            <h3 class="vtitle">Ranking Dogs Getting Wrecked🐶🤪 #funnyanimals  #ranking  #oopszoo #handdrawn</h3>
+            <p class="vsub">Oops Zoo · 22시간 전 · 0:25</p>
+            <p class="vnote">숏폼 · 하루 만에 81만</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>817,022</b><span>회 · 81만 · ≈3.7만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="L2rHbTWRiI4" href="https://www.youtube.com/watch?v=L2rHbTWRiI4">영상 보기 ↗</a>
+            <button class="add-btn" data-add="L2rHbTWRiI4">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="동물" data-period="오늘" data-views="488165" data-hours="4" data-hot="1" data-id="95zWteJi-Hw">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/95zWteJi-Hw.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag ani">🐾 동물</span><span class="period-tag p-today">오늘</span><span class="hot">🔥 급등 ≈12.2만/h</span></div>
+            <h3 class="vtitle">이 마을은 동물을 부르면 동물이 됨</h3>
+            <p class="vsub">낭만박상환 · 4시간 전 · 1:13</p>
+            <p class="vnote">4시간 만에 48만 — 오늘 최고 상승 속도</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>488,165</b><span>회 · 48만 · ≈12.2만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="95zWteJi-Hw" href="https://www.youtube.com/watch?v=95zWteJi-Hw">영상 보기 ↗</a>
+            <button class="add-btn" data-add="95zWteJi-Hw">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="동물" data-period="이번주" data-views="9105119" data-hours="144" data-hot="1" data-id="cYcn5O-ceZg">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/cYcn5O-ceZg.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag ani">🐾 동물</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈6.3만/h</span></div>
+            <h3 class="vtitle">아기 강아지들의 배변 훈련 #강아지 #귀여운강아지 #배변훈련 #shorts #동물</h3>
+            <p class="vsub">길거리캐스팅 · 6일 전 · 0:21</p>
+            <p class="vnote">6일 만에 910만 — 이번 주 동물 주제 압도적 1위</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>9,105,119</b><span>회 · 910만 · ≈6.3만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="cYcn5O-ceZg" href="https://www.youtube.com/watch?v=cYcn5O-ceZg">영상 보기 ↗</a>
+            <button class="add-btn" data-add="cYcn5O-ceZg">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="동물" data-period="이번주" data-views="5300960" data-hours="96" data-hot="1" data-id="L1kRazcox6k">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/L1kRazcox6k.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag ani">🐾 동물</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈5.5만/h</span></div>
+            <h3 class="vtitle">동물에게서 묘한 낯선 기운을 느낀 남자</h3>
+            <p class="vsub">똥꾸뇨옹 · 4일 전 · 0:24</p>
+            <p class="vnote">4일 만에 530만</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>5,300,960</b><span>회 · 530만 · ≈5.5만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="L1kRazcox6k" href="https://www.youtube.com/watch?v=L1kRazcox6k">영상 보기 ↗</a>
+            <button class="add-btn" data-add="L1kRazcox6k">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="동물" data-period="이번주" data-views="3414226" data-hours="168" data-hot="1" data-id="6PguARmkXyY">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/6PguARmkXyY.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag ani">🐾 동물</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈2.0만/h</span></div>
+            <h3 class="vtitle">쫓겨나도 다시 다가온 펭귄 그토록 절박했던 이유</h3>
+            <p class="vsub">서울행 · 7일 전 · 0:45</p>
+            <p class="vnote">7일 만에 341만 — 감동 사연형</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>3,414,226</b><span>회 · 341만 · ≈2.0만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="6PguARmkXyY" href="https://www.youtube.com/watch?v=6PguARmkXyY">영상 보기 ↗</a>
+            <button class="add-btn" data-add="6PguARmkXyY">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="동물" data-period="이번달" data-views="142540" data-hours="336" data-hot="0" data-id="6ZYonxBMdnM">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/6ZYonxBMdnM.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag ani">🐾 동물</span><span class="period-tag p-month">이번달</span></div>
+            <h3 class="vtitle">[새롭동물농장] 🚨 귀여움 주의!🚨 이 구역의 짱 귀요미들 짱이 &amp; 슈바오 나가요~ / EP.1298 #동물농장 #animalfarm</h3>
+            <p class="vsub">SBS STORY · 2주 전 · 14:48</p>
+            <p class="vnote">이번 달 동물 주제 롱폼 최다 조회</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>142,540</b><span>회 · 14만 · ≈424/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="6ZYonxBMdnM" href="https://www.youtube.com/watch?v=6ZYonxBMdnM">영상 보기 ↗</a>
+            <button class="add-btn" data-add="6ZYonxBMdnM">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="음식" data-period="오늘" data-views="339318" data-hours="21" data-hot="1" data-id="rR3LUWG-pFQ">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/rR3LUWG-pFQ.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag food">🍜 음식</span><span class="period-tag p-today">오늘</span><span class="hot">🔥 급등 ≈1.6만/h</span></div>
+            <h3 class="vtitle">크리스마스 사이드 메뉴, 직접 만드는 게 나을까? | Sorted Food</h3>
+            <p class="vsub">Sorted Food · 21시간 전 · 21:58</p>
+            <p class="vnote">연말 홈파티 메뉴 비교 · 오늘 음식 주제 최고 조회</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>339,318</b><span>회 · 33만 · ≈1.6만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="rR3LUWG-pFQ" href="https://www.youtube.com/watch?v=rR3LUWG-pFQ">영상 보기 ↗</a>
+            <button class="add-btn" data-add="rR3LUWG-pFQ">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="음식" data-period="이번주" data-views="2237571" data-hours="144" data-hot="1" data-id="zOitUjW9Wls">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/zOitUjW9Wls.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag food">🍜 음식</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈1.6만/h</span></div>
+            <h3 class="vtitle">(ENG) 성심당 잘한다 잘한다 하니까 한도 끝도 없구나 욕심쟁이 성심당(p) | 성심당 부띠끄 케이크 리뷰 | 할명수 ep.310</h3>
+            <p class="vsub">할명수 · 6일 전 · 23:21</p>
+            <p class="vnote">6일 만에 223만 — 이번 주 음식 주제 1위</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>2,237,571</b><span>회 · 223만 · ≈1.6만/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="zOitUjW9Wls" href="https://www.youtube.com/watch?v=zOitUjW9Wls">영상 보기 ↗</a>
+            <button class="add-btn" data-add="zOitUjW9Wls">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="음식" data-period="이번주" data-views="560673" data-hours="96" data-hot="1" data-id="UbXsoMafV8Y">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/UbXsoMafV8Y.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag food">🍜 음식</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈5.8천/h</span></div>
+            <h3 class="vtitle">군대음식</h3>
+            <p class="vsub">웃기시네 · 4일 전 · 4:25</p>
+            <p class="vnote">4일 만에 56만 · 스케치 코미디</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>560,673</b><span>회 · 56만 · ≈5.8천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="UbXsoMafV8Y" href="https://www.youtube.com/watch?v=UbXsoMafV8Y">영상 보기 ↗</a>
+            <button class="add-btn" data-add="UbXsoMafV8Y">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="음식" data-period="이번주" data-views="1002246" data-hours="144" data-hot="1" data-id="xozJ9IE771Q">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/xozJ9IE771Q.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag food">🍜 음식</span><span class="period-tag p-week">이번주</span><span class="hot">🔥 급등 ≈7.0천/h</span></div>
+            <h3 class="vtitle">2026년 한국에서 바이럴됐던 음식요약</h3>
+            <p class="vsub">만렙백수 · 6일 전 · 0:32</p>
+            <p class="vnote">6일 만에 100만 — 올해 유행 음식 정리</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>1,002,246</b><span>회 · 100만 · ≈7.0천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="xozJ9IE771Q" href="https://www.youtube.com/watch?v=xozJ9IE771Q">영상 보기 ↗</a>
+            <button class="add-btn" data-add="xozJ9IE771Q">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="음식" data-period="이번달" data-views="1459251" data-hours="336" data-hot="0" data-id="Amqe5kh5tvo">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/Amqe5kh5tvo.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag food">🍜 음식</span><span class="period-tag p-month">이번달</span></div>
+            <h3 class="vtitle">매일 같은 음식을 먹는다는 노르웨이 식사</h3>
+            <p class="vsub">이엑스피 EXP · 2주 전 · 0:31</p>
+            <p class="vnote">2주 만에 145만 — 이번 달 음식 주제 최다 조회</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>1,459,251</b><span>회 · 145만 · ≈4.3천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="Amqe5kh5tvo" href="https://www.youtube.com/watch?v=Amqe5kh5tvo">영상 보기 ↗</a>
+            <button class="add-btn" data-add="Amqe5kh5tvo">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="음식" data-period="이번달" data-views="623814" data-hours="312" data-hot="0" data-id="wRYbWI-nEik">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/wRYbWI-nEik.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag food">🍜 음식</span><span class="period-tag p-month">이번달</span></div>
+            <h3 class="vtitle">맛잘알 한고은부부가 극찬하는 전자레인지 1분 음식</h3>
+            <p class="vsub">셀럽의 인생템 · 13일 전 · 0:18</p>
+            <p class="vnote">13일 만에 62만</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>623,814</b><span>회 · 62만 · ≈2.0천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="wRYbWI-nEik" href="https://www.youtube.com/watch?v=wRYbWI-nEik">영상 보기 ↗</a>
+            <button class="add-btn" data-add="wRYbWI-nEik">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="재테크" data-period="오늘" data-views="13366" data-hours="16" data-hot="0" data-id="YR2gmSkOPQI">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/YR2gmSkOPQI.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag fin">📈 재테크</span><span class="period-tag p-today">오늘</span></div>
+            <h3 class="vtitle">저는 이렇게 &#x27;저평가된 주식&#x27;을 찾아냅니다 (이재용 회계사)</h3>
+            <p class="vsub">월급쟁이부자들TV · 16시간 전 · 13:41</p>
+            <p class="vnote">오늘 재테크 주제 최고 조회</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>13,366</b><span>회 · 1.3만 · ≈835/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="YR2gmSkOPQI" href="https://www.youtube.com/watch?v=YR2gmSkOPQI">영상 보기 ↗</a>
+            <button class="add-btn" data-add="YR2gmSkOPQI">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="재테크" data-period="이번주" data-views="381138" data-hours="168" data-hot="0" data-id="UVPcD8g4swk">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/UVPcD8g4swk.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag fin">📈 재테크</span><span class="period-tag p-week">이번주</span></div>
+            <h3 class="vtitle">금리 또 올렸다! 집값은 이렇게 됩니다</h3>
+            <p class="vsub">재테크읽어주는 파일럿 · 7일 전 · 18:29</p>
+            <p class="vnote">7일 만에 38만 — 금리·집값 이슈</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>381,138</b><span>회 · 38만 · ≈2.3천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="UVPcD8g4swk" href="https://www.youtube.com/watch?v=UVPcD8g4swk">영상 보기 ↗</a>
+            <button class="add-btn" data-add="UVPcD8g4swk">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="재테크" data-period="이번주" data-views="243469" data-hours="144" data-hot="0" data-id="FlVtZJ4IiYM">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/FlVtZJ4IiYM.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag fin">📈 재테크</span><span class="period-tag p-week">이번주</span></div>
+            <h3 class="vtitle">공포에 빠진 코스피… 이번에는 또 무슨 일이 벌어진 걸까?</h3>
+            <p class="vsub">재테크읽어주는 파일럿 · 6일 전 · 11:09</p>
+            <p class="vnote">6일 만에 24만 — 코스피 급락 해설</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>243,469</b><span>회 · 24만 · ≈1.7천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="FlVtZJ4IiYM" href="https://www.youtube.com/watch?v=FlVtZJ4IiYM">영상 보기 ↗</a>
+            <button class="add-btn" data-add="FlVtZJ4IiYM">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="재테크" data-period="이번주" data-views="223043" data-hours="48" data-hot="0" data-id="gdA1jT3Mld8">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/gdA1jT3Mld8.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag fin">📈 재테크</span><span class="period-tag p-week">이번주</span></div>
+            <h3 class="vtitle">오늘 코스피가 갑자기 무너진 이유…하락 직전 무슨 일이 있었나</h3>
+            <p class="vsub">재테크읽어주는 파일럿 · 2일 전 · 11:06</p>
+            <p class="vnote">2일 만에 22만 — 가장 빠른 상승</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>223,043</b><span>회 · 22만 · ≈4.6천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="gdA1jT3Mld8" href="https://www.youtube.com/watch?v=gdA1jT3Mld8">영상 보기 ↗</a>
+            <button class="add-btn" data-add="gdA1jT3Mld8">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="재테크" data-period="이번달" data-views="1011236" data-hours="192" data-hot="1" data-id="XsitMZMhjhg">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/XsitMZMhjhg.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag fin">📈 재테크</span><span class="period-tag p-month">이번달</span><span class="hot">🔥 급등 ≈5.3천/h</span></div>
+            <h3 class="vtitle">&quot;현금 이 정도 있다면 무작정 모으는 걸 멈추세요.&quot; 3천만원→10억을 만드는 과정을 알려드릴게요 (직장인 재테크 필수 강의 | 잔쟈니)</h3>
+            <p class="vsub">월급쟁이부자들TV · 8일 전 · 17:27</p>
+            <p class="vnote">8일 만에 101만 — 이번 달 재테크 최다 조회</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>1,011,236</b><span>회 · 101만 · ≈5.3천/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="XsitMZMhjhg" href="https://www.youtube.com/watch?v=XsitMZMhjhg">영상 보기 ↗</a>
+            <button class="add-btn" data-add="XsitMZMhjhg">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+      <article class="vcard" data-topic="재테크" data-period="이번달" data-views="256442" data-hours="336" data-hot="0" data-id="hx6_GSzfTBw">
+        <div class="vcard-top">
+          <div class="vthumb">
+            <img class="v-thumb" src="thumbs/hx6_GSzfTBw.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+            <span class="rank" data-rank>1</span>
+          </div>
+          <div class="vmeta">
+            <div class="vtags"><span class="topic-tag fin">📈 재테크</span><span class="period-tag p-month">이번달</span></div>
+            <h3 class="vtitle">2027년 금리인상 시대 온다... 주식 다 팔아야 할까?</h3>
+            <p class="vsub">재테크읽어주는 파일럿 · 2주 전 · 10:28</p>
+            <p class="vnote">2주 만에 25만 — 내년 금리 전망</p>
+          </div>
+        </div>
+        <div class="vfoot">
+          <div class="vnum"><b>256,442</b><span>회 · 25만 · ≈763/h</span></div>
+          <div class="vactions">
+            <a class="vid-link" data-vid-id="hx6_GSzfTBw" href="https://www.youtube.com/watch?v=hx6_GSzfTBw">영상 보기 ↗</a>
+            <button class="add-btn" data-add="hx6_GSzfTBw">+ 내 리스트에 담기</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="footnote" id="footnote">조회수는 실시간 동기화 시점 값이에요. ‘2천’처럼 짧게 적힌 값은 유튜브 화면 표기 그대로이고, ≈N/h 는 조회수÷업로드 경과시간으로 계산한 상승 속도 근사치예요. 출처: 유튜브 검색(업로드 날짜 오늘·이번주·이번달 + 조회수·인기 정렬).</p>
+  </section>
+
+  <!-- ══════════ TAB 2 : 내 영상 리스트 ══════════ -->
+  <section id="paneList" class="hidden">
+    <div class="quick-actions">
+      <a class="ask-link" href="prompt:유튜브 노트 미니앱에 담아둔 영상 핵심만 요약해줘">담은 영상 요약 부탁하기 →</a>
+      <a class="ask-link" href="prompt:유튜브 노트 미니앱의 주제별 인기·급등 차트에서 내 관심 주제 영상 더 찾아줘">관심 주제 영상 더 찾기 →</a>
+    </div>
+
+    <div class="hero">
+      <span class="hero-badge">MY WATCH LIST</span>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">볼 영상</div><div class="kpi-val" id="kTodo">0개</div></div>
+        <div class="kpi"><div class="kpi-label">시청 완료</div><div class="kpi-val" id="kDone">0개</div></div>
+        <div class="kpi"><div class="kpi-label">전체</div><div class="kpi-val" id="kTotal">0개</div></div>
+      </div>
+    </div>
+
+    <div class="frow" id="catFilters" style="margin-bottom:12px">
+      <button class="chip active" data-cat="전체">전체</button>
+      <button class="chip" data-cat="로드사이클">🚴 로드사이클</button>
+      <button class="chip" data-cat="재테크/코인">📈 재테크·코인</button>
+      <button class="chip" data-cat="정치">🏛️ 정치</button>
+      <button class="chip" data-cat="동물">🐾 동물</button>
+      <button class="chip" data-cat="음식">🍜 음식</button>
+      <button class="chip" data-cat="기타">🎬 기타</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">보고 싶은 영상 · 채널 추가</h2>
+      <div class="form-grid">
+        <div><label>제목 / 채널명</label><input type="text" id="yTitle" placeholder="예: 에어로 자세 교정 팁"></div>
+        <div><label>카테고리</label>
+          <select id="yCat">
+            <option value="로드사이클">로드사이클</option>
+            <option value="재테크/코인">재테크/코인</option>
+            <option value="정치">정치</option>
+            <option value="동물">동물</option>
+            <option value="음식">음식</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="full"><label>유튜브 링크</label><input type="url" id="yUrl" placeholder="https://youtu.be/..."></div>
+        <div class="full"><label>메모</label><input type="text" id="yMemo" placeholder="왜 볼 건지, 요약 포인트 등"></div>
+        <div class="full"><button class="btn" id="addBtn">영상 저장</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">영상 목록</h2>
+      <div id="videoList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ 영상 보기 바텀시트 ══════════ -->
+<div class="lsheet-wrap" id="liveSheet" aria-hidden="true">
+  <div class="lmask" data-live-close></div>
+  <div class="lsheet" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
+    <div class="lgrip"></div>
+    <div class="lprev" id="lsPrev">
+      <img id="lsThumb" src="" alt="" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+    </div>
+    <h3 class="lsheet-title" id="lsTitle"></h3>
+    <p class="lsheet-sub" id="lsSub"></p>
+    <div class="lurl" id="lsUrl"></div>
+    <p class="lcopied" id="lsCopied">✅ 영상 주소 복사됨!</p>
+    <div class="lacts">
+      <a class="yt-open-btn" id="lsOpen" href="https://m.youtube.com/" target="_blank" rel="noopener">유튜브 앱/웹 열기 ↗</a>
+      <a class="yt-chat-btn" href="prompt:유튜브 미니앱에서 방금 고른 실시간 새 인기 영상 링크 바로 보내줘">채팅으로 링크 받기</a>
+    </div>
+    <div class="lfoot2">
+      <button class="add-btn" type="button" id="lsAdd">+ 내 리스트에 담기</button>
+      <button class="lclose" type="button" data-live-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ───────── 탭 ───────── */
+const paneHot = document.getElementById('paneHot');
+const paneList = document.getElementById('paneList');
+const tabHot = document.getElementById('tabHot');
+const tabList = document.getElementById('tabList');
+
+function showTab(which) {
+  const hot = which === 'hot';
+  paneHot.classList.toggle('hidden', !hot);
+  paneList.classList.toggle('hidden', hot);
+  tabHot.classList.toggle('on', hot);
+  tabList.classList.toggle('on', !hot);
+  try { sessionStorage.setItem('yt_tab', which); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+tabHot.onclick = () => showTab('hot');
+tabList.onclick = () => showTab('list');
+try { if (sessionStorage.getItem('yt_tab') === 'list') showTab('list'); } catch (e) {}
+
+/* ───────── 차트: 필터 + 정렬 (DOM 노드 이동 / hide 토글만) ───────── */
+const chart = document.getElementById('chartList');
+const cards = Array.from(chart.querySelectorAll('.vcard'));
+const countLine = document.getElementById('countLine');
+const state = { topic: '전체', period: '전체', sort: 'views', dir: -1 };
+
+const METRIC = {
+  views: c => Number(c.dataset.views),
+  hot: c => Number(c.dataset.views) / Math.max(Number(c.dataset.hours), 1),
+  latest: c => -Number(c.dataset.hours)
+};
+const ARROW = { views: '조회수순', hot: '급등·인기순', latest: '최신순' };
+
+function applyChart() {
+  // 1) 정렬: 노드 순서 바꾸기
+  const m = METRIC[state.sort];
+  const sorted = cards.slice().sort((a, b) => (m(a) - m(b)) * state.dir);
+  sorted.forEach(c => chart.appendChild(c));
+
+  // 2) 필터: hide 클래스 토글
+  let shown = 0;
+  sorted.forEach(c => {
+    const ok = (state.topic === '전체' || c.dataset.topic === state.topic) &&
+               (state.period === '전체' || c.dataset.period === state.period);
+    c.classList.toggle('hide', !ok);
+    if (ok) { shown += 1; c.querySelector('[data-rank]').textContent = shown; }
+  });
+
+  // 3) 상태 표시
+  countLine.textContent = shown + '개 영상 · ' + (state.topic === '전체' ? '전체 주제' : state.topic) +
+    ' · ' + (state.period === '전체' ? '전체 기간' : state.period);
+  document.querySelectorAll('#topicChips .chip').forEach(b =>
+    b.classList.toggle('active', b.dataset.topic === state.topic));
+  document.querySelectorAll('#periodChips .chip').forEach(b =>
+    b.classList.toggle('active', b.dataset.period === state.period));
+  document.querySelectorAll('.sort').forEach(b => {
+    const on = b.dataset.sort === state.sort;
+    b.classList.toggle('active', on);
+    b.textContent = (on && state.dir === 1 ? '↑ ' : '↓ ') + ARROW[b.dataset.sort];
+  });
+}
+
+document.querySelectorAll('#topicChips .chip').forEach(b => {
+  b.onclick = () => { state.topic = b.dataset.topic; applyChart(); };
+});
+document.querySelectorAll('#periodChips .chip').forEach(b => {
+  b.onclick = () => { state.period = b.dataset.period; applyChart(); };
+});
+document.querySelectorAll('.sort').forEach(b => {
+  b.onclick = () => {
+    if (state.sort === b.dataset.sort) { state.dir = -state.dir; }
+    else { state.sort = b.dataset.sort; state.dir = -1; }
+    applyChart();
+  };
+});
+
+/* ───────── 담기 → yt_item_* ───────── */
+const CAT_OF = { 로드자전거: '로드사이클', 재테크: '재테크/코인', 정치: '정치', 동물: '동물', 음식: '음식' };
+
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.onclick = () => {
+    const card = btn.closest('.vcard');
+    const id = card.dataset.id;
+    const title = card.querySelector('.vtitle').textContent;
+    const channel = card.querySelector('.vsub').textContent.split(' · ')[0];
+    const views = card.querySelector('.vnum b').textContent;
+    const period = card.dataset.period;
+    const itemId = String(Date.now());
+    localStorage.setItem('yt_item_' + itemId, JSON.stringify({
+      id: itemId,
+      title: title,
+      cat: CAT_OF[card.dataset.topic] || '기타',
+      url: 'https://www.youtube.com/watch?v=' + id,
+      memo: channel + ' · 조회수 ' + views + '회 · ' + period + ' 인기 영상에서 담음',
+      done: false
+    }));
+    btn.textContent = '✓ 담았어요';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '+ 내 리스트에 담기'; btn.classList.remove('done'); }, 1800);
+  };
+});
+
+applyChart();
+
+/* ───────── 내 영상 리스트 (기존 yt_item_* 유지) ───────── */
+const $ = id => document.getElementById(id);
+let activeCat = '전체';
+
+function getVideos() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('yt_item_')) {
+      try { out.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+    }
+  }
+  return out.sort((a, b) => Number(a.done) - Number(b.done) || Number(b.id) - Number(a.id));
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function render() {
+  const all = getVideos();
+  const todos = all.filter(x => !x.done);
+  const dones = all.filter(x => x.done);
+  $('kTodo').textContent = todos.length + '개';
+  $('kDone').textContent = dones.length + '개';
+  $('kTotal').textContent = all.length + '개';
+
+  const filtered = activeCat === '전체' ? all : all.filter(x => x.cat === activeCat);
+  const list = $('videoList');
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">아직 담긴 영상이 없어요.<br>위 차트에서 영상을 담거나 직접 추가해 보세요!</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(x => `
+    <div class="item ${x.done ? 'done' : ''}">
+      <input type="checkbox" class="chk" ${x.done ? 'checked' : ''} onchange="toggleVideo('${esc(x.id)}')">
+      <div class="item-body">
+        <div class="item-top">
+          <span class="item-title">${esc(x.title)}</span>
+          <button class="del" onclick="delVideo('${esc(x.id)}')">삭제</button>
+        </div>
+        <div class="item-meta">
+          <span class="cat-tag">${esc(x.cat || '기타')}</span>
+          <span>${esc(x.memo || '')}</span>
+          ${x.url ? `<div style="margin-top:4px;"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+window.toggleVideo = id => {
+  const raw = localStorage.getItem('yt_item_' + id);
+  if (!raw) return;
+  const item = JSON.parse(raw);
+  item.done = !item.done;
+  localStorage.setItem('yt_item_' + id, JSON.stringify(item));
+  render();
+};
+window.delVideo = id => {
+  localStorage.removeItem('yt_item_' + id);
+  render();
+};
+$('addBtn').onclick = () => {
+  const title = $('yTitle').value.trim();
+  if (!title) return;
+  const id = String(Date.now());
+  localStorage.setItem('yt_item_' + id, JSON.stringify({
+    id, title, cat: $('yCat').value, url: $('yUrl').value.trim(), memo: $('yMemo').value.trim(), done: false
+  }));
+  $('yTitle').value = ''; $('yUrl').value = ''; $('yMemo').value = '';
+  render();
+};
+document.querySelectorAll('#catFilters .chip').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#catFilters .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    render();
+  };
+});
+render();
+
+/* ═════════ 실시간 동기화 (app.py 백엔드 연동) ═════════
+   - window.initialData (= GET api/load) 로 바로 칠하고
+   - 화면이 다시 보일 때(visibilitychange)·페이지 켜질 때 GET api/refresh 로 새 값을 받아
+     정직 30개 카드의 조회수·급등률과 '상단 보드'를 갱신하고, 새 영상은 피드로 붙인다. */
+const live = { data: null, at: 0, busy: false };
+
+const SIX = n => Number(n || 0).toLocaleString('en-US');
+function shortNum(n) {
+  n = Number(n) || 0;
+  if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + '억';
+  if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '만';
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + '천';
+  return String(n);
+}
+function kstStamp(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if (!m) return String(iso || '');
+  return m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5];
+}
+function setLive(mode, text) {
+  const bar = document.getElementById('liveBar');
+  if (!bar) return;
+  bar.classList.toggle('on', mode === 'ok');
+  bar.classList.toggle('busy', mode === 'busy');
+  const btn = document.getElementById('liveBtn');
+  document.getElementById('liveText').textContent = text;
+  if (btn) { btn.disabled = (mode === 'busy'); btn.textContent = mode === 'busy' ? '동기화 중…' : '지금 동기화'; }
+}
+
+function applyLive(data) {
+  if (!data || !data.videos) return;
+  live.data = data;
+  const V = data.videos;
+
+  // 1) 정적 30개 카드: 조회수·경과시간·급등배지 갱신 (카드·링크·필터는 그대로)
+  Object.keys(V).forEach(id => {
+    const v = V[id];
+    const card = document.querySelector('#chartList .vcard[data-id="' + id + '"]');
+    if (!card) return;
+    card.dataset.views = v.views;
+    card.dataset.hours = v.hours;
+    card.dataset.hot = v.hot ? '1' : '0';
+    const num = card.querySelector('.vnum b');
+    if (num) num.textContent = SIX(v.views);
+    const right = card.querySelector('.vnum span');
+    if (right) right.textContent = '회 · ' + shortNum(v.views) + ' · ≈' + shortNum(v.pace) + '/h';
+    const tags = card.querySelector('.vtags');
+    let badge = tags ? tags.querySelector('.hot') : null;
+    if (v.hot) {
+      if (!badge && tags) { badge = document.createElement('span'); badge.className = 'hot'; tags.appendChild(badge); }
+      if (badge) badge.textContent = '🔥 급등 ≈' + shortNum(v.pace) + '/h';
+    } else if (badge) { badge.remove(); }
+  });
+
+  // 2) 상단 보드 · 급등 픽 · 각주
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setText('statHot', document.querySelectorAll('#chartList .vcard .hot').length);
+  if (data.stats && data.stats.videos) setText('statCount', data.stats.videos);
+  setText('boardSub', kstStamp(data.collected_at) + ' 기준 실시간 동기화 · 로드자전거 · 정치 · 동물 · 음식 · 재테크');
+
+  const sp = data.spot;
+  if (sp) {
+    const a = document.getElementById('spotLink');
+    if (a) a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(sp.id);
+    const th = document.getElementById('spotThumb');
+    if (th) { th.parentNode.classList.remove('noimg'); th.src = 'thumbs/' + encodeURIComponent(sp.id) + '.jpg'; }
+    setText('spotTitle', sp.title);
+    setText('spotSub', [sp.channel, sp.age || sp.published, '조회수 ' + SIX(sp.views) + '회',
+      '시간당 ≈' + SIX(sp.pace) + '회 페이스'].filter(Boolean).join(' · '));
+  }
+
+  setText('footnote', '조회수는 ' + kstStamp(data.collected_at) + '(한국) 동기화 시점 값이에요. ' +
+    '‘2천’처럼 짧게 적힌 값은 유튜브 화면 표기 그대로이고, ≈N/h 는 조회수÷업로드 경과시간으로 계산한 ' +
+    '상승 속도 근사치예요. 출처: 유튜브 검색(업로드 날짜 오늘·이번달 + 조회수 정렬)과 영상 페이지.');
+
+  applyChart();
+  if (data.feed) setText('feedCount', data.feed.length);
+  renderFeed();
+}
+
+const liveUrl = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+const setLiveText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+/* 실시간 피드 카드 → 영상 보기 시트
+   - 주소를 클립보드에 복사하고(아이폰·http 환경은 textarea 폴백), 고른 영상을 저장해 둔다.
+   - 시트 안의 두 링크는 파일에 박아 둔 정적 앵커라서 실제로 열린다. */
+let liveSheetId = null;
+function copyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;padding:0;border:0;';
+  document.body.appendChild(ta);
+  let ok = false;
+  try {
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function openLiveSheet(id) {
+  const v = ((live.data && live.data.feed) || []).find(x => x.id === id);
+  if (!v) return;
+  const url = liveUrl(v.id);
+  liveSheetId = v.id;
+
+  const wrap = document.getElementById('liveSheet');
+  const prev = document.getElementById('lsPrev');
+  const th = document.getElementById('lsThumb');
+  prev.classList.remove('noimg');
+  th.src = 'thumbs/' + encodeURIComponent(v.id) + '.jpg';
+  th.alt = v.title || '';
+  setLiveText('lsTitle', v.title || '');
+  setLiveText('lsSub', [v.channel, '조회수 ' + SIX(v.views) + '회',
+    v.hot ? '≈' + shortNum(v.pace) + '/h 급상승' : '≈' + shortNum(v.pace) + '/h',
+    v.age || v.published].filter(Boolean).join(' · '));
+  setLiveText('lsUrl', url);
+  document.getElementById('lsOpen').href = 'https://m.youtube.com/watch?v=' + encodeURIComponent(v.id);
+
+  const copied = document.getElementById('lsCopied');
+  copied.classList.remove('on');
+
+  try { localStorage.setItem('yt_selected_live', JSON.stringify({ id: v.id, title: v.title, url: url })); } catch (e) {}
+
+  wrap.classList.add('on');
+  wrap.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  const done = ok => {
+    copied.textContent = ok ? '✅ 영상 주소 복사됨!' : '주소를 길게 눌러 복사해 주세요 ↓';
+    copied.classList.add('on');
+  };
+  // 복사: textarea + execCommand (이 화면에서는 Clipboard API를 쓸 수 없어서 이 방식만 씁니다)
+  // 실패하면 아래 주소 줄을 길게 눌러 직접 복사하면 됩니다(user-select).
+  done(copyText(url));
+}
+function closeLiveSheet() {
+  const wrap = document.getElementById('liveSheet');
+  if (!wrap) return;
+  wrap.classList.remove('on');
+  wrap.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('[data-live-close]')) { closeLiveSheet(); return; }
+  const open = e.target.closest ? e.target.closest('[data-live-open]') : null;
+  if (open) { openLiveSheet(open.dataset.liveOpen); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLiveSheet();
+  const open = e.target.closest ? e.target.closest('.lcard-top[data-live-open]') : null;
+  if (open && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLiveSheet(open.dataset.liveOpen); }
+});
+document.getElementById('lsAdd').addEventListener('click', () => {
+  const v = ((live.data && live.data.feed) || []).find(x => x.id === liveSheetId);
+  if (!v) return;
+  addToMyList(v.title, v.cat, liveUrl(v.id),
+    (v.channel || '') + ' · 조회수 ' + SIX(v.views) + '회 · ' + (v.period || '') + ' 새 인기 영상에서 담음');
+  const b = document.getElementById('lsAdd');
+  b.textContent = '✓ 담았어요';
+  b.classList.add('done');
+  setTimeout(() => { b.textContent = '+ 내 리스트에 담기'; b.classList.remove('done'); }, 1800);
+  render();
+});
+
+function renderFeed() {
+  const box = document.getElementById('liveFeed');
+  if (!box) return;
+  const all = (live.data && live.data.feed) || [];
+  const items = all.filter(v => state.topic === '전체' || v.topic === state.topic);
+  if (!items.length) {
+    box.innerHTML = '<div class="empty">' + (all.length
+      ? '이 주제에는 새로 뜬 영상이 없어요. 다른 주제를 눌러 보세요.'
+      : '동기화하면 새로 뜬 인기 영상이 여기에 떠요.') + '</div>';
+    return;
+  }
+  box.innerHTML = items.map(v => `
+    <article class="lcard">
+      <div class="lcard-top" data-live-open="${esc(v.id)}" role="button" tabindex="0" aria-label="${esc(v.title)} 영상 보기">
+        <div class="vthumb">
+          <img class="v-thumb" src="thumbs/${encodeURIComponent(v.id)}.jpg" alt="" width="112" height="63" loading="lazy" decoding="async" onerror="this.closest('.vthumb').classList.add('noimg')">
+        </div>
+        <div class="lbody">
+          <div class="ltags">
+            <span class="topic-tag ${esc(v.cls || '')}">${esc(v.icon || '')} ${esc(v.topic)}</span>
+            ${v.hot ? `<span class="hot">🔥 ≈${shortNum(v.pace)}/h</span>` : ''}
+            <span class="lwhen">${esc(v.age || v.published || '')}</span>
+          </div>
+          <h3 class="ltitle">${esc(v.title)}</h3>
+          <p class="lsub">${esc(v.channel)} · 조회수 ${SIX(v.views)}회 · ≈${shortNum(v.pace)}/h${v.length ? ' · ' + esc(v.length) : ''}</p>
+        </div>
+      </div>
+      <div class="lfoot">
+        <button class="ask-sm" type="button" data-live-open="${esc(v.id)}">영상 보기 ↗</button>
+        <button class="add-btn" type="button" data-live-add="${esc(v.id)}">+ 내 리스트에 담기</button>
+      </div>
+    </article>`).join('');
+}
+
+// 피드의 담기 → 기존과 같은 yt_item_* 키로 저장
+const addToMyList = (title, cat, url, memo) => {
+  const itemId = String(Date.now());
+  localStorage.setItem('yt_item_' + itemId, JSON.stringify({
+    id: itemId, title: title, cat: cat || '기타', url: url || '', memo: memo || '', done: false
+  }));
+};
+document.addEventListener('click', e => {
+  const btn = e.target.closest ? e.target.closest('.add-btn[data-live-add]') : null;
+  if (!btn) return;
+  const v = ((live.data && live.data.feed) || []).find(x => x.id === btn.dataset.liveAdd);
+  if (!v) return;
+  addToMyList(v.title, v.cat, 'https://www.youtube.com/watch?v=' + v.id,
+    (v.channel || '') + ' · 조회수 ' + SIX(v.views) + '회 · ' + (v.period || '') + ' 새 인기 영상에서 담음');
+  btn.textContent = '✓ 담았어요';
+  btn.classList.add('done');
+  setTimeout(() => { btn.textContent = '+ 내 리스트에 담기'; btn.classList.remove('done'); }, 1800);
+  render();
+});
+
+async function syncNow(force) {
+  if (live.busy) return;
+  if (!force && Date.now() - live.at < 60000) return;
+  live.busy = true;
+  setLive('busy', live.data ? '유튜브에서 새 값을 받는 중…' : '유튜브에서 받아오는 중…');
+  try {
+    const res = await fetch('api/refresh' + (force ? '?force=1' : ''),
+      { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    live.busy = false;
+    live.at = Date.now();
+    applyLive(data);
+    const n = (data.refreshed || []).length;
+    const bad = (data.topics || []).filter(t => t.status === 'error').length;
+    setLive('ok', '실시간 동기화 · ' + kstStamp(data.collected_at) +
+      (bad ? ' · ' + bad + '개 주제 실패' : (n ? ' · ' + n + '개 주제 갱신' : ' · 최신 상태')));
+  } catch (err) {
+    live.busy = false;
+    setLive('off', '동기화 안 됨 · 저장된 값 그대로 보여 드려요');
+  }
+}
+
+document.getElementById('liveBtn').onclick = () => syncNow(true);
+document.querySelectorAll('#topicChips .chip').forEach(b => b.addEventListener('click', renderFeed));
+
+if (window.initialData && window.initialData.videos) applyLive(window.initialData);
+syncNow(false);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNow(false); });
+window.addEventListener('pageshow', () => syncNow(false));
+</script>
+</body>
+</html>

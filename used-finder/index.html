@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script>
+/* [Cloudflare Pages 정적 스냅샷용 fetch 심(shim)]
+   원본 미니앱의 백엔드(app.py) 응답을 data.json 스냅샷으로 대체합니다. */
+(function () {
+  var APP = "used-finder";
+  var STATIC_DATA = {"counts":{"total":100,"당근":50,"중고나라":50},"errors":[],"items":[{"date":"2026-12-20 10:32","id":"jn_234890793","is_selling":true,"platform":"중고나라","price":820000,"region":"상봉제2동","status":"판매중","thumb":"thumbs/jn_234890793.jpg","title":"20자이언트 프로펠 어드밴스1 울테그라 S 사이즈 로드바이크","url":"https://web.joongna.com/product/234890793"},{"date":"2026-12-19 22:50","id":"dg_1306969941","is_selling":true,"platform":"당근","price":1950000,"region":"효성동","status":"판매중","thumb":"thumbs/dg_1306969941.jpg","title":"스페셜라이즈드 Tarmac S-Works 로드 자전거 레드","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-tarmac-s-works-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EB%A0%88%EB%93%9C-mse3yr7jjyjp/"},{"date":"2026-12-19 21:49","id":"jn_234991462","is_selling":true,"platform":"중고나라","price":14900,"region":"숭의4동","status":"판매중","thumb":"thumbs/jn_234991462.jpg","title":"자전거 비밀번호키 미니자물쇠 픽시 로드 하이브리드 MTB 그래블 팻바이크 접이식 미니벨로 전기 용품 악세사리","url":"https://web.joongna.com/product/234991462"},{"date":"2026-12-19 19:32","id":"jn_232036950","is_selling":true,"platform":"중고나라","price":2300000,"region":"구의제1동","status":"판매중","thumb":"thumbs/jn_232036950.jpg","title":"메리다 5000 2016 스컬트라 팀 컬러 람프레 울테그라 자전거 로드 로드바이크","url":"https://web.joongna.com/product/232036950"},{"date":"2026-12-19 18:16","id":"jn_234836379","is_selling":true,"platform":"중고나라","price":6900000,"region":"언양읍","status":"판매중","thumb":"thumbs/jn_234836379.jpg","title":"2026년형 BMC 팀머신 SLR 01 기함 로드바이크 판매합니다.","url":"https://web.joongna.com/product/234836379"},{"date":"2026-12-19 16:56","id":"jn_231199811","is_selling":true,"platform":"중고나라","price":2650000,"region":"내외동","status":"판매중","thumb":"thumbs/jn_231199811.jpg","title":"3T STRADA. di2 스트라다 로드바이크 자전거","url":"https://web.joongna.com/product/231199811"},{"date":"2026-12-19 16:46","id":"jn_234183599","is_selling":true,"platform":"중고나라","price":1000000,"region":"동탄9동","status":"판매중","thumb":"thumbs/jn_234183599.jpg","title":"로드바이크","url":"https://web.joongna.com/product/234183599"},{"date":"2026-12-19 15:26","id":"jn_233881458","is_selling":true,"platform":"중고나라","price":250000,"region":"동면","status":"판매중","thumb":"thumbs/jn_233881458.jpg","title":"자바 로드바이크","url":"https://web.joongna.com/product/233881458"},{"date":"2026-12-19 15:19","id":"dg_1176434750","is_selling":true,"platform":"당근","price":361000,"region":"덕천제1동","status":"판매중","thumb":"thumbs/dg_1176434750.jpg","title":"로드자전거.스컬트라400","url":"https://www.daangn.com/kr/buy-sell/%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%8A%A4%EC%BB%AC%ED%8A%B8%EB%9D%BC400-xyh8dovj5v88/"},{"date":"2026-12-19 13:32","id":"dg_1309568637","is_selling":true,"platform":"당근","price":2300000,"region":"와동","status":"판매중","thumb":"thumbs/dg_1309568637.jpg","title":"비앙키 스프린트 105 Di2 카본 디스크 로드 자전거 50사이즈","url":"https://www.daangn.com/kr/buy-sell/%EB%B9%84%EC%95%99%ED%82%A4-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-105-di2-%EC%B9%B4%EB%B3%B8-%EB%94%94%EC%8A%A4%ED%81%AC-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-50%EC%82%AC%EC%9D%B4%EC%A6%88-xc7iwn4oimo1/"},{"date":"2026-12-19 12:48","id":"dg_1293287399","is_selling":true,"platform":"당근","price":2700000,"region":"둔산동","status":"판매중","thumb":"thumbs/dg_1293287399.jpg","title":"룩 795 블레이드 RS 로드자전거 완차 급처 판매/대차","url":"https://www.daangn.com/kr/buy-sell/%EB%A3%A9-795-%EB%B8%94%EB%A0%88%EC%9D%B4%EB%93%9C-rs-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%99%84%EC%B0%A8-%EA%B8%89%EC%B2%98-%ED%8C%90%EB%A7%A4-%EB%8C%80%EC%B0%A8-9at3ecss1b4q/"},{"date":"2026-12-19 11:46","id":"dg_1301399639","is_selling":true,"platform":"당근","price":4800000,"region":"다사읍","status":"판매중","thumb":"thumbs/dg_1301399639.jpg","title":"Bmc 타임머신 r01 기함급 로드 자전거 판매합니다","url":"https://www.daangn.com/kr/buy-sell/bmc-%ED%83%80%EC%9E%84%EB%A8%B8%EC%8B%A0-r01-%EA%B8%B0%ED%95%A8%EA%B8%89-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-eif3nfjv722y/"},{"date":"2026-12-19 11:45","id":"dg_1287812864","is_selling":true,"platform":"당근","price":4370000,"region":"송천1동","status":"판매중","thumb":"thumbs/dg_1287812864.jpg","title":"팩터(FACTOR) 오스트로뱀(오뱀) 기함급 로드 자전거 완차","url":"https://www.daangn.com/kr/buy-sell/%ED%8C%A9%ED%84%B0-factor-%EC%98%A4%EC%8A%A4%ED%8A%B8%EB%A1%9C%EB%B1%80-%EC%98%A4%EB%B1%80-%EA%B8%B0%ED%95%A8%EA%B8%89-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%99%84%EC%B0%A8-41wg9vy9v3do/"},{"date":"2026-12-19 11:15","id":"dg_1288161623","is_selling":true,"platform":"당근","price":3300000,"region":"전농동","status":"판매중","thumb":"thumbs/dg_1288161623.jpg","title":"에스웍스 타막 풀카본 로드자전거 판/대","url":"https://www.daangn.com/kr/buy-sell/%EC%97%90%EC%8A%A4%EC%9B%8D%EC%8A%A4-%ED%83%80%EB%A7%89-%ED%92%80%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%90-%EB%8C%80-yrzhmucas5wq/"},{"date":"2026-12-19 11:03","id":"dg_1311187181","is_selling":true,"platform":"당근","price":6000000,"region":"의정부1동","status":"판매중","thumb":"thumbs/dg_1311187181.jpg","title":"써벨로 로드자전거 s5","url":"https://www.daangn.com/kr/buy-sell/%EC%8D%A8%EB%B2%A8%EB%A1%9C-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-s5-o1xv1qzjpc1q/"},{"date":"2026-12-19 10:58","id":"jn_234355187","is_selling":true,"platform":"중고나라","price":159000,"region":"종촌동","status":"판매중","thumb":"thumbs/jn_234355187.jpg","title":"메리다(MERIDA) 스컬트라 100 로드바이크","url":"https://web.joongna.com/product/234355187"},{"date":"2026-12-19 10:17","id":"dg_1309587873","is_selling":true,"platform":"당근","price":1200000,"region":"쌍문제3동","status":"판매중","thumb":"thumbs/dg_1309587873.jpg","title":"비앙키 올트레 XR1 풀카본 로드자전거 반차","url":"https://www.daangn.com/kr/buy-sell/%EB%B9%84%EC%95%99%ED%82%A4-%EC%98%AC%ED%8A%B8%EB%A0%88-xr1-%ED%92%80%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%EB%B0%98%EC%B0%A8-3n63mxpfcv3a/"},{"date":"2026-12-19 09:16","id":"jn_233867381","is_selling":true,"platform":"중고나라","price":1000000,"region":"중리동","status":"판매중","thumb":"thumbs/jn_233867381.jpg","title":"자바 볼라타 로드바이크 삽니다(자전거)","url":"https://web.joongna.com/product/233867381"},{"date":"2026-12-19 09:05","id":"dg_1314410368","is_selling":true,"platform":"당근","price":9300000,"region":"양재1동","status":"판매중","thumb":"thumbs/dg_1314410368.jpg","title":"[상태 최상] 스페셜라이즈드 에스웍스 타막 sl8 풀카본 울테그라 12단 di2 기함 로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%83%81%ED%83%9C-%EC%B5%9C%EC%83%81-%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%EC%97%90%EC%8A%A4%EC%9B%8D%EC%8A%A4-%ED%83%80%EB%A7%89-sl8-%ED%92%80%EC%B9%B4%EB%B3%B8-%EC%9A%B8%ED%85%8C%EA%B7%B8%EB%9D%BC-12%EB%8B%A8-di2-%EA%B8%B0%ED%95%A8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-hrpdsnkayaco/"},{"date":"2026-12-19 08:45","id":"dg_1220465402","is_selling":true,"platform":"당근","price":1600000,"region":"창동","status":"판매중","thumb":"thumbs/dg_1220465402.jpg","title":"2015 스캇 포일 프리미엄 Di2 듀라에이스 로드 자전거","url":"https://www.daangn.com/kr/buy-sell/2015-%EC%8A%A4%EC%BA%87-%ED%8F%AC%EC%9D%BC-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-di2-%EB%93%80%EB%9D%BC%EC%97%90%EC%9D%B4%EC%8A%A4-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-2aj8bvuyymw5/"},{"date":"2026-12-19 08:23","id":"dg_1264055259","is_selling":true,"platform":"당근","price":1100000,"region":"덕이동","status":"판매중","thumb":"thumbs/dg_1264055259.jpg","title":"여성 리브 어드밴스드 로드 자전거 (울트라)","url":"https://www.daangn.com/kr/buy-sell/%EC%97%AC%EC%84%B1-%EB%A6%AC%EB%B8%8C-%EC%96%B4%EB%93%9C%EB%B0%B4%EC%8A%A4%EB%93%9C-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%9A%B8%ED%8A%B8%EB%9D%BC-d69k8xzvchfz/"},{"date":"2026-12-19 07:32","id":"dg_1241433002","is_selling":true,"platform":"당근","price":1200000,"region":"다정동","status":"판매중","thumb":"thumbs/dg_1241433002.jpg","title":"스페셜라이즈드 벤지엘리트 피터사간 에디션 카본 로드바이크","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%EB%B2%A4%EC%A7%80%EC%97%98%EB%A6%AC%ED%8A%B8-%ED%94%BC%ED%84%B0%EC%82%AC%EA%B0%84-%EC%97%90%EB%94%94%EC%85%98-%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EB%B0%94%EC%9D%B4%ED%81%AC-h59pnbq9xuak/"},{"date":"2026-12-19 07:24","id":"dg_1314339686","is_selling":true,"platform":"당근","price":2500000,"region":"경서동","status":"판매중","thumb":"thumbs/dg_1314339686.jpg","title":"콜나고 C60 아트 데코 로드 자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%BD%9C%EB%82%98%EA%B3%A0-c60-%EC%95%84%ED%8A%B8-%EB%8D%B0%EC%BD%94-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-zbmfredzozvd/"},{"date":"2026-12-19 06:09","id":"dg_1201478781","is_selling":true,"platform":"당근","price":900000,"region":"서창동","status":"판매중","thumb":"thumbs/dg_1201478781.jpg","title":"로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-gchobnsfaec8/"},{"date":"2026-12-19 05:30","id":"dg_1312319129","is_selling":true,"platform":"당근","price":2600000,"region":"월곡제2동","status":"판매중","thumb":"thumbs/dg_1312319129.jpg","title":"캐니언 얼티밋 cf sl 신형 5세대 풀카본로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%BA%90%EB%8B%88%EC%96%B8-%EC%96%BC%ED%8B%B0%EB%B0%8B-cf-sl-%EC%8B%A0%ED%98%95-5%EC%84%B8%EB%8C%80-%ED%92%80%EC%B9%B4%EB%B3%B8%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-nrg87mztnccz/"},{"date":"2026-12-19 04:13","id":"dg_1267573437","is_selling":true,"platform":"당근","price":2500000,"region":"삼평동","status":"판매중","thumb":"thumbs/dg_1267573437.jpg","title":"스페셜라이즈드 루베콤프 카본 로드 자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%EB%A3%A8%EB%B2%A0%EC%BD%A4%ED%94%84-%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-acxgv7gw3n4n/"},{"date":"2026-12-19 03:08","id":"dg_1305701807","is_selling":true,"platform":"당근","price":2300000,"region":"진천읍","status":"판매중","thumb":"thumbs/dg_1305701807.jpg","title":"판타시아 레이다9 105di2 풀카본 로드자전거","url":"https://www.daangn.com/kr/buy-sell/%ED%8C%90%ED%83%80%EC%8B%9C%EC%95%84-%EB%A0%88%EC%9D%B4%EB%8B%A49-105di2-%ED%92%80%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-3u5bika396ag/"},{"date":"2026-12-19 01:55","id":"dg_1307885458","is_selling":true,"platform":"당근","price":1000000,"region":"신성동","status":"판매중","thumb":"thumbs/dg_1307885458.jpg","title":"데로사 sk 피닌파리나 슈퍼레코드 기함 로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EB%8D%B0%EB%A1%9C%EC%82%AC-sk-%ED%94%BC%EB%8B%8C%ED%8C%8C%EB%A6%AC%EB%82%98-%EC%8A%88%ED%8D%BC%EB%A0%88%EC%BD%94%EB%93%9C-%EA%B8%B0%ED%95%A8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-bhf3ytom42t8/"},{"date":"2026-12-19 01:55","id":"dg_1310098874","is_selling":true,"platform":"당근","price":3600000,"region":"중동","status":"판매중","thumb":"thumbs/dg_1310098874.jpg","title":"트렉 마돈 SL6 7세대 블랙 로드 자전거","url":"https://www.daangn.com/kr/buy-sell/%ED%8A%B8%EB%A0%89-%EB%A7%88%EB%8F%88-sl6-7%EC%84%B8%EB%8C%80-%EB%B8%94%EB%9E%99-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-ayne6qvbrq3j/"},{"date":"2026-12-19 00:47","id":"dg_1262760987","is_selling":true,"platform":"당근","price":900000,"region":"죽전동","status":"판매중","thumb":"thumbs/dg_1262760987.jpg","title":"트렉 에몬다SL5 마빅 코스믹 카본휠셋 장착 싸이클 로드자전거 입니다.","url":"https://www.daangn.com/kr/buy-sell/%ED%8A%B8%EB%A0%89-%EC%97%90%EB%AA%AC%EB%8B%A4sl5-%EB%A7%88%EB%B9%85-%EC%BD%94%EC%8A%A4%EB%AF%B9-%EC%B9%B4%EB%B3%B8%ED%9C%A0%EC%85%8B-%EC%9E%A5%EC%B0%A9-%EC%8B%B8%EC%9D%B4%ED%81%B4-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%9E%85%EB%8B%88%EB%8B%A4-ddvbbtr5vsks/"},{"date":"2026-12-19 00:35","id":"dg_1314068074","is_selling":true,"platform":"당근","price":2000000,"region":"대이동","status":"판매중","thumb":"thumbs/dg_1314068074.jpg","title":"20-21년 리액토5000 로드자전거 (파워미터 포함) - 급처","url":"https://www.daangn.com/kr/buy-sell/20-21%EB%85%84-%EB%A6%AC%EC%95%A1%ED%86%A05000-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%8C%EC%9B%8C%EB%AF%B8%ED%84%B0-%ED%8F%AC%ED%95%A8-%EA%B8%89%EC%B2%98-7n2p6kugbqt5/"},{"date":"2026-12-19 00:18","id":"dg_1201795781","is_selling":true,"platform":"당근","price":3700000,"region":"홍성읍","status":"판매중","thumb":"thumbs/dg_1201795781.jpg","title":"Bmc slr one 상급 로드자전거 팝니다","url":"https://www.daangn.com/kr/buy-sell/bmc-slr-one-%EC%83%81%EA%B8%89-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%9D%EB%8B%88%EB%8B%A4-svccvqpwovvm/"},{"date":"2026-12-18 20:44","id":"jn_234226446","is_selling":true,"platform":"중고나라","price":2499000,"region":"성수1가제2동","status":"판매중","thumb":"thumbs/jn_234226446.jpg","title":"캐니언 e탭 엔듀레이스 CF SL 8 스렘 e탭 전자동 디스크 로드바이크","url":"https://web.joongna.com/product/234226446"},{"date":"2026-12-18 18:49","id":"jn_234538649","is_selling":true,"platform":"중고나라","price":2450000,"region":"방화제3동","status":"판매중","thumb":"thumbs/jn_234538649.jpg","title":"유일 매물) 급처 자바 비토리아 2026년식 로드바이크 TT","url":"https://web.joongna.com/product/234538649"},{"date":"2026-12-18 14:39","id":"dg_1184470110","is_selling":true,"platform":"당근","price":760000,"region":"소하1동","status":"판매중","thumb":"thumbs/dg_1184470110.jpg","title":"위아위스 리제로9 풀카본 로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%9C%84%EC%95%84%EC%9C%84%EC%8A%A4-%EB%A6%AC%EC%A0%9C%EB%A1%9C9-%ED%92%80%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-z2vcesfcqasb/"},{"date":"2026-12-18 14:38","id":"dg_1153908469","is_selling":true,"platform":"당근","price":950000,"region":"진위면","status":"판매중","thumb":"thumbs/dg_1153908469.jpg","title":"자이언트tcr 어드밴드스 로드자전거 판매 대차","url":"https://www.daangn.com/kr/buy-sell/%EC%9E%90%EC%9D%B4%EC%96%B8%ED%8A%B8tcr-%EC%96%B4%EB%93%9C%EB%B0%B4%EB%93%9C%EC%8A%A4-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%90%EB%A7%A4-%EB%8C%80%EC%B0%A8-xeibpk68cg7g/"},{"date":"2026-12-18 14:11","id":"dg_1255381622","is_selling":true,"platform":"당근","price":2000000,"region":"잠실2동","status":"판매중","thumb":"thumbs/dg_1255381622.jpg","title":"인터프로868 88올림픽 에디션 로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%9D%B8%ED%84%B0%ED%94%84%EB%A1%9C868-88%EC%98%AC%EB%A6%BC%ED%94%BD-%EC%97%90%EB%94%94%EC%85%98-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-hvqgs77q37cw/"},{"date":"2026-12-18 13:27","id":"dg_1307982572","is_selling":true,"platform":"당근","price":2000000,"region":"중흥동","status":"판매중","thumb":"thumbs/dg_1307982572.jpg","title":"스페셜라이즈드 타막콤프 SL6 로드 자전거 팝니다","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%ED%83%80%EB%A7%89%EC%BD%A4%ED%94%84-sl6-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%9D%EB%8B%88%EB%8B%A4-rr9v882v5ao5/"},{"date":"2026-12-18 12:52","id":"dg_1291679977","is_selling":true,"platform":"당근","price":12255000,"region":"음봉면","status":"판매중","thumb":"thumbs/dg_1291679977.jpg","title":"써벨로 S5 26년식 에어로 로드자전거 (엔비휠셋이너드라이브4.5)","url":"https://www.daangn.com/kr/buy-sell/%EC%8D%A8%EB%B2%A8%EB%A1%9C-s5-26%EB%85%84%EC%8B%9D-%EC%97%90%EC%96%B4%EB%A1%9C-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%97%94%EB%B9%84%ED%9C%A0%EC%85%8B%EC%9D%B4%EB%84%88%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C4-5-9w27dvon2mo1/"},{"date":"2026-12-18 12:47","id":"dg_1164597797","is_selling":true,"platform":"당근","price":650000,"region":"위례동","status":"판매중","thumb":"thumbs/dg_1164597797.jpg","title":"BH 쿼츠 풀카본 로드 자전거","url":"https://www.daangn.com/kr/buy-sell/bh-%EC%BF%BC%EC%B8%A0-%ED%92%80%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-dna7frvm17o2/"},{"date":"2026-12-18 12:17","id":"dg_1309692785","is_selling":true,"platform":"당근","price":2950000,"region":"석동","status":"판매중","thumb":"thumbs/dg_1309692785.jpg","title":"로드자전거 위아위스 와스프로 울테그라 di2 M사이즈 팝니다","url":"https://www.daangn.com/kr/buy-sell/%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%9C%84%EC%95%84%EC%9C%84%EC%8A%A4-%EC%99%80%EC%8A%A4%ED%94%84%EB%A1%9C-%EC%9A%B8%ED%85%8C%EA%B7%B8%EB%9D%BC-di2-m%EC%82%AC%EC%9D%B4%EC%A6%88-%ED%8C%9D%EB%8B%88%EB%8B%A4-13arxnorguf7/"},{"date":"2026-12-18 12:09","id":"jn_233787572","is_selling":true,"platform":"중고나라","price":800000,"region":"","status":"판매중","thumb":"thumbs/jn_233787572.jpg","title":"BMC 바이크 Streetracer SR02 로드 자전거모델","url":"https://web.joongna.com/product/233787572"},{"date":"2026-12-18 10:10","id":"jn_234168684","is_selling":true,"platform":"중고나라","price":100000,"region":"불광제2동","status":"판매중","thumb":"thumbs/jn_234168684.jpg","title":"자이언트 GIANT 2015년형 SCR 1 로드바이크 S 사이즈","url":"https://web.joongna.com/product/234168684"},{"date":"2026-12-18 08:41","id":"dg_1279660117","is_selling":true,"platform":"당근","price":1459000,"region":"가좌동","status":"판매중","thumb":"thumbs/dg_1279660117.jpg","title":"턴 써지 X 미니벨로 52사이즈","url":"https://www.daangn.com/kr/buy-sell/%ED%84%B4-%EC%8D%A8%EC%A7%80-x-%EB%AF%B8%EB%8B%88%EB%B2%A8%EB%A1%9C-52%EC%82%AC%EC%9D%B4%EC%A6%88-twyktxtu494b/"},{"date":"2026-12-18 08:26","id":"jn_234309570","is_selling":true,"platform":"중고나라","price":1200000,"region":"삼산동","status":"판매중","thumb":"thumbs/jn_234309570.jpg","title":"자바 푸오코 프로 M 로드바이크","url":"https://web.joongna.com/product/234309570"},{"date":"2026-12-18 06:33","id":"dg_1313703221","is_selling":true,"platform":"당근","price":5000000,"region":"청림동","status":"판매중","thumb":"thumbs/dg_1313703221.jpg","title":"25스캇 포일 RC 10 로드자전거 무광블랙","url":"https://www.daangn.com/kr/buy-sell/25%EC%8A%A4%EC%BA%87-%ED%8F%AC%EC%9D%BC-rc-10-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%EB%AC%B4%EA%B4%91%EB%B8%94%EB%9E%99-z6sj8gptottu/"},{"date":"2026-12-18 05:50","id":"dg_1191737190","is_selling":true,"platform":"당근","price":800000,"region":"풍무동","status":"판매중","thumb":"thumbs/dg_1191737190.jpg","title":"후지 트랜소닉  로드 자전거","url":"https://www.daangn.com/kr/buy-sell/%ED%9B%84%EC%A7%80-%ED%8A%B8%EB%9E%9C%EC%86%8C%EB%8B%89-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-91co7im6mzuf/"},{"date":"2026-12-18 05:36","id":"dg_1234085262","is_selling":true,"platform":"당근","price":1400000,"region":"풍암동","status":"판매중","thumb":"thumbs/dg_1234085262.jpg","title":"게르치오티 카본 로드자전거 판매합니다.","url":"https://www.daangn.com/kr/buy-sell/%EA%B2%8C%EB%A5%B4%EC%B9%98%EC%98%A4%ED%8B%B0-%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-y2m7ft9zoi88/"},{"date":"2026-12-18 04:10","id":"dg_1306108309","is_selling":true,"platform":"당근","price":2400000,"region":"위례동","status":"판매중","thumb":"thumbs/dg_1306108309.jpg","title":"콜나고 v3 105di2 로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%BD%9C%EB%82%98%EA%B3%A0-v3-105di2-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-6a1za8irrg7q/"},{"date":"2026-12-18 02:48","id":"dg_1299316241","is_selling":true,"platform":"당근","price":990000,"region":"은계동","status":"판매중","thumb":"thumbs/dg_1299316241.jpg","title":"캐논데일 슈퍼식스 에보 카본 울테그라 로드 자전거 급처팔아요","url":"https://www.daangn.com/kr/buy-sell/%EC%BA%90%EB%85%BC%EB%8D%B0%EC%9D%BC-%EC%8A%88%ED%8D%BC%EC%8B%9D%EC%8A%A4-%EC%97%90%EB%B3%B4-%EC%B9%B4%EB%B3%B8-%EC%9A%B8%ED%85%8C%EA%B7%B8%EB%9D%BC-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EA%B8%89%EC%B2%98%ED%8C%94%EC%95%84%EC%9A%94-sg3sh425pfat/"},{"date":"2026-12-18 02:14","id":"dg_1282675400","is_selling":true,"platform":"당근","price":3500000,"region":"위례동","status":"판매중","thumb":"thumbs/dg_1282675400.jpg","title":"써벨로 솔로이스트 로드 자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%8D%A8%EB%B2%A8%EB%A1%9C-%EC%86%94%EB%A1%9C%EC%9D%B4%EC%8A%A4%ED%8A%B8-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-z2dym772tj7w/"},{"date":"2026-12-18 01:48","id":"dg_1193937186","is_selling":true,"platform":"당근","price":1500000,"region":"송학동","status":"판매중","thumb":"thumbs/dg_1193937186.jpg","title":"스페셜라이즈드 에스웍 타막 SL4 로드 자전거","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%EC%97%90%EC%8A%A4%EC%9B%8D-%ED%83%80%EB%A7%89-sl4-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-e3tu4u3f7z94/"},{"date":"2026-12-18 01:25","id":"dg_1313514840","is_selling":true,"platform":"당근","price":1200000,"region":"은계동","status":"판매중","thumb":"thumbs/dg_1313514840.jpg","title":"스페셜라이즈드 에스웍스 타막SL4 삭소팽크 팀 에디션 XL 블랙 로드 자전거 싸게 팔아요","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%EC%97%90%EC%8A%A4%EC%9B%8D%EC%8A%A4-%ED%83%80%EB%A7%89sl4-%EC%82%AD%EC%86%8C%ED%8C%BD%ED%81%AC-%ED%8C%80-%EC%97%90%EB%94%94%EC%85%98-xl-%EB%B8%94%EB%9E%99-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-j1kwh8jnforr/"},{"date":"2026-12-18 01:03","id":"dg_1295650269","is_selling":true,"platform":"당근","price":1200000,"region":"물금읍","status":"판매중","thumb":"thumbs/dg_1295650269.jpg","title":"SCOTT 스캇 에딕트 15 Di2 | 카본 로드자전거 | L(56) | 실사용 10회 미만 |","url":"https://www.daangn.com/kr/buy-sell/scott-%EC%8A%A4%EC%BA%87-%EC%97%90%EB%94%95%ED%8A%B8-15-di2-%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-l-56-%EC%8B%A4%EC%82%AC%EC%9A%A9-10%ED%9A%8C-%EB%AF%B8%EB%A7%8C-md1bs4f7gua5/"},{"date":"2026-12-17 12:44","id":"jn_233371783","is_selling":true,"platform":"중고나라","price":1100000,"region":"팔룡동","status":"판매중","thumb":"thumbs/jn_233371783.jpg","title":"로드바이크 프레임셋","url":"https://web.joongna.com/product/233371783"},{"date":"2026-12-17 11:43","id":"dg_1287483893","is_selling":true,"platform":"당근","price":600000,"region":"물금읍","status":"판매중","thumb":"thumbs/dg_1287483893.jpg","title":"Cello cayin mk3 풀카본 한정판 로드자전거","url":"https://www.daangn.com/kr/buy-sell/cello-cayin-mk3-%ED%92%80%EC%B9%B4%EB%B3%B8-%ED%95%9C%EC%A0%95%ED%8C%90-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-yb9atuor4o9b/"},{"date":"2026-12-17 11:09","id":"dg_1313265757","is_selling":true,"platform":"당근","price":2500000,"region":"별내동","status":"판매중","thumb":"thumbs/dg_1313265757.jpg","title":"스페셜라이즈드 에이토스 프로 로드 자전거 블랙 52","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%EC%97%90%EC%9D%B4%ED%86%A0%EC%8A%A4-%ED%94%84%EB%A1%9C-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EB%B8%94%EB%9E%99-52-ua9rab1dgjjc/"},{"date":"2026-12-17 10:56","id":"jn_233848617","is_selling":true,"platform":"중고나라","price":1500000,"region":"진천동","status":"판매중","thumb":"thumbs/jn_233848617.jpg","title":"첼로 케인 로드 바이크","url":"https://web.joongna.com/product/233848617"},{"date":"2026-12-17 08:10","id":"dg_1292643207","is_selling":true,"platform":"당근","price":1450000,"region":"흑석동","status":"판매중","thumb":"thumbs/dg_1292643207.jpg","title":"스캇 포일 RC 20 에어로 로드자전거 M사이즈","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%EC%BA%87-%ED%8F%AC%EC%9D%BC-rc-20-%EC%97%90%EC%96%B4%EB%A1%9C-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-m%EC%82%AC%EC%9D%B4%EC%A6%88-ct8atr9zezym/"},{"date":"2026-12-17 05:43","id":"dg_1286041285","is_selling":true,"platform":"당근","price":2500000,"region":"양평읍","status":"판매중","thumb":"thumbs/dg_1286041285.jpg","title":"메리다 리액토 6000 로드 자전거(레이놀즈 카본휠)","url":"https://www.daangn.com/kr/buy-sell/%EB%A9%94%EB%A6%AC%EB%8B%A4-%EB%A6%AC%EC%95%A1%ED%86%A0-6000-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EB%A0%88%EC%9D%B4%EB%86%80%EC%A6%88-%EC%B9%B4%EB%B3%B8%ED%9C%A0-qqpx9zrb35ia/"},{"date":"2026-12-17 04:18","id":"dg_1260930470","is_selling":true,"platform":"당근","price":2250000,"region":"일산동","status":"판매중","thumb":"thumbs/dg_1260930470.jpg","title":"자이언트 프로펠 어드밴스 2 로드 자전거 (코발트 블루)완차","url":"https://www.daangn.com/kr/buy-sell/%EC%9E%90%EC%9D%B4%EC%96%B8%ED%8A%B8-%ED%94%84%EB%A1%9C%ED%8E%A0-%EC%96%B4%EB%93%9C%EB%B0%B4%EC%8A%A4-2-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%BD%94%EB%B0%9C%ED%8A%B8-%EB%B8%94%EB%A3%A8-%EC%99%84%EC%B0%A8-mjph7a2af2de/"},{"date":"2026-12-17 02:16","id":"dg_1311351426","is_selling":true,"platform":"당근","price":5500000,"region":"용산동","status":"판매중","thumb":"thumbs/dg_1311351426.jpg","title":"스페셜라이즈드 타막 풀카본 로드자전거 판매/대차","url":"https://www.daangn.com/kr/buy-sell/%EC%8A%A4%ED%8E%98%EC%85%9C%EB%9D%BC%EC%9D%B4%EC%A6%88%EB%93%9C-%ED%83%80%EB%A7%89-%ED%92%80%EC%B9%B4%EB%B3%B8-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-%ED%8C%90%EB%A7%A4-%EB%8C%80%EC%B0%A8-dho1yrxvzhpo/"},{"date":"2026-12-17 02:12","id":"dg_1309166525","is_selling":true,"platform":"당근","price":7800000,"region":"야음동","status":"판매중","thumb":"thumbs/dg_1309166525.jpg","title":"이볼브 로드 자전거 블랙","url":"https://www.daangn.com/kr/buy-sell/%EC%9D%B4%EB%B3%BC%EB%B8%8C-%EB%A1%9C%EB%93%9C-%EC%9E%90%EC%A0%84%EA%B1%B0-%EB%B8%94%EB%9E%99-u8s83k66abiq/"},{"date":"2026-12-17 00:10","id":"jn_234917719","is_selling":true,"platform":"중고나라","price":2000000,"region":"삼각산동","status":"판매중","thumb":"thumbs/jn_234917719.jpg","title":"룩 496 트랙바이크(로드 구동계 장착가능)","url":"https://web.joongna.com/product/234917719"},{"date":"2026-12-16 23:17","id":"jn_227691467","is_selling":true,"platform":"중고나라","price":8500000,"region":"탕정면","status":"판매중","thumb":"thumbs/jn_227691467.jpg","title":"로드바이크","url":"https://web.joongna.com/product/227691467"},{"date":"2026-12-16 16:15","id":"dg_1292349638","is_selling":true,"platform":"당근","price":6300000,"region":"화도읍","status":"판매중","thumb":"thumbs/dg_1292349638.jpg","title":"이볼브 시마 레이스 로드바이크","url":"https://www.daangn.com/kr/buy-sell/%EC%9D%B4%EB%B3%BC%EB%B8%8C-%EC%8B%9C%EB%A7%88-%EB%A0%88%EC%9D%B4%EC%8A%A4-%EB%A1%9C%EB%93%9C%EB%B0%94%EC%9D%B4%ED%81%AC-vvsaz19dxzs9/"},{"date":"2026-12-16 10:18","id":"dg_1312611920","is_selling":true,"platform":"당근","price":6000000,"region":"정관읍","status":"판매중","thumb":"thumbs/dg_1312611920.jpg","title":"거스토 듀로 EVO 블랙 로드자전거","url":"https://www.daangn.com/kr/buy-sell/%EA%B1%B0%EC%8A%A4%ED%86%A0-%EB%93%80%EB%A1%9C-evo-%EB%B8%94%EB%9E%99-%EB%A1%9C%EB%93%9C%EC%9E%90%EC%A0%84%EA%B1%B0-3ng9e3au1u2x/"},{"date":"2026-12-16 04:16","id":"dg_1312374747","is_selling":true,"platform":"당근","price":129000,"region":"삼성1동","status":"판매중","thumb":"thumbs/dg_1312374747.jpg","title":"레고 아이콘 로드 바이크 11380 레드 미개봉","url":"https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%EB%A1%9C%EB%93%9C-%EB%B0%94%EC%9D%B4%ED%81%AC-11380-%EB%A0%88%EB%93%9C-%EB%AF%B8%EA%B0%9C%EB%B4%89-fk4dkukimc2c/"},{"date":"2026-12-16 00:41","id":"jn_234624481","is_selling":true,"platform":"중고나라","price":1050000,"region":"동구동","status":"판매중","thumb":"thumbs/jn_234624481.jpg","title":"초경량 로드바이크 BH 5.2kg 스램 레드 울트라 라이트","url":"https://web.joongna.com/product/234624481"},{"date":"2026-12-15 22:02","id":"jn_233502239","is_selling":true,"platform":"중고나라","price":9500000,"region":"탄현1동","status":"판매중","thumb":"thumbs/jn_233502239.jpg","title":"로드바이크","url":"https://web.joongna.com/product/233502239"},{"date":"2026-12-14 21:27","id":"jn_231952674","is_selling":true,"platform":"중고나라","price":500000,"region":"","status":"판매중","thumb":"thumbs/jn_231952674.jpg","title":"로드바이크","url":"https://web.joongna.com/product/231952674"},{"date":"2026-12-14 19:22","id":"jn_234855341","is_selling":true,"platform":"중고나라","price":9000000,"region":"잠실4동","status":"판매중","thumb":"thumbs/jn_234855341.jpg","title":"써벨로 S5 MY25 파이브블랙 에어로 로드 바이크","url":"https://web.joongna.com/product/234855341"},{"date":"2026-12-14 18:14","id":"jn_234343018","is_selling":true,"platform":"중고나라","price":3500000,"region":"다산1동","status":"판매중","thumb":"thumbs/jn_234343018.jpg","title":"큐브 라이트닝 에어 c:68 레이스 / 울테그라 di2 / 카본 로드 바이크","url":"https://web.joongna.com/product/234343018"},{"date":"2026-12-14 18:14","id":"jn_234376198","is_selling":true,"platform":"중고나라","price":3700000,"region":"다산1동","status":"판매중","thumb":"thumbs/jn_234376198.jpg","title":"[Look] 룩785 휴에즈 / 디스크 카본 로드 바이크","url":"https://web.joongna.com/product/234376198"},{"date":"2026-12-13 21:35","id":"jn_234832159","is_selling":true,"platform":"중고나라","price":480000,"region":"","status":"판매중","thumb":"thumbs/jn_234832159.jpg","title":"자바 로드바이크","url":"https://web.joongna.com/product/234832159"},{"date":"2026-12-13 14:48","id":"jn_234821407","is_selling":true,"platform":"중고나라","price":110000,"region":"복현1동","status":"판매중","thumb":"thumbs/jn_234821407.jpg","title":"휠러로드바이크 팔아요","url":"https://web.joongna.com/product/234821407"},{"date":"2026-12-13 11:45","id":"jn_234150109","is_selling":true,"platform":"중고나라","price":1150000,"region":"염창동","status":"판매중","thumb":"thumbs/jn_234150109.jpg","title":"(대차X) 세파스 리파인드 3 로드바이크 울테그라","url":"https://web.joongna.com/product/234150109"},{"date":"2026-12-12 15:23","id":"jn_234798597","is_selling":true,"platform":"중고나라","price":79000,"region":"분당동","status":"판매중","thumb":"thumbs/jn_234798597.jpg","title":"본트레거 스펙터 로드바이크 클릿 슈즈","url":"https://web.joongna.com/product/234798597"},{"date":"2026-12-12 15:08","id":"jn_233691649","is_selling":true,"platform":"중고나라","price":3390000,"region":"신정7동","status":"판매중","thumb":"thumbs/jn_233691649.jpg","title":"트렉 마돈 SL6 8세대 2025년식 카본 로드바이크 M사이즈","url":"https://web.joongna.com/product/233691649"},{"date":"2026-12-12 09:45","id":"jn_234132079","is_selling":true,"platform":"중고나라","price":950000,"region":"화순읍","status":"판매중","thumb":"thumbs/jn_234132079.jpg","title":"[로드바이크] 여성용 스페셜라이즈드 루비","url":"https://web.joongna.com/product/234132079"},{"date":"2026-12-12 08:24","id":"jn_233909936","is_selling":true,"platform":"중고나라","price":1150000,"region":"신당동","status":"판매중","thumb":"thumbs/jn_233909936.jpg","title":"엘파마 레이다디스크 105 R7000 로드바이크","url":"https://web.joongna.com/product/233909936"},{"date":"2026-12-12 00:24","id":"jn_224088641","is_selling":true,"platform":"중고나라","price":1200000,"region":"소사본동","status":"판매중","thumb":"thumbs/jn_224088641.jpg","title":"2017년 비앙키 임풀소 105 체레스터 로드바이크 져지 판매 합니다.","url":"https://web.joongna.com/product/224088641"},{"date":"2026-12-10 16:25","id":"jn_234032061","is_selling":true,"platform":"중고나라","price":480000,"region":"독산제1동","status":"판매중","thumb":"thumbs/jn_234032061.jpg","title":"카본BH quartz 105 카본 XS Size 로드바이크","url":"https://web.joongna.com/product/234032061"},{"date":"2026-12-09 11:17","id":"jn_234206858","is_selling":true,"platform":"중고나라","price":500000,"region":"화양동","status":"판매중","thumb":"thumbs/jn_234206858.jpg","title":"자이언트 컨텐드 3 로드바이크 블랙 m 팝니다","url":"https://web.joongna.com/product/234206858"},{"date":"2026-12-09 02:12","id":"jn_232737789","is_selling":true,"platform":"중고나라","price":600000,"region":"","status":"판매중","thumb":"thumbs/jn_232737789.jpg","title":"로드바이크","url":"https://web.joongna.com/product/232737789"},{"date":"2026-12-09 00:12","id":"jn_233746337","is_selling":true,"platform":"중고나라","price":1500000,"region":"고산1동","status":"판매중","thumb":"thumbs/jn_233746337.jpg","title":"로드바이크","url":"https://web.joongna.com/product/233746337"},{"date":"2026-12-08 22:35","id":"jn_234705802","is_selling":true,"platform":"중고나라","price":6600000,"region":"","status":"판매중","thumb":"thumbs/jn_234705802.jpg","title":"Pinarello 로드바이크","url":"https://web.joongna.com/product/234705802"},{"date":"2026-12-07 10:44","id":"jn_233785152","is_selling":true,"platform":"중고나라","price":700000,"region":"대조동","status":"판매중","thumb":"thumbs/jn_233785152.jpg","title":"2022 첼로 케인 EP6 105 22단 카본 로드바이크","url":"https://web.joongna.com/product/233785152"},{"date":"2026-12-06 20:30","id":"jn_233715931","is_selling":true,"platform":"중고나라","price":350000,"region":"일원본동","status":"판매중","thumb":"thumbs/jn_233715931.jpg","title":"자이언트 TCR SLR 최상급 알루미늄 로드바이크","url":"https://web.joongna.com/product/233715931"},{"date":"2026-12-06 18:19","id":"jn_234645889","is_selling":true,"platform":"중고나라","price":2100000,"region":"정왕2동","status":"판매중","thumb":"thumbs/jn_234645889.jpg","title":"자이언트 TCR 어드벤스 KON 105Di2 로드바이크","url":"https://web.joongna.com/product/234645889"},{"date":"2026-12-06 12:21","id":"jn_234636416","is_selling":true,"platform":"중고나라","price":1300000,"region":"청천2동","status":"판매중","thumb":"thumbs/jn_234636416.jpg","title":"스페셜라이즈드 S-WORKS 로드바이크 프레임","url":"https://web.joongna.com/product/234636416"},{"date":"2026-12-06 11:55","id":"jn_233571209","is_selling":true,"platform":"중고나라","price":650000,"region":"가산동","status":"판매중","thumb":"thumbs/jn_233571209.jpg","title":"스위프트 ultravox 풀카본 울테그라 로드바이크","url":"https://web.joongna.com/product/233571209"},{"date":"2026-12-05 18:12","id":"jn_229689195","is_selling":true,"platform":"중고나라","price":1979000,"region":"가정2동","status":"판매중","thumb":"thumbs/jn_229689195.jpg","title":"로드바이크","url":"https://web.joongna.com/product/229689195"},{"date":"2026-12-05 12:50","id":"jn_231353623","is_selling":true,"platform":"중고나라","price":2500000,"region":"","status":"판매중","thumb":"thumbs/jn_231353623.jpg","title":"메리다 스컬트라 7000 m사이즈 상태좋음 로드바이크","url":"https://web.joongna.com/product/231353623"},{"date":"2026-12-04 20:31","id":"jn_214454749","is_selling":true,"platform":"중고나라","price":6000000,"region":"대치1동","status":"판매중","thumb":"thumbs/jn_214454749.jpg","title":"Renovo Glenmorangie 오크통제작 프레임 로드바이크. 50대 한정판","url":"https://web.joongna.com/product/214454749"},{"date":"2026-12-04 13:39","id":"jn_221596581","is_selling":true,"platform":"중고나라","price":300000,"region":"","status":"판매중","thumb":"thumbs/jn_221596581.jpg","title":"로드바이크 클릿슈즈 판매 스페셜라이즈드 에스웍스 시마노 뎁스나인 어반라이더","url":"https://web.joongna.com/product/221596581"},{"date":"2026-12-04 05:06","id":"jn_234580135","is_selling":true,"platform":"중고나라","price":10000,"region":"신월1동","status":"판매중","thumb":"thumbs/jn_234580135.jpg","title":"NPY 자전거 핸들바 테이프 PU+EVA 로드바이크 핸들 스트랩 F82","url":"https://web.joongna.com/product/234580135"},{"date":"2026-12-03 09:22","id":"jn_234554907","is_selling":true,"platform":"중고나라","price":2200000,"region":"백석1동","status":"판매중","thumb":"thumbs/jn_234554907.jpg","title":"로드 바이크(체코산 REPETE 수제) 판매합니다.","url":"https://web.joongna.com/product/234554907"},{"date":"2026-12-02 22:14","id":"jn_233837963","is_selling":true,"platform":"중고나라","price":750000,"region":"","status":"판매중","thumb":"thumbs/jn_233837963.jpg","title":"로드바이크 전동 변속기 카세트","url":"https://web.joongna.com/product/233837963"},{"date":"2026-12-02 11:14","id":"jn_234529475","is_selling":true,"platform":"중고나라","price":650000,"region":"선학동","status":"판매중","thumb":"thumbs/jn_234529475.jpg","title":"스캇 스피드스터 40 로드바이크","url":"https://web.joongna.com/product/234529475"}],"q":"로드바이크"};
+  var REC = {};
+  var HOT = {};
+  window.__STATIC_DATA__ = STATIC_DATA;
+  window.initialData = STATIC_DATA;
+  var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(obj, status) {
+    return new Response(JSON.stringify(obj), {
+      status: status || 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+  function param(url, name) {
+    var q = url.indexOf("?");
+    if (q < 0) return "";
+    var parts = url.slice(q + 1).split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var k = kv[0] || "";
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var raw = kv.slice(1).join("=") || "";
+        try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+      }
+    }
+    return "";
+  }
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      if (!origFetch) { dataPromise = Promise.resolve(STATIC_DATA); return dataPromise; }
+      dataPromise = origFetch("./data.json?t=" + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+        .then(function (d) { return mapData(d); })
+        .catch(function () { return STATIC_DATA; });
+    }
+    return dataPromise;
+  }
+  function mapData(d) {
+    if (!d || typeof d !== "object") return d;
+    if (Array.isArray(d.items)) { d.items.forEach(function (it) { if (it.thumb) it.thumb = "thumbs/" + it.id + ".jpg"; }); }
+    return d;
+  }
+  function handle(ep, url, D) {
+    
+    if (ep === "load") return jsonResponse(D);
+    if (ep === "search") {
+      var q = (param(url, "q") || "").trim();
+      var base = q || D.q || "로드바이크";
+      if (base === (D.q || "")) return jsonResponse(D);
+      var low = base.toLowerCase();
+      var items = (D.items || []).filter(function (it) {
+        return ((it.title || "") + " " + (it.platform || "")).toLowerCase().indexOf(low) !== -1;
+      });
+      var counts = { total: items.length };
+      items.forEach(function (it) { counts[it.platform] = (counts[it.platform] || 0) + 1; });
+      return jsonResponse({ q: base, items: items, counts: counts, errors: [] });
+    }
+    if (ep === "thumb") return new Response(null, { status: 404 });
+
+    return jsonResponse({ ok: false, message: "이 기능은 정적 스냅샷에서 지원되지 않아요." }, 404);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var path = url.split("?")[0];
+    var m = path.match(/(?:^|\/)api\/([A-Za-z0-9_]+)$/);
+    if (!m) return origFetch ? origFetch(input, init) : Promise.reject(new Error("offline"));
+    var ep = m[1];
+    return loadData().then(function (D) { return handle(ep, url, D); });
+  };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중고물품 검색</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.12);
+    --dg: #ff6f0f;
+    --dg-soft: rgba(255, 111, 15, 0.14);
+    --jn: #16a34a;
+    --jn-soft: rgba(22, 163, 74, 0.14);
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.14);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #222631;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a2f3c;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --dg: #ff8a3d;
+      --dg-soft: rgba(255, 138, 61, 0.18);
+      --jn: #4ade80;
+      --jn-soft: rgba(74, 222, 128, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 14px 14px 0; }
+  .head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .head h1 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .head-acts { display: flex; gap: 6px; }
+  .btn-sm {
+    min-height: 36px; padding: 0 11px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 12px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    text-decoration: none;
+  }
+  .btn-sm:active { transform: scale(0.97); }
+  .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-box {
+    flex: 1; min-width: 0; height: 44px; padding: 0 14px;
+    border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 15px;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .search-btn {
+    height: 44px; padding: 0 16px; border-radius: 12px; border: none;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .search-btn:active { opacity: 0.85; }
+  .chips {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    margin-bottom: 8px; scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    min-height: 34px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 13px; font-weight: 500;
+    white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .chip.active {
+    background: var(--accent-soft); border-color: var(--accent);
+    color: var(--accent); font-weight: 700;
+  }
+  .chip .del { font-size: 12px; color: var(--muted); padding-left: 2px; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    justify-content: space-between; margin-bottom: 10px;
+  }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pill {
+    min-height: 34px; padding: 0 11px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pill.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .status-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--muted); margin-bottom: 10px; padding: 0 2px;
+  }
+  .ext-strip {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .ext-btn {
+    min-height: 36px; padding: 0 12px; border-radius: 10px;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .card {
+    display: flex; gap: 11px; padding: 10px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    cursor: pointer; align-items: center; text-align: left; width: 100%;
+  }
+  .card:active { transform: scale(0.99); background: var(--surface-2); }
+  .thumb {
+    width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
+    background: var(--surface-2); flex-shrink: 0;
+  }
+  .info { flex: 1; min-width: 0; }
+  .badges { display: flex; gap: 5px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  }
+  .b-dg { background: var(--dg-soft); color: var(--dg); }
+  .b-jn { background: var(--jn-soft); color: var(--jn); }
+  .b-sell { background: var(--ok-soft); color: var(--ok); }
+  .b-res { background: var(--warn-soft); color: var(--warn); }
+  .b-done { background: var(--surface-2); color: var(--muted); }
+  .b-hot { background: rgba(239,68,68,0.14); color: #ef4444; }
+  .b-cheap { background: rgba(16,185,129,0.14); color: #10b981; }
+  .b-high { background: rgba(139,92,246,0.14); color: #8b5cf6; }
+  .title {
+    font-size: 14px; font-weight: 600; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; margin-bottom: 4px; color: var(--text);
+  }
+  .meta-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .price { font-size: 15px; font-weight: 800; color: var(--text); }
+  .sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty {
+    text-align: center; padding: 44px 16px; color: var(--muted); font-size: 14px;
+    background: var(--surface); border-radius: 14px; border: 1px solid var(--border);
+  }
+  .sheet-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: none; align-items: flex-end; justify-content: center; z-index: 50;
+  }
+  .sheet-bg.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 520px; background: var(--surface);
+    border-radius: 18px 18px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+  }
+  .sheet h2 { font-size: 16px; margin: 0 0 6px; line-height: 1.35; }
+  .sheet-meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .url-box {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    background: var(--surface-2); padding: 9px 10px; border-radius: 10px;
+    word-break: break-all; user-select: all; margin-bottom: 10px; color: var(--text);
+  }
+  .copied { font-size: 12px; color: var(--ok); font-weight: 600; margin-bottom: 10px; }
+  .sheet-acts { display: flex; flex-direction: column; gap: 8px; }
+  .s-btn {
+    min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text);
+  }
+  .s-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .s-btn.close { background: transparent; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>🔎 중고물품 검색</h1>
+    <div class="head-acts">
+      <button class="btn-sm" id="refreshBtn" type="button">↻ 새로고침</button>
+    </div>
+  </div>
+
+  <form class="search-row" id="searchForm">
+    <input class="search-box" id="kwInput" type="search" placeholder="예: 로드바이크, 젝시믹스, 가민..." autocomplete="off">
+    <button class="search-btn" type="submit">검색</button>
+  </form>
+
+  <div class="chips" id="kwChips"></div>
+
+  <div class="controls">
+    <div class="seg" id="platSeg">
+      <button type="button" class="pill on" data-plat="all">전체</button>
+      <button type="button" class="pill" data-plat="당근">당근마켓</button>
+      <button type="button" class="pill" data-plat="중고나라">중고나라</button>
+    </div>
+    <div class="seg">
+      <button type="button" class="pill on" id="sellOnlyBtn">판매중만</button>
+      <button type="button" class="pill" id="dealOnlyBtn">🔥 싼매물만</button>
+      <button type="button" class="pill on" data-sort="date">최신순</button>
+      <button type="button" class="pill" data-sort="price_asc">낮은가격</button>
+      <button type="button" class="pill" data-sort="price_desc">높은가격</button>
+    </div>
+  </div>
+  <div class="controls" style="margin-top:-4px">
+    <div class="seg" id="dateSeg">
+      <button type="button" class="pill on" data-days="0">전체기간</button>
+      <button type="button" class="pill" data-days="1">오늘</button>
+      <button type="button" class="pill" data-days="3">3일</button>
+      <button type="button" class="pill" data-days="7">7일</button>
+    </div>
+    <div class="seg" id="priceSeg">
+      <button type="button" class="pill on" data-pr="all">전체가격</button>
+      <button type="button" class="pill" data-pr="0-50000">~5만</button>
+      <button type="button" class="pill" data-pr="50000-200000">5~20만</button>
+      <button type="button" class="pill" data-pr="200000-1000000">20~100만</button>
+      <button type="button" class="pill" data-pr="1000000-">100만+</button>
+    </div>
+  </div>
+
+  <div class="ext-strip">
+    <button type="button" class="ext-btn" id="openBjBtn">⚡ 번개장터 바로 검색 ↗</button>
+    <button type="button" class="ext-btn" id="openDossaBtn">🚴 도싸 중고장터 열기 ↗</button>
+  </div>
+
+  <div class="status-bar">
+    <span id="statusText">불러오는 중...</span>
+    <span id="countText"></span>
+  </div>
+
+  <div class="list" id="itemList"></div>
+</div>
+
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet">
+    <h2 id="sTitle"></h2>
+    <div class="sheet-meta" id="sMeta"></div>
+    <div class="url-box" id="sUrl"></div>
+    <div class="copied" id="sCopied"></div>
+    <div class="sheet-acts">
+      <a class="s-btn primary" href="prompt:중고물품 검색 앱에서 고른 상품 링크 바로 보내줘">💬 채팅으로 이 상품 링크 바로 받기</a>
+      <a class="s-btn" id="sOpenBj" href="https://m.bunjang.co.kr/" target="_blank" style="display:none">번개장터 홈 열기 ↗</a>
+      <a class="s-btn" id="sOpenDs" href="https://www.corearoadbike.com/" target="_blank" style="display:none">도싸 중고장터 홈 열기 ↗</a>
+      <button class="s-btn close" id="sClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_KWS = ["로드바이크", "젝시믹스"];
+let savedKws = [];
+try {
+  savedKws = JSON.parse(localStorage.getItem("used_keywords") || "null") || DEFAULT_KWS.slice();
+} catch (e) { savedKws = DEFAULT_KWS.slice(); }
+
+let currentData = window.initialData || { q: "로드바이크", items: [], counts: {} };
+let platFilter = "all";
+let sellOnly = true;
+let dealOnly = false;
+let sortMode = "date";
+let dateDays = 0;
+let priceRange = "all";
+let loading = false;
+
+function saveKws() {
+  try { localStorage.setItem("used_keywords", JSON.stringify(savedKws)); } catch (e) {}
+}
+
+function copyText(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function fmtPrice(p) {
+  if (!p || p <= 0) return "가격미정/나눔";
+  return Number(p).toLocaleString("ko-KR") + "원";
+}
+
+function renderChips() {
+  const box = document.getElementById("kwChips");
+  box.innerHTML = "";
+  savedKws.forEach((kw) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (kw === currentData.q ? " active" : "");
+    const span = document.createElement("span");
+    span.textContent = kw;
+    btn.appendChild(span);
+    if (savedKws.length > 1) {
+      const del = document.createElement("span");
+      del.className = "del";
+      del.textContent = "✕";
+      del.onclick = (e) => {
+        e.stopPropagation();
+        savedKws = savedKws.filter(k => k !== kw);
+        saveKws();
+        renderChips();
+      };
+      btn.appendChild(del);
+    }
+    btn.onclick = () => runSearch(kw, false);
+    box.appendChild(btn);
+  });
+}
+
+function matchDate(dStr, days) {
+  if (!days) return true;
+  if (!dStr) return false;
+  const dt = new Date(dStr.replace(" ", "T"));
+  if (isNaN(dt.getTime())) return true;
+  const now = new Date();
+  if (days === 1) {
+    return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth() && dt.getDate() === now.getDate();
+  }
+  return (now.getTime() - dt.getTime()) <= days * 86400000;
+}
+
+function matchPrice(p, pr) {
+  if (pr === "all") return true;
+  const val = Number(p || 0);
+  if (val <= 0) return false;
+  const [loS, hiS] = pr.split("-");
+  const lo = loS ? Number(loS) : 0;
+  const hi = hiS ? Number(hiS) : Infinity;
+  return val >= lo && val <= hi;
+}
+
+function calcMedianPrice(raw) {
+  const prices = raw
+    .map(it => Number(it.price || 0))
+    .filter(p => p >= 1000 && p < 50000000)
+    .sort((a, b) => a - b);
+  if (prices.length < 5) return 0;
+  const mid = Math.floor(prices.length / 2);
+  return prices.length % 2 ? prices[mid] : Math.round((prices[mid - 1] + prices[mid]) / 2);
+}
+
+function getPriceTag(price, median) {
+  if (!median || !price || price < 1000) return null;
+  const pct = Math.round(((price - median) / median) * 100);
+  if (pct <= -30) return { cls: "b-hot", text: `🔥 급매 ${pct}%`, cheap: true };
+  if (pct <= -15) return { cls: "b-cheap", text: `👍 저렴 ${pct}%`, cheap: true };
+  if (pct >= 30) return { cls: "b-high", text: `💸 비싼편 +${pct}%`, cheap: false };
+  return null;
+}
+
+function renderList() {
+  const listEl = document.getElementById("itemList");
+  const raw = currentData.items || [];
+  const median = calcMedianPrice(raw);
+  let items = raw.filter(it => {
+    if (platFilter !== "all" && it.platform !== platFilter) return false;
+    if (sellOnly && !it.is_selling) return false;
+    if (dealOnly) {
+      const tag = getPriceTag(it.price, median);
+      if (!tag || !tag.cheap) return false;
+    }
+    if (!matchDate(it.date, dateDays)) return false;
+    if (!matchPrice(it.price, priceRange)) return false;
+    return true;
+  });
+
+  items = items.slice().sort((a, b) => {
+    if (sortMode === "date") return (b.date || "").localeCompare(a.date || "");
+    if (sortMode === "price_asc") {
+      const pa = a.price > 0 ? a.price : 999999999;
+      const pb = b.price > 0 ? b.price : 999999999;
+      return pa - pb;
+    }
+    if (sortMode === "price_desc") return (b.price || 0) - (a.price || 0);
+    return 0;
+  });
+
+  const medText = median ? ` · 기준시세 ${fmtPrice(median)}` : "";
+  document.getElementById("statusText").textContent = loading
+    ? `"${document.getElementById("kwInput").value || currentData.q}" 실시간 검색 중...`
+    : `"${currentData.q}" 당근 ${currentData.counts?.당근 || 0} · 중고나라 ${currentData.counts?.중고나라 || 0}${medText}`;
+  document.getElementById("countText").textContent = `${items.length}건`;
+
+  if (!items.length) {
+    listEl.innerHTML = `<div class="empty">${loading ? "검색 중입니다..." : "조건에 맞는 상품이 없어요. 다른 키워드나 필터를 눌러 보세요."}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  items.forEach(it => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card";
+    const imgSrc = it.thumb ? (it.thumb.indexOf("thumbs/") === 0 ? it.thumb : `api/thumb?u=${encodeURIComponent(it.thumb)}`) : "";
+    const stCls = it.status === "판매중" ? "b-sell" : (it.status === "예약중" ? "b-res" : "b-done");
+    const plCls = it.platform === "당근" ? "b-dg" : "b-jn";
+    const pTag = getPriceTag(it.price, median);
+    const pBadge = pTag ? `<span class="badge ${pTag.cls}">${pTag.text}</span>` : "";
+    btn.innerHTML = `
+      <img class="thumb" loading="lazy" src="${imgSrc}" alt="" onerror="this.style.opacity='0.15'">
+      <div class="info">
+        <div class="badges">
+          <span class="badge ${plCls}">${it.platform}</span>
+          <span class="badge ${stCls}">${it.status}</span>
+          ${pBadge}
+        </div>
+        <div class="title"></div>
+        <div class="meta-row">
+          <span class="price">${fmtPrice(it.price)}</span>
+          <span class="sub">${it.region ? it.region + " · " : ""}${(it.date || "").slice(5, 16)}</span>
+        </div>
+      </div>
+    `;
+    btn.querySelector(".title").textContent = it.title;
+    btn.onclick = () => openItemSheet(it);
+    frag.appendChild(btn);
+  });
+  listEl.appendChild(frag);
+}
+
+function openItemSheet(it) {
+  try {
+    localStorage.setItem("used_selected_item", JSON.stringify({
+      title: it.title, price: fmtPrice(it.price), platform: it.platform, url: it.url
+    }));
+  } catch (e) {}
+  document.getElementById("sTitle").textContent = it.title;
+  document.getElementById("sMeta").textContent = `${it.platform} · ${it.status} · ${fmtPrice(it.price)}${it.region ? " · " + it.region : ""}`;
+  document.getElementById("sUrl").textContent = it.url;
+  const ok = copyText(it.url);
+  document.getElementById("sCopied").textContent = ok
+    ? "✓ 상품 주소가 복사됐어요. 위 파란 버튼을 누르면 채팅으로 바로 열 수 있게 보내드려요!"
+    : "위 파란 버튼('채팅으로 이 상품 링크 바로 받기')을 누르시면 바로 열리는 링크를 보내드려요!";
+  document.getElementById("sOpenBj").style.display = "none";
+  document.getElementById("sOpenDs").style.display = "none";
+  document.getElementById("sheetBg").classList.add("open");
+}
+
+function openExtSheet(kind) {
+  const kw = currentData.q || "로드바이크";
+  const url = kind === "bj"
+    ? `https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(kw)}`
+    : `https://www.corearoadbike.com/board/board.php?t_name=Menu01Top6`;
+  const title = kind === "bj" ? `⚡ 번개장터 "${kw}" 검색` : `🚴 도싸 중고장터`;
+  try {
+    localStorage.setItem("used_selected_item", JSON.stringify({
+      title, price: "", platform: kind === "bj" ? "번개장터" : "도싸", url
+    }));
+  } catch (e) {}
+  document.getElementById("sTitle").textContent = title;
+  document.getElementById("sMeta").textContent = "서버 직접 조회가 막혀 있어 검색 주소를 복사해 드렸어요.";
+  document.getElementById("sUrl").textContent = url;
+  const ok = copyText(url);
+  document.getElementById("sCopied").textContent = ok
+    ? "✓ 검색 주소가 복사됐어요! 열기 후 붙여넣거나 채팅으로 링크를 받으세요."
+    : "아래 주소 또는 채팅으로 링크를 받으세요.";
+  document.getElementById("sOpenBj").style.display = kind === "bj" ? "flex" : "none";
+  document.getElementById("sOpenDs").style.display = kind === "ds" ? "flex" : "none";
+  document.getElementById("sheetBg").classList.add("open");
+}
+
+async function runSearch(kw, force) {
+  const q = (kw || "").trim();
+  if (!q) return;
+  if (!savedKws.includes(q)) {
+    savedKws.unshift(q);
+    if (savedKws.length > 10) savedKws.pop();
+    saveKws();
+  }
+  document.getElementById("kwInput").value = q;
+  loading = true;
+  renderChips();
+  renderList();
+  try {
+    const res = await fetch(`api/search?q=${encodeURIComponent(q)}&refresh=${force ? "1" : "0"}`);
+    if (res.ok) currentData = await res.json();
+  } catch (e) {}
+  loading = false;
+  renderChips();
+  renderList();
+}
+
+document.getElementById("searchForm").onsubmit = (e) => {
+  e.preventDefault();
+  runSearch(document.getElementById("kwInput").value, false);
+};
+document.getElementById("refreshBtn").onclick = () => runSearch(currentData.q || "로드바이크", true);
+document.querySelectorAll("#platSeg .pill").forEach(b => {
+  b.onclick = () => {
+    platFilter = b.dataset.plat;
+    document.querySelectorAll("#platSeg .pill").forEach(x => x.classList.toggle("on", x === b));
+    renderList();
+  };
+});
+document.getElementById("sellOnlyBtn").onclick = (e) => {
+  sellOnly = !sellOnly;
+  e.target.classList.toggle("on", sellOnly);
+  renderList();
+};
+document.getElementById("dealOnlyBtn").onclick = (e) => {
+  dealOnly = !dealOnly;
+  e.target.classList.toggle("on", dealOnly);
+  renderList();
+};
+document.querySelectorAll("[data-sort]").forEach(b => {
+  b.onclick = () => {
+    sortMode = b.dataset.sort;
+    document.querySelectorAll("[data-sort]").forEach(x => x.classList.toggle("on", x === b));
+    renderList();
+  };
+});
+document.querySelectorAll("#dateSeg .pill").forEach(b => {
+  b.onclick = () => {
+    dateDays = Number(b.dataset.days || 0);
+    document.querySelectorAll("#dateSeg .pill").forEach(x => x.classList.toggle("on", x === b));
+    renderList();
+  };
+});
+document.querySelectorAll("#priceSeg .pill").forEach(b => {
+  b.onclick = () => {
+    priceRange = b.dataset.pr || "all";
+    document.querySelectorAll("#priceSeg .pill").forEach(x => x.classList.toggle("on", x === b));
+    renderList();
+  };
+});
+document.getElementById("openBjBtn").onclick = () => openExtSheet("bj");
+document.getElementById("openDossaBtn").onclick = () => openExtSheet("ds");
+document.getElementById("sClose").onclick = () => document.getElementById("sheetBg").classList.remove("open");
+document.getElementById("sheetBg").onclick = (e) => {
+  if (e.target.id === "sheetBg") e.target.classList.remove("open");
+};
+
+document.getElementById("kwInput").value = currentData.q || "로드바이크";
+renderChips();
+renderList();
+</script>
+</body>
+</html>

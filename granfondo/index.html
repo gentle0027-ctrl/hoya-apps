@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script>
+/* [Cloudflare Pages 정적 스냅샷용 fetch 심(shim)]
+   원본 미니앱의 백엔드(app.py) 응답을 data.json 스냅샷으로 대체합니다. */
+(function () {
+  var APP = "granfondo";
+  var STATIC_DATA = {"filters":[{"key":"all","label":"전체"},{"key":"confirmed","label":"확정 일정"},{"key":"unannounced","label":"예정(미확정)"},{"key":"long","label":"그란폰도·장거리"}],"note":"‘확정 일정’은 주최·접수처가 2027 날짜를 공고한 대회만 올렸고, 나머지 28개는 2027 일정이 아직 공고 전이라 2026 시즌 날짜를 순서 참고로만 보여 줘요(예상 날짜가 아니라 작년 기준입니다). 대회마다 있는 ‘모집요강 · 접수 ↗’는 그 대회의 공식 접수·공고 페이지(일부는 주최 홈페이지)로 바로 열리고, 공식 주소가 아직 확인되지 않은 5개 대회는 오픈리의 그 대회 상세(출처·확인 범위)로 열립니다. 접수 기간·참가비·코스는 공지에 따라 바뀌니 접수 전에 공식 페이지에서 다시 확인하세요. 접수 상태는 6시간마다 한 번 더 확인하고, ‘일정 새로고침’을 누르면 바로 확인해요.","ok":true,"races":{"checkedAt":"2026-12-19","confirmed":7,"count":34,"events":[{"base":null,"cap":1000,"checked":"2026-12-19","closes":"2026-12-21","courses":[{"km":84.9,"label":"메디오폰도","up":1488}],"date":"2027-03-27","end":null,"extra":"","fee":60000,"id":"yeosu-yeojaman","link":"https://www.speedagency.kr/more.html?game_code=120","long":true,"name":"제13회 여수시장배 여자만 메디오폰도","note":"여자만 해안 84.9km · 상승 1,488m · KOM 47.5~49.2km. 선착순 1,000명, 참가비 6만원(중식·기념품 포함). 주최 접수 페이지(12.19 확인) 기준 접수기간 12.10~12.21로 연장, 환불 12.24까지.","opens":"2026-12-10","reg":"open","region":"전남 여수","status":"confirmed","tag":"메디오폰도","url":"https://www.speedagency.kr/more.html?game_code=120","venue":"여수시 소라초등학교"},{"base":"2026-04-04","cap":2000,"checked":"2026-12-03","closes":"","courses":[{"km":120.2,"label":"A","up":1327},{"km":118.9,"label":"B","up":1275}],"date":"2027-04-03","end":null,"extra":"2026-11-27","fee":70000,"id":"goseong-dinosaur","link":"https://speedagency.kr/game_join.html?game_code=119","long":true,"name":"WINSPACE 공룡나라 그란폰도","note":"선착순 2,000명. 11.19 1차·11.27 추가 접수, 공식 페이지 현재 접수 마감 표시. 환불 기한 12.4.","opens":"2026-11-19","reg":"closed","region":"경남 고성","status":"confirmed","tag":"그란·메디오","url":"https://speedagency.kr/game_join.html?game_code=119","venue":"고성군 종합운동장"},{"base":null,"cap":2000,"checked":"2026-12-03","closes":"","courses":[{"km":99.9,"label":"A","up":2174},{"km":89.8,"label":"B","up":1895}],"date":"2027-04-10","end":null,"extra":"2026-12-07","fee":70000,"id":"baekdudaegan","link":"https://xcworks.com/","long":true,"name":"스캇 백두대간 챌린지","note":"1차 마감 후 12.7~12.8 취소분 2차 접수, 이후 마감(xcworks 대회목록 12.14 확인). 레이스메이트는 12.18 기준 접수 중으로 표기해 재확인 필요.","opens":"2026-11-09","reg":"closed","region":"경북 예천","status":"confirmed","tag":"그란·메디오","url":"https://xcworks.com/","venue":""},{"base":null,"cap":null,"checked":"2026-12-18","closes":"2027-03-21","courses":[{"km":1250.0,"label":"울트라","up":27000}],"date":"2027-05-02","end":"2027-05-10","extra":"","fee":null,"id":"wpur","link":"https://wpur.kr/wpur.php","long":true,"name":"2027 백두대간 울트라로드 (WPUR)","note":"비경쟁 셀프서포트 · 체크포인트 21곳 · 컷오프 5.10(월) 12:00(출발 후 8일 3시간). 접수 시작은 일정표 2.10, 배너 2.8로 표기가 달라 공식 사이트 재확인 필요.","opens":"2027-02-10","reg":"upcoming","region":"전남 구례 → 강원 춘천","status":"confirmed","tag":"울트라","url":"https://wpur.kr/wpur.php","venue":""},{"base":"2026-05-09","cap":null,"checked":"2026-12-18","closes":"","courses":[{"km":108.1,"label":"A","up":2231},{"km":65.1,"label":"B","up":1305}],"date":"2027-05-22","end":null,"extra":"","fee":null,"id":"gapyeong","link":"https://xcworks.com/","long":true,"name":"가평 자라섬 그란폰도","note":"12.19 XCWORKS 공식 팝업 확인 — 행사일 2027.05.22(토), 1차 접수 1.8(금) 10시, 홈페이지 12.28 오픈 예정. 코스는 2026 시즌 기준.","opens":"2027-01-08","reg":"upcoming","region":"경기 가평","status":"confirmed","tag":"그란·메디오","url":"https://xcworks.com/","venue":""},{"base":"2026-06-20","cap":5000,"checked":"2026-12-16","closes":"2027-01-13","courses":[{"km":208.0,"label":"A","up":3800},{"km":105.0,"label":"B","up":1700}],"date":"2027-05-29","end":null,"extra":"","fee":null,"id":"seorak","link":"https://granfondo.co.kr/","long":true,"name":"SENA 설악그란폰도","note":"12.19 공식 포스터 확인: 사전접수 및 결제 1.5~1.8(올드보이 12·13년, 2026 마이라이드 참가자 대상), 일반접수 1.12 10시~1.13 09시, 결제 1.13 10시~선착순 5,000명. 2027 코스·참가비는 공고 전이라 2026 수치.","opens":"2027-01-12","reg":"upcoming","region":"강원 인제","status":"confirmed","tag":"그란·메디오","url":"https://granfondo.co.kr/","venue":""},{"base":null,"cap":300,"checked":"2026-12-18","closes":"2027-02-28","courses":[{"km":22.0,"label":"ITT·로드·TTT","up":null}],"date":"2027-05-29","end":null,"extra":"","fee":65000,"id":"daejeon-tt","link":"https://www.everytrail.co.kr/races/daejeon-bike-festival-time-trial-championship-2027","long":false,"name":"2027 대전바이크 패스티벌 제6회 전국 타임트라이얼 챔피언십","note":"왕복 4.4km×5회전=22km · 선착순 300명·단체 40팀 · 1인 최대 3종목. 접수는 더바이크, 문의 코리아스포츠플랜.","opens":"","reg":"open","region":"대전 유성구","status":"confirmed","tag":"TT","url":"https://www.everytrail.co.kr/races/daejeon-bike-festival-time-trial-championship-2027","venue":"용산교~탑립삼거리 2.2km 구간"},{"base":"2026-04-11","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":124.5,"label":"A","up":1454},{"km":72.0,"label":"B","up":750}],"date":null,"end":null,"extra":"","fee":null,"id":"okjeongho","link":"https://bike.openly.page/granfondo/race/okjeongho/","long":true,"name":"옥정호 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전북 임실","status":"unannounced","tag":"그란·메디오","url":"","venue":""},{"base":"2026-04-11","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":127.0,"label":"A","up":1700},{"km":87.0,"label":"B","up":1100}],"date":null,"end":null,"extra":"","fee":null,"id":"wonju","link":"https://bike.openly.page/granfondo/race/wonju/","long":true,"name":"행복 원주 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 원주","status":"unannounced","tag":"그란·메디오","url":"","venue":""},{"base":"2026-04-12","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":81.0,"label":"A","up":1211}],"date":null,"end":null,"extra":"","fee":null,"id":"buan","link":"https://speedagency.kr/game_join.html?game_code=104","long":true,"name":"부안 메디오폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전북 부안","status":"unannounced","tag":"메디오폰도","url":"https://speedagency.kr/game_join.html?game_code=104","venue":""},{"base":"2026-04-18","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":103.6,"label":"A","up":1804},{"km":93.3,"label":"B","up":1529}],"date":null,"end":null,"extra":"","fee":null,"id":"jeosuryeong","link":"https://xcworks.com/","long":true,"name":"예천 저수령 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"경북 예천","status":"unannounced","tag":"그란·메디오","url":"https://xcworks.com/","venue":""},{"base":"2026-04-25","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":128.0,"label":"A","up":1265}],"date":null,"end":null,"extra":"","fee":null,"id":"jinan","link":"https://jinangowon.tongkns.kr/","long":true,"name":"투르 드 진안고원","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전북 진안","status":"unannounced","tag":"그란폰도","url":"https://jinangowon.tongkns.kr/","venue":""},{"base":"2026-04-25","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":122.0,"label":"A","up":1594},{"km":79.0,"label":"B","up":1144}],"date":null,"end":null,"extra":"","fee":null,"id":"hongcheon-classic","link":"https://speedagency.kr/game_join.html?game_code=100","long":true,"name":"홍천 클래식 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 홍천","status":"unannounced","tag":"그란·메디오","url":"https://speedagency.kr/game_join.html?game_code=100","venue":""},{"base":"2026-04-26","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":79.7,"label":"A","up":1467}],"date":null,"end":null,"extra":"","fee":null,"id":"baehuryeong","link":"https://www.thebike.co.kr/","long":true,"name":"춘천 배후령 힐클라임 메디오폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 춘천","status":"unannounced","tag":"메디오폰도","url":"https://www.thebike.co.kr/","venue":""},{"base":"2026-05-16","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":118.4,"label":"A","up":1705},{"km":82.2,"label":"B","up":1163}],"date":null,"end":null,"extra":"","fee":null,"id":"naejangsan","link":"https://www.thebike.co.kr/","long":true,"name":"정읍 내장산 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전북 정읍","status":"unannounced","tag":"그란·메디오","url":"https://www.thebike.co.kr/","venue":""},{"base":"2026-05-17","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":71.3,"label":"A","up":1100}],"date":null,"end":null,"extra":"","fee":null,"id":"hwacheon-dmz","link":"https://bike.openly.page/granfondo/race/hwacheon-dmz/","long":true,"name":"화천 DMZ 랠리","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 화천","status":"unannounced","tag":"랠리","url":"","venue":""},{"base":"2026-06-06","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":130.0,"label":"A","up":1739},{"km":null,"label":"B","up":null}],"date":null,"end":null,"extra":"","fee":null,"id":"samcheok","link":"https://speedagency.kr/game_join.html?game_code=105","long":true,"name":"삼척 그란폰도 × ITT","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 삼척","status":"unannounced","tag":"그란·메디오","url":"https://speedagency.kr/game_join.html?game_code=105","venue":""},{"base":"2026-06-13","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":123.0,"label":"A","up":2097},{"km":70.5,"label":"B","up":1500}],"date":null,"end":null,"extra":"","fee":null,"id":"muju","link":"https://bike.openly.page/granfondo/race/muju/","long":true,"name":"무주 그란폰도·메디오폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전북 무주","status":"unannounced","tag":"그란·메디오","url":"","venue":""},{"base":"2026-06-28","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":92.0,"label":"A","up":1033},{"km":47.1,"label":"B","up":413}],"date":null,"end":null,"extra":"","fee":null,"id":"jeongseon","link":"https://www.thebike.co.kr/","long":true,"name":"정선 동강 전국자전거대회","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 정선","status":"unannounced","tag":"그란·메디오","url":"https://www.thebike.co.kr/","venue":""},{"base":"2026-09-05","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":153.2,"label":"A","up":null},{"km":107.7,"label":"B","up":null}],"date":null,"end":null,"extra":"","fee":null,"id":"mungyeong","link":"https://speedagency.kr/game_join.html?game_code=106","long":true,"name":"문경새재 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"경북 문경","status":"unannounced","tag":"그란·메디오","url":"https://speedagency.kr/game_join.html?game_code=106","venue":""},{"base":"2026-09-19","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":106.3,"label":"A","up":1706}],"date":null,"end":null,"extra":"","fee":null,"id":"yeongdong","link":"https://pulsesport.co.kr/","long":true,"name":"펄스에너지 그란폰도 영동","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"충북 영동","status":"unannounced","tag":"그란폰도","url":"https://pulsesport.co.kr/","venue":""},{"base":"2026-10-03","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":122.0,"label":"A","up":null},{"km":97.0,"label":"B","up":null}],"date":null,"end":null,"extra":"","fee":null,"id":"chungju","link":"https://xcworks.com/","long":true,"name":"산티니 충주 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"충북 충주","status":"unannounced","tag":"그란·메디오","url":"https://xcworks.com/","venue":""},{"base":"2026-10-03","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":101.5,"label":"A","up":1245},{"km":61.6,"label":"B","up":663}],"date":null,"end":null,"extra":"","fee":null,"id":"sangju","link":"https://speedagency.kr/game_join.html?game_code=107","long":true,"name":"상주 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"경북 상주","status":"unannounced","tag":"그란·메디오","url":"https://speedagency.kr/game_join.html?game_code=107","venue":""},{"base":"2026-10-05","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":93.8,"label":"A","up":1188},{"km":47.1,"label":"B","up":683}],"date":null,"end":null,"extra":"","fee":null,"id":"yangpyeong","link":"https://yangpyeonggranfondo.com/","long":true,"name":"양평 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"경기 양평","status":"unannounced","tag":"그란·메디오","url":"https://yangpyeonggranfondo.com/","venue":""},{"base":"2026-10-09","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":113.0,"label":"A","up":1342},{"km":106.0,"label":"B","up":907}],"date":null,"end":null,"extra":"","fee":null,"id":"binggrae","link":"https://binggraegranfondo.com/","long":true,"name":"빙그레 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"충남 공주","status":"unannounced","tag":"그란·메디오","url":"https://binggraegranfondo.com/","venue":""},{"base":"2026-10-17","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":96.9,"label":"A","up":1953}],"date":null,"end":null,"extra":"","fee":null,"id":"tongyeong","link":"https://tongyeongfondo.com/","long":true,"name":"통영 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"경남 통영","status":"unannounced","tag":"그란폰도","url":"https://tongyeongfondo.com/","venue":""},{"base":"2026-10-18","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":122.9,"label":"A","up":2788},{"km":81.7,"label":"B","up":1202}],"date":null,"end":null,"extra":"","fee":null,"id":"bianchi-chuncheon","link":"https://bianchigranfondo.kr/","long":true,"name":"비앙키 그란폰도 춘천","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 춘천","status":"unannounced","tag":"그란·메디오","url":"https://bianchigranfondo.kr/","venue":""},{"base":"2026-10-24","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":112.8,"label":"A","up":1650},{"km":93.4,"label":"B","up":1500}],"date":null,"end":null,"extra":"","fee":null,"id":"yeosu","link":"https://speedagency.kr/game_join.html?game_code=112","long":true,"name":"섬섬여수 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전남 여수","status":"unannounced","tag":"그란·메디오","url":"https://speedagency.kr/game_join.html?game_code=112","venue":""},{"base":"2026-10-24","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":119.0,"label":"A","up":1824},{"km":75.1,"label":"B","up":1332}],"date":null,"end":null,"extra":"","fee":null,"id":"hongcheon-festival","link":"https://hongcheonbikefestival.com/","long":true,"name":"홍천 바이크페스티벌","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"강원 홍천","status":"unannounced","tag":"그란·메디오","url":"https://hongcheonbikefestival.com/","venue":""},{"base":"2026-10-31","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":130.9,"label":"A","up":null},{"km":106.0,"label":"B","up":null}],"date":null,"end":null,"extra":"","fee":null,"id":"yeongsangang","link":"https://granfondokorea.com/","long":true,"name":"광주MBC 영산강 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전남 나주","status":"unannounced","tag":"그란·메디오","url":"https://granfondokorea.com/","venue":""},{"base":"2026-10-31","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":105.7,"label":"A","up":1196},{"km":54.9,"label":"B","up":649}],"date":null,"end":null,"extra":"","fee":null,"id":"buyeo","link":"https://www.thebike.co.kr/","long":true,"name":"부여 굿뜨래 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"충남 부여","status":"unannounced","tag":"그란·메디오","url":"https://www.thebike.co.kr/","venue":""},{"base":"2026-11-07","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":95.3,"label":"A","up":1472}],"date":null,"end":null,"extra":"","fee":null,"id":"muju-minister","link":"https://bike.openly.page/granfondo/race/muju-minister/","long":true,"name":"문체부장관기 무주 메디오폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전북 무주","status":"unannounced","tag":"메디오폰도","url":"","venue":""},{"base":"2026-11-07","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":102.0,"label":"A","up":1600},{"km":74.4,"label":"B","up":1229}],"date":null,"end":null,"extra":"","fee":null,"id":"andong","link":"https://speedagency.kr/game_join.html?game_code=118","long":true,"name":"안동호반 라면 그란폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"경북 안동","status":"unannounced","tag":"그란·메디오","url":"https://speedagency.kr/game_join.html?game_code=118","venue":""},{"base":"2026-11-14","cap":null,"checked":"2026-12-03","closes":"","courses":[{"km":93.4,"label":"A","up":1165},{"km":36.0,"label":"B","up":null}],"date":null,"end":null,"extra":"","fee":null,"id":"wanju","link":"https://www.thebike.co.kr/","long":true,"name":"완주 만경강 메디오폰도","note":"2026 시즌 자료 기준. 2027 일정·접수 공고 전.","opens":"","reg":"unannounced","region":"전북 완주","status":"unannounced","tag":"메디오폰도","url":"https://www.thebike.co.kr/","venue":""}],"live":true},"title":"그란폰도 대회"};
+  var REC = {};
+  var HOT = {};
+  window.__STATIC_DATA__ = STATIC_DATA;
+  window.initialData = STATIC_DATA;
+  var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(obj, status) {
+    return new Response(JSON.stringify(obj), {
+      status: status || 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+  function param(url, name) {
+    var q = url.indexOf("?");
+    if (q < 0) return "";
+    var parts = url.slice(q + 1).split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var k = kv[0] || "";
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var raw = kv.slice(1).join("=") || "";
+        try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+      }
+    }
+    return "";
+  }
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      if (!origFetch) { dataPromise = Promise.resolve(STATIC_DATA); return dataPromise; }
+      dataPromise = origFetch("./data.json?t=" + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+        .then(function (d) { return mapData(d); })
+        .catch(function () { return STATIC_DATA; });
+    }
+    return dataPromise;
+  }
+  function mapData(d) {
+    if (!d || typeof d !== "object") return d;
+    return d;
+  }
+  function handle(ep, url, D) {
+    
+    if (ep === "load") return jsonResponse(D);
+    if (ep === "races") {
+      var r = D.races || {};
+      var out = { ok: true };
+      for (var k in r) { if (Object.prototype.hasOwnProperty.call(r, k)) out[k] = r[k]; }
+      return jsonResponse(out);
+    }
+    if (ep === "health") return jsonResponse({ ok: true, static: true });
+
+    return jsonResponse({ ok: false, message: "이 기능은 정적 스냅샷에서 지원되지 않아요." }, 404);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var path = url.split("?")[0];
+    var m = path.match(/(?:^|\/)api\/([A-Za-z0-9_]+)$/);
+    if (!m) return origFetch ? origFetch(input, init) : Promise.reject(new Error("offline"));
+    var ep = m[1];
+    return loadData().then(function (D) { return handle(ep, url, D); });
+  };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>그란폰도 대회</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F0F2F5;
+    --text: #111214;
+    --quiet: #5C6270;
+    --faint: #8B919C;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --open: #0B7A44;
+    --soon: #A75500;
+    --shut: #6B7078;
+    --run: #F0F2F5;
+    --open-soft: #E4F4EB;
+    --soon-soft: #FBEFDA;
+    --on-today: #FFFFFF;
+    --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --open: #5BD98D;
+      --soon: #F2B24C;
+      --shut: #B6BAC4;
+      --run: rgba(255, 255, 255, 0.07);
+      --open-soft: rgba(91, 217, 141, 0.16);
+      --soon-soft: rgba(242, 178, 76, 0.18);
+      --on-today: #14181F;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .hidden, [hidden] { display: none !important; }
+  button { font-family: inherit; }
+
+  /* ── 머리 ── */
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 2px 14px;
+  }
+  .head h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .head .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+
+  /* ── 가장 가까운 대회 ── */
+  .hero {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background-color: #14181F;
+    background-image: linear-gradient(155deg, #1c2c47 0%, #14181F 58%, #26344f 100%);
+    background-position: center;
+    background-size: cover;
+    border-radius: var(--radius);
+    padding: 18px 18px 17px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero-main { flex: 1 1 190px; min-width: 0; }
+  .hero-label { font-size: 12px; font-weight: 600; color: rgb(255 255 255 / 0.72); }
+  .hero-num {
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 35px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .hero-name {
+    margin-top: 7px;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .hero-sub { margin-top: 2px; font-size: 12px; color: rgb(255 255 255 / 0.72); }
+  .hero-side {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    text-align: right;
+  }
+  .hero-stat { display: flex; flex-direction: column; align-items: flex-end; }
+  .hero-stat b {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .hero-stat span { font-size: 11.5px; color: rgb(255 255 255 / 0.72); }
+  .hero-reg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .hero-reg {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #fff;
+    min-width: 0;
+  }
+  .hero-reg .k { flex: 0 0 auto; color: #FFD79A; white-space: nowrap; }
+  .hero-reg .n {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    color: rgb(255 255 255 / 0.90);
+  }
+
+  @media (max-width: 384px) {
+    .hero { flex-direction: column; gap: 12px; }
+    .hero-main { flex: 0 0 auto; }
+    .hero-side { flex-direction: row; justify-content: flex-start; gap: 20px; text-align: left; }
+    .hero-stat { align-items: flex-start; }
+  }
+
+  /* ── 거르기 ── */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    overflow-x: visible;
+    margin: 0 -16px 14px;
+    padding: 2px 16px;
+  }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.on { background: var(--key); color: var(--on-key); }
+
+  /* ── 목록 ── */
+  .card { background: var(--card); border-radius: var(--radius); padding: 4px 16px 8px; }
+  .grp {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 0 4px;
+  }
+  .grp-t { font-size: 13px; font-weight: 800; }
+  .grp-n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .row { padding: 14px 0 16px; }
+  .row + .row { padding-top: 15px; }
+  .row.is-closed .name,
+  .row.is-closed .regline,
+  .row.is-closed .rday.closed {
+    text-decoration: line-through;
+  }
+  .row.is-closed .name,
+  .row.is-closed .meta,
+  .row.is-closed .courses,
+  .row.is-closed .regline,
+  .row.is-closed .rnote {
+    opacity: 0.58;
+  }
+  .row-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .pill.soon { color: var(--soon); }
+  .pill.today { color: #fff; background: var(--soon); }
+  .rday {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .rday.open { color: var(--open); background: var(--open-soft); }
+  .rday.soon { color: var(--soon); background: var(--soon-soft); }
+  .rday.closed { color: var(--quiet); background: var(--fill); }
+  .rday.today { color: var(--on-today); background: var(--soon); font-size: 11.5px; }
+  .slot { margin-left: auto; display: flex; align-items: center; }
+  .race-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .race-link:active { transform: scale(0.96); }
+  .addr {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--quiet);
+    word-break: break-all;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .name {
+    margin-top: 3px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.34;
+  }
+  .meta { margin-top: 3px; font-size: 12px; color: var(--quiet); }
+  .courses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .courses .u { font-family: 'Pretendard', sans-serif; font-size: 11px; font-weight: 600; color: var(--quiet); }
+  .regline { margin-top: 6px; font-size: 12.5px; color: var(--text); }
+  .rnote { margin-top: 4px; font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
+  .empty { padding: 30px 4px; text-align: center; font-size: 13px; color: var(--quiet); }
+
+  /* ── 아래 ── */
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 14px 0 12px;
+  }
+  .refresh {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .refresh:active { transform: scale(0.97); }
+  .refresh[disabled] { opacity: 0.55; }
+  .checked {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--quiet);
+    text-align: right;
+  }
+  .note { margin: 6px 2px 10px; font-size: 12px; line-height: 1.65; color: var(--quiet); }
+  .portals { display: flex; flex-direction: column; }
+  .portal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 4px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .portal span { color: var(--quiet); font-size: 12px; }
+  .portal:active { opacity: 0.75; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px);
+    max-width: calc(100% - 40px);
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    padding: 11px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>그란폰도 대회</h1>
+    <span class="n" id="count"></span>
+  </header>
+
+  <section class="hero" id="hero" aria-label="가장 가까운 확정 대회">
+    <div class="hero-main">
+      <div class="hero-label">가장 가까운 확정 대회</div>
+      <div class="hero-num" id="heroDday">–</div>
+      <div class="hero-name" id="heroName">–</div>
+      <div class="hero-sub" id="heroSub"></div>
+      <div class="hero-reg-list" id="heroReg" hidden></div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat"><b id="heroConf">–</b><span>확정 일정</span></div>
+      <div class="hero-stat"><b id="heroTbd">–</b><span>2027 미공고</span></div>
+    </div>
+  </section>
+
+  <nav class="filters" id="filters" role="group" aria-label="대회 거르기"></nav>
+
+  <div class="card"><div id="list"></div></div>
+
+  <div class="foot">
+    <button class="refresh" id="refresh" type="button">일정 새로고침</button>
+    <span class="checked" id="checked"></span>
+  </div>
+
+  <p class="note" id="note"></p>
+
+  <nav class="portals" aria-label="대회 일정 사이트">
+    <a class="portal" href="https://bike.openly.page/granfondo/">오픈리 — 전국 그란폰도 접수 일정<span>↗</span></a>
+    <a class="portal" href="https://www.everytrail.co.kr/races">에브리트레일 — 대회 코스·GPX<span>↗</span></a>
+    <a class="portal" href="https://racemate.kr/sport/granfondo/">레이스메이트 — 사이클 대회 일정<span>↗</span></a>
+  </nav>
+</div>
+
+<!-- 34개 대회의 ‘모집요강 · 접수’ 링크. 페이지에 그대로 실려 있고, 목록을 그릴 때 제 대회 줄로 옮겨 붙인다. -->
+<div id="staticRaceLinks" class="hidden" aria-hidden="true">
+  <a class="race-link" data-rid="yeosu-yeojaman" href="https://www.speedagency.kr/more.html?game_code=120" aria-label="제13회 여수시장배 여자만 메디오폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="goseong-dinosaur" href="https://speedagency.kr/game_join.html?game_code=119" aria-label="WINSPACE 공룡나라 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="baekdudaegan" href="https://xcworks.com/" aria-label="스캇 백두대간 챌린지 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="wpur" href="https://wpur.kr/wpur.php" aria-label="2027 백두대간 울트라로드 (WPUR) 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="seorak" href="https://granfondo.co.kr/" aria-label="SENA 설악그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="daejeon-tt" href="https://www.everytrail.co.kr/races/daejeon-bike-festival-time-trial-championship-2027" aria-label="2027 대전바이크 패스티벌 제6회 전국 타임트라이얼 챔피언십 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="okjeongho" href="https://bike.openly.page/granfondo/race/okjeongho/" aria-label="옥정호 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="wonju" href="https://bike.openly.page/granfondo/race/wonju/" aria-label="행복 원주 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="buan" href="https://speedagency.kr/game_join.html?game_code=104" aria-label="부안 메디오폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="jeosuryeong" href="https://xcworks.com/" aria-label="예천 저수령 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="jinan" href="https://jinangowon.tongkns.kr/" aria-label="투르 드 진안고원 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="hongcheon-classic" href="https://speedagency.kr/game_join.html?game_code=100" aria-label="홍천 클래식 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="baehuryeong" href="https://www.thebike.co.kr/" aria-label="춘천 배후령 힐클라임 메디오폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="gapyeong" href="https://xcworks.com/" aria-label="가평 자라섬 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="naejangsan" href="https://www.thebike.co.kr/" aria-label="정읍 내장산 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="hwacheon-dmz" href="https://bike.openly.page/granfondo/race/hwacheon-dmz/" aria-label="화천 DMZ 랠리 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="samcheok" href="https://speedagency.kr/game_join.html?game_code=105" aria-label="삼척 그란폰도 × ITT 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="muju" href="https://bike.openly.page/granfondo/race/muju/" aria-label="무주 그란폰도·메디오폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="jeongseon" href="https://www.thebike.co.kr/" aria-label="정선 동강 전국자전거대회 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="mungyeong" href="https://speedagency.kr/game_join.html?game_code=106" aria-label="문경새재 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="yeongdong" href="https://pulsesport.co.kr/" aria-label="펄스에너지 그란폰도 영동 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="chungju" href="https://xcworks.com/" aria-label="산티니 충주 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="sangju" href="https://speedagency.kr/game_join.html?game_code=107" aria-label="상주 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="yangpyeong" href="https://yangpyeonggranfondo.com/" aria-label="양평 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="binggrae" href="https://binggraegranfondo.com/" aria-label="빙그레 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="tongyeong" href="https://tongyeongfondo.com/" aria-label="통영 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="bianchi-chuncheon" href="https://bianchigranfondo.kr/" aria-label="비앙키 그란폰도 춘천 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="yeosu" href="https://speedagency.kr/game_join.html?game_code=112" aria-label="섬섬여수 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="hongcheon-festival" href="https://hongcheonbikefestival.com/" aria-label="홍천 바이크페스티벌 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="yeongsangang" href="https://granfondokorea.com/" aria-label="광주MBC 영산강 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="buyeo" href="https://www.thebike.co.kr/" aria-label="부여 굿뜨래 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="muju-minister" href="https://bike.openly.page/granfondo/race/muju-minister/" aria-label="문체부장관기 무주 메디오폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="andong" href="https://speedagency.kr/game_join.html?game_code=118" aria-label="안동호반 라면 그란폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+  <a class="race-link" data-rid="wanju" href="https://www.thebike.co.kr/" aria-label="완주 만경강 메디오폰도 모집요강·접수 페이지 열기">모집요강 · 접수 ↗</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const INIT = (window.initialData && typeof window.initialData === 'object') ? window.initialData : null;
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const DEFAULT_NOTE = '‘확정 일정’은 주최·접수처가 2027 날짜를 공고한 대회만 올렸고, 나머지 28개는 2027 일정이 아직 공고 전이라 2026 시즌 날짜를 순서 참고로만 보여 줘요(예상 날짜가 아니라 작년 기준입니다). 대회마다 있는 ‘모집요강 · 접수 ↗’는 그 대회의 공식 접수·공고 페이지(일부는 주최 홈페이지)로 바로 열리고, 공식 주소가 아직 확인되지 않은 5개 대회는 오픈리의 그 대회 상세(출처·확인 범위)로 열립니다. 접수 기간·참가비·코스는 공지에 따라 바뀌니 접수 전에 공식 페이지에서 다시 확인하세요. 접수 상태는 6시간마다 한 번 더 확인하고, ‘일정 새로고침’을 누르면 바로 확인해요.';
+
+let FILTERS = [
+  { key: 'all', label: '전체' },
+  { key: 'open', label: '지금 접수' },
+  { key: 'confirmed', label: '확정 일정' },
+  { key: 'unannounced', label: '예정(미확정)' },
+  { key: 'long', label: '그란폰도·장거리' }
+];
+
+const RS = { events: [], filter: 'all', checkedAt: '', live: false, loading: false, at: 0 };
+
+/* 고정 링크 34개 — 대회 id 로 찾아 그 줄에 붙인다. */
+const POOL = $('staticRaceLinks');
+const LINKS = new Map();
+POOL.querySelectorAll('a.race-link').forEach(a => LINKS.set(String(a.dataset.rid), a));
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function ss(key, val) {
+  try {
+    if (val === undefined) return sessionStorage.getItem(key);
+    sessionStorage.setItem(key, val);
+  } catch (e) {}
+  return null;
+}
+function today() {
+  const n = new Date();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function pDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+function days(iso) {
+  const d = pDate(iso);
+  if (!d) return null;
+  return Math.round((d - today()) / 86400000);
+}
+function dot(iso) {
+  const d = pDate(iso);
+  if (!d) return '';
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+function md(iso) {
+  const d = pDate(iso);
+  if (!d) return '';
+  return `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+function dateLabel(e) {
+  const s = pDate(e.date);
+  if (!s) {
+    const b = pDate(e.base);
+    return b ? dot(e.base) : '2027 일정 미정';
+  }
+  const en = pDate(e.end);
+  const head = `${dot(e.date)} (${WD[s.getDay()]})`;
+  if (en && en > s) return `${head} ~ ${md(e.end)} (${WD[en.getDay()]})`;
+  return head;
+}
+function dayBadge(e) {
+  if (e.status !== 'confirmed' || !e.date) return { label: '2027 미정', cls: 'tbd' };
+  const n = days(e.date);
+  if (n === null) return { label: '2027 미정', cls: 'tbd' };
+  if (n < 0) return { label: '종료', cls: 'tbd' };
+  if (n === 0) return { label: '오늘', cls: 'today' };
+  return { label: `D-${n}`, cls: n <= 30 ? 'soon' : '' };
+}
+function regOpenNow(e) {
+  if (e.status !== 'confirmed' || e.reg !== 'open') return false;
+  const n = e.closes ? days(e.closes) : null;
+  return n === null || n >= 0;
+}
+/* 접수 D-day — 접수 상태와 마감(또는 오픈)까지 남은 날을 한 배지로. 매일 오늘 날짜로 다시 센다. */
+function regBadge(e) {
+  if (e.status !== 'confirmed') return { label: '공고 전', cls: 'closed' };
+  if (e.reg === 'open') {
+    const n = e.closes ? days(e.closes) : null;
+    if (n !== null && n < 0) return { label: '접수 마감', cls: 'closed' };
+    if (n === 0) return { label: '접수 마감 D-Day', cls: 'today' };
+    if (n !== null) return { label: `접수 마감 D-${n}`, cls: n <= 14 ? 'soon' : 'open' };
+    return { label: '접수 중', cls: 'open' };
+  }
+  if (e.reg === 'upcoming') {
+    const n = e.opens ? days(e.opens) : null;
+    if (n === null || n < 0) return { label: '접수 예정', cls: 'soon' };
+    if (n === 0) return { label: '접수 오픈 D-Day', cls: 'today' };
+    return { label: `접수 오픈 D-${n}`, cls: 'soon' };
+  }
+  if (e.reg === 'closed') return { label: '접수 마감', cls: 'closed' };
+  return { label: '접수 확인 필요', cls: 'closed' };
+}
+function feeText(n) {
+  const v = Number(n) || 0;
+  if (!v) return '';
+  return v >= 10000 ? `${Math.round(v / 10000)}만원` : `${v.toLocaleString('ko-KR')}원`;
+}
+function regLine(e) {
+  const bits = [];
+  if (e.status !== 'confirmed') return '';
+  if (e.reg === 'open' || e.reg === 'upcoming') {
+    if (e.opens && e.closes) bits.push(`접수 ${dot(e.opens)}~${dot(e.closes)}`);
+    else if (e.opens) bits.push(`접수 ${dot(e.opens)}부터`);
+    else if (e.closes) bits.push(`${dot(e.closes)}까지 접수`);
+    else bits.push('접수 일정 공고 전');
+    if (e.extra) bits.push(`2차 ${dot(e.extra)}`);
+  } else if (e.reg === 'closed') {
+    bits.push('접수 마감' + (e.opens ? ` (${dot(e.opens)} 오픈)` : ''));
+  }
+  if (e.cap) bits.push(`선착순 ${Number(e.cap).toLocaleString('ko-KR')}명`);
+  if (e.fee) bits.push(feeText(e.fee));
+  return bits.join(' · ');
+}
+function courseHtml(e) {
+  const list = (e.courses || []).map(c => {
+    const km = c.km != null ? `${c.km}<span class="u">km</span>` : '거리 미정';
+    const up = c.up ? ` ↗${Number(c.up).toLocaleString('ko-KR')}<span class="u">m</span>` : '';
+    return `<span>${esc(c.label)} ${km}${up}</span>`;
+  });
+  return list.length ? list.join('') : '<span>코스 공고 전</span>';
+}
+function showNote(e) {
+  const n = String(e.note || '');
+  if (!n) return false;
+  /* 28개 미확정 대회에 똑같이 붙는 안내는 줄마다 반복하지 않는다 (그룹 머리와 배지가 같은 말을 한다) */
+  if (e.status !== 'confirmed' && n.indexOf('2026 시즌 자료 기준') === 0) return false;
+  return true;
+}
+function rowHtml(e) {
+  const day = dayBadge(e);
+  const reg = regBadge(e);
+  const where = [e.region, e.venue].filter(Boolean).join(' · ');
+  return `
+    <div class="row${reg.cls === 'closed' ? ' is-closed' : ''}" data-rid="${esc(e.id)}">
+      <div class="row-head">
+        <span class="date">${esc(dateLabel(e))}</span>
+        <span class="pill ${day.cls}">${esc(day.label)}</span>
+        <span class="rday ${reg.cls}">${esc(reg.label)}</span>
+        <span class="slot" data-slot="${esc(e.id)}"></span>
+      </div>
+      <div class="name">${esc(e.name)}</div>
+      ${where ? `<div class="meta">${esc(where)}</div>` : ''}
+      <div class="courses">${courseHtml(e)}</div>
+      ${regLine(e) ? `<div class="regline">${esc(regLine(e))}</div>` : ''}
+      ${showNote(e) ? `<div class="rnote">${esc(e.note)}</div>` : ''}
+    </div>`;
+}
+function counts() {
+  const c = { all: RS.events.length, open: 0, confirmed: 0, unannounced: 0, long: 0 };
+  RS.events.forEach(e => {
+    if (regOpenNow(e)) c.open += 1;
+    if (e.status === 'confirmed') c.confirmed += 1;
+    else c.unannounced += 1;
+    if (e.long) c.long += 1;
+  });
+  return c;
+}
+function matches(e) {
+  if (RS.filter === 'open') return regOpenNow(e);
+  if (RS.filter === 'confirmed') return e.status === 'confirmed';
+  if (RS.filter === 'unannounced') return e.status !== 'confirmed';
+  if (RS.filter === 'long') return !!e.long;
+  return true;
+}
+function renderFilters() {
+  const c = counts();
+  $('filters').innerHTML = FILTERS.map(f =>
+    `<button type="button" class="chip${RS.filter === f.key ? ' on' : ''}" data-filter="${esc(f.key)}"${RS.filter === f.key ? ' aria-current="true"' : ''}>${esc(f.label)} ${c[f.key]}</button>`
+  ).join('');
+}
+function heroRegList() {
+  /* 접수 임박 대회 가까운 순 최대 5개 — 오늘 마감 > 가까운 오픈·마감 */
+  const cands = [];
+  RS.events.forEach(e => {
+    if (e.reg === 'open') {
+      const n = e.closes ? days(e.closes) : null;
+      if (n !== null && n >= 0) cands.push({ n, name: e.name, close: true, label: n === 0 ? '오늘 마감' : `접수 마감 D-${n}` });
+    } else if (e.reg === 'upcoming') {
+      const n = e.opens ? days(e.opens) : null;
+      if (n !== null && n >= 0) cands.push({ n, name: e.name, close: false, label: n === 0 ? '오늘 오픈' : `접수 오픈 D-${n}` });
+    }
+  });
+  cands.sort((a, b) => (a.n - b.n) || ((a.close ? 0 : 1) - (b.close ? 0 : 1)));
+  return cands.slice(0, 5);
+}
+function renderHero() {
+  const c = counts();
+  $('heroConf').textContent = c.confirmed;
+  $('heroTbd').textContent = c.unannounced;
+  const list = heroRegList();
+  const box = $('heroReg');
+  if (list.length) {
+    box.hidden = false;
+    box.innerHTML = list.map(r =>
+      `<div class="hero-reg"><span class="k">${esc(r.label)}</span><span class="n">${esc(r.name)}</span></div>`
+    ).join('');
+  } else {
+    box.hidden = true;
+    box.textContent = '';
+  }
+  const next = RS.events.filter(e => e.status === 'confirmed' && days(e.date) !== null && days(e.date) >= 0)[0];
+  if (!next) {
+    $('heroDday').textContent = '–';
+    $('heroName').textContent = '확정된 2027 일정이 아직 없어요';
+    $('heroSub').textContent = '';
+    return;
+  }
+  const n = days(next.date);
+  $('heroDday').textContent = n === 0 ? '오늘' : `D-${n}`;
+  $('heroName').textContent = next.name;
+  const s = pDate(next.date);
+  $('heroSub').textContent = [dateLabel(next), next.region].filter(Boolean).join(' · ');
+}
+function recycle() {
+  const box = $('list');
+  if (!box) return;
+  box.querySelectorAll('a.race-link').forEach(a => POOL.appendChild(a));
+}
+function attach() {
+  const byId = new Map(RS.events.map(e => [String(e.id), e]));
+  $('list').querySelectorAll('.slot[data-slot]').forEach(slot => {
+    const e = byId.get(String(slot.dataset.slot));
+    const a = LINKS.get(String(slot.dataset.slot));
+    if (a) { slot.appendChild(a); return; }
+    /* 고정 링크가 없는 대회(새로 공고된 곳)는 주소만 보여 주고 길게 눌러 복사하게 한다 */
+    if (e && e.link) {
+      const s = document.createElement('span');
+      s.className = 'addr';
+      s.textContent = e.link;
+      slot.appendChild(s);
+    }
+  });
+}
+function render() {
+  const box = $('list');
+  $('note').textContent = (INIT && INIT.note) || DEFAULT_NOTE;
+  renderFilters();
+  renderHero();
+  const openNow = RS.events.filter(regOpenNow).length;
+  $('count').textContent = `${RS.events.length}개 · 지금 접수 ${openNow}`;
+  const when = RS.checkedAt ? `마지막 확인 ${dot(RS.checkedAt)}` : '';
+  $('checked').textContent = [when, RS.live ? '접수 일정 자동 확인' : '저장된 일정'].filter(Boolean).join(' · ');
+
+  recycle();
+  if (!RS.events.length) {
+    box.innerHTML = '<div class="empty">대회 일정을 불러오지 못했어요.<br>‘일정 새로고침’을 눌러 다시 확인해 주세요.</div>';
+    return;
+  }
+  const list = RS.events.filter(matches);
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">해당하는 대회가 없어요.</div>';
+    return;
+  }
+  const conf = list.filter(e => e.status === 'confirmed');
+  const tbd = list.filter(e => e.status !== 'confirmed');
+  let html = '';
+  if (conf.length) {
+    html += `<div class="grp"><span class="grp-t">확정 일정</span><span class="grp-n">${conf.length}개 · 날짜순</span></div>`;
+    html += conf.map(rowHtml).join('');
+  }
+  if (tbd.length) {
+    html += `<div class="grp"><span class="grp-t">2027 일정 미공고</span><span class="grp-n">${tbd.length}개 · 2026 시즌 순서</span></div>`;
+    html += tbd.map(rowHtml).join('');
+  }
+  box.innerHTML = html;
+  attach();
+}
+function toast(msg) {
+  let t = $('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  requestAnimationFrame(() => t.classList.add('show'));
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function take(d) {
+  if (!d || d.ok === false || !Array.isArray(d.events) || !d.events.length) return false;
+  RS.events = d.events;
+  RS.checkedAt = d.checkedAt || '';
+  RS.live = !!d.live;
+  RS.at = Date.now();
+  return true;
+}
+async function load(refresh) {
+  if (RS.loading) return;
+  RS.loading = true;
+  const btn = $('refresh');
+  if (refresh) {
+    btn.disabled = true;
+    btn.textContent = '확인 중…';
+  }
+  try {
+    const res = await fetch('api/races' + (refresh ? '?refresh=1' : ''));
+    const d = await res.json();
+    if (take(d)) render();
+    else if (refresh) toast('일정을 받지 못했어요');
+  } catch (e) {
+    if (refresh) toast('일정을 받지 못했어요');
+  }
+  RS.loading = false;
+  if (refresh) {
+    btn.disabled = false;
+    btn.textContent = '일정 새로고침';
+    if (RS.events.length) toast('대회 일정을 다시 확인했어요');
+  }
+}
+function init() {
+  if (INIT && INIT.filters && Array.isArray(INIT.filters) && INIT.filters.length) {
+    FILTERS = INIT.filters.slice();
+    if (!FILTERS.some(f => f.key === 'open')) FILTERS.splice(1, 0, { key: 'open', label: '지금 접수' });
+  }
+  const saved = ss('gf_filter');
+  if (saved && FILTERS.some(f => f.key === saved)) RS.filter = saved;
+  if (INIT && INIT.races && Array.isArray(INIT.races.events) && INIT.races.events.length) {
+    RS.events = INIT.races.events;
+    RS.checkedAt = INIT.races.checkedAt || '';
+    RS.live = !!INIT.races.live;
+  }
+  render();
+
+  $('count').style.cursor = 'pointer';
+  $('count').addEventListener('click', () => {
+    RS.filter = 'open';
+    ss('gf_filter', RS.filter);
+    render();
+    if ($('filters')) $('filters').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  $('filters').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b || b.dataset.filter === RS.filter) return;
+    RS.filter = b.dataset.filter;
+    ss('gf_filter', RS.filter);
+    render();
+    if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $('refresh').addEventListener('click', () => load(true));
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - RS.at > 10 * 60000) load(false);
+  });
+
+  /* 열자마자 한 번, 받아 둔 자료(6시간)보다 새 소식이 있는지 백엔드에 물어본다 */
+  load(false);
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script>
+/* [Cloudflare Pages 정적 스냅샷용 fetch 심(shim)]
+   원본 미니앱의 백엔드(app.py) 응답을 data.json 스냅샷으로 대체합니다. */
+(function () {
+  var APP = "shopping";
+  var STATIC_DATA = {"collected_at":"2026-12-19T12:12:37+09:00","items":[{"cat":"뷰티","id":"kurly-5053143","img":"imgs/kurly-5053143.jpg","kind":"deal","mall":"컬리","name":"[말콤] 약산성 알러지프리 바디워시 520mL 11종 (택1)","note":"약산성 저자극 · 11종 향 중 택1 · 쿠폰 적용가","price":7500,"rank":null,"rate":62,"url":"https://www.kurly.com/goods/5053143","was":20000},{"cat":"뷰티","id":"kurly-1001084488","img":"imgs/kurly-1001084488.jpg","kind":"deal","mall":"컬리","name":"[헤드스파7] 비오틴 모근강화 샴트리 샴푸 740g","note":"두피강화 · 대용량 740g","price":13900,"rank":null,"rate":60,"url":"https://www.kurly.com/goods/1001084488","was":35000},{"cat":"뷰티","id":"kurly-1000329339","img":"imgs/kurly-1000329339.jpg","kind":"deal","mall":"컬리","name":"[세타필] 모이스춰라이징 저자극 고보습 로션 473mL","note":"민감성 피부용 · 멤버스특가 단품/기획 선택","price":9405,"rank":null,"rate":56,"url":"https://www.kurly.com/goods/1000329339","was":21500},{"cat":"뷰티","id":"kurly-1002313746","img":"imgs/kurly-1002313746.jpg","kind":"deal","mall":"컬리","name":"[세타필] 로션 듀오 기프트 세트 (+미니 3종 증정)","note":"로션 29mL·클렌저 29mL·시카크림 10g 증정 · 선물용","price":20330,"rank":null,"rate":52,"url":"https://www.kurly.com/goods/1002313746","was":43000},{"cat":"뷰티","id":"kurly-5074653","img":"imgs/kurly-5074653.jpg","kind":"deal","mall":"컬리","name":"[온더바디] 발을씻자 코튼풋샴푸 / 46cm 바디워시 / 풋필링팩 14종 (택1)","note":"멤버스 20% 쿠폰 적용 · 5,950원부터","price":5950,"rank":null,"rate":50,"url":"https://www.kurly.com/goods/5074653","was":11900},{"cat":"식품","id":"kurly-best-1002420566","img":"imgs/kurly-best-1002420566.jpg","kind":"best","mall":"컬리","name":"[KF365] 무항생제 1등급 닭 다리살 400g (냉장)","note":"30%↓ 베스트 1위 · 샛별배송 · 보드라운 살코기만 담은","price":5712,"rank":1,"rate":30,"url":"https://www.kurly.com/goods/1002420566","was":8160},{"cat":"식품","id":"kurly-best-5088325","img":"imgs/kurly-best-5088325.jpg","kind":"best","mall":"컬리","name":"[3개 구매 시 33%][전주 베테랑] 칼국수","note":"33%↓ 베스트 2위 · 쯔양 PICK! · 3개 구매 시 33%","price":3953,"rank":2,"rate":33,"url":"https://www.kurly.com/goods/5088325","was":5900},{"cat":"식품","id":"kurly-best-1000480296","img":"imgs/kurly-best-1000480296.jpg","kind":"best","mall":"컬리","name":"[비비고] 순살 생선구이 6종 (택1)","note":"9%↓ 베스트 3위 · 간편하게 먹고 정리하는 생선구이","price":4980,"rank":3,"rate":9,"url":"https://www.kurly.com/goods/1000480296","was":5480},{"cat":"식품","id":"kurly-best-5156742","img":"imgs/kurly-best-5156742.jpg","kind":"best","mall":"컬리","name":"[이연복의 목란] 짬뽕 2인분 (맵기선택)","note":"10%↓ 베스트 4위 · 13,050원부터 · 최대 15% 쿠폰","price":13050,"rank":4,"rate":10,"url":"https://www.kurly.com/goods/5156742","was":14500},{"cat":"식품","id":"kurly-best-1001207466","img":"imgs/kurly-best-1001207466.jpg","kind":"best","mall":"컬리","name":"[차려낸] 햄 가득 송탄식 부대찌개","note":"25%↓ 베스트 5위 · +15% 쿠폰 · 샛별배송","price":11900,"rank":5,"rate":25,"url":"https://www.kurly.com/goods/1001207466","was":15900},{"cat":"식품","id":"naver-8950954958","img":"imgs/naver-8950954958.jpg","kind":"deal","mall":"네이버","name":"덴마크 유산균이야기 60캡슐, 5개","note":"오늘끝딜 식품끝딜 · 1캡슐당 507원 · 리뷰 4.92","price":152000,"rank":null,"rate":66,"url":"https://smartstore.naver.com/main/products/8950954958","was":460000},{"cat":"식품","id":"naver-10663290383","img":"imgs/naver-10663290383.jpg","kind":"deal","mall":"네이버","name":"종근당 프로젝트365 포스파티딜세린 징코 60캡슐, 4개","note":"인지력·기억력 건강 · 1캡슐당 471원","price":113000,"rank":null,"rate":52,"url":"https://smartstore.naver.com/main/products/10663290383","was":239600},{"cat":"식품","id":"naver-5251692177","img":"imgs/naver-5251692177.jpg","kind":"deal","mall":"네이버","name":"엘레나 질유산균 임산부 수유부 프로바이오틱스 60캡슐, 2개","note":"1개입당 783원 · 무료배송·무료교환반품","price":94000,"rank":null,"rate":47,"url":"https://smartstore.naver.com/main/products/5251692177","was":180000},{"cat":"식품","id":"naver-11146379810","img":"imgs/naver-11146379810.jpg","kind":"deal","mall":"네이버","name":"락티브 멜라드림 60정, 3개 (6개월분)","note":"식물성 멜라토닌 2mg 함유 · 1정당 272원","price":49000,"rank":null,"rate":45,"url":"https://smartstore.naver.com/main/products/11146379810","was":90000},{"cat":"식품","id":"naver-5828824627","img":"imgs/naver-5828824627.jpg","kind":"deal","mall":"네이버","name":"어메이징 오트 오리지널 190ml 24팩 (+오트 언스위트 6팩, 무민 에코 수세미 증정)","note":"매일유업 직영 · 오늘끝딜 · 도착보장","price":15900,"rank":null,"rate":55,"url":"https://brand.naver.com/maeil/products/5828824627","was":36000},{"cat":"식품","id":"naver-best-138663861","img":"imgs/naver-best-138663861.jpg","kind":"best","mall":"네이버","name":"고려은단 비타민C 1000 600정 X 1개 (20개월분)","note":"14%↓ 많이 구매한 4위 · 고려은단 · 네이버배송","price":42900,"rank":4,"rate":14,"url":"https://smartstore.naver.com/main/products/138663861","was":50000},{"cat":"생활/리빙","id":"naver-best-5234295952","img":"imgs/naver-best-5234295952.jpg","kind":"best","mall":"네이버","name":"[슈퍼적립] 국내제조 깨끗한나라 3겹 순수프리미엄 롤화장지 27m X 30롤 1+1팩","note":"27%↓ 많이 구매한 14위 · 깨끗한나라 본사직영 · 네이버배송","price":30900,"rank":14,"rate":27,"url":"https://smartstore.naver.com/main/products/5234295952","was":42800},{"cat":"식품","id":"naver-best-10503912668","img":"imgs/naver-best-10503912668.jpg","kind":"best","mall":"네이버","name":"[슈퍼적립] 스타벅스 네스프레소 캡슐 대표5종 2세트(하우스 리스트레토 파이크 에스프 토피넛)","note":"30%↓ 많이 구매한 18위 · 네슬레공식몰 · 리뷰 4.9(57,408)","price":69900,"rank":18,"rate":30,"url":"https://smartstore.naver.com/main/products/10503912668","was":99900},{"cat":"뷰티","id":"naver-best-8130349157","img":"imgs/naver-best-8130349157.jpg","kind":"best","mall":"네이버","name":"일리윤 보습 바디로션 대용량 무향 세라마이드 아토 580ml+300ml","note":"32%↓ 많이 구매한 25위 · 아모레퍼시픽몰 · 리뷰 4.9","price":28300,"rank":25,"rate":32,"url":"https://smartstore.naver.com/main/products/8130349157","was":41800},{"cat":"의류","id":"naver-best-13900790798","img":"imgs/naver-best-13900790798.jpg","kind":"best","mall":"네이버","name":"남대문 스카프 아저씨 스카프 6개 1세트","note":"많이 구매한 31위 · 한양사 · 리뷰 4.8(4,555)","price":10000,"rank":31,"rate":0,"url":"https://smartstore.naver.com/main/products/13900790798","was":10000},{"cat":"의류","id":"gmarket-2191515947","img":"imgs/gmarket-2191515947.jpg","kind":"deal","mall":"G마켓","name":"(25%쿠폰) 크록스 공식 바야밴드·클래식 클로그·털크록스 베스트 모음","note":"크록스 본사 공식 · 겨울 털크록스 포함 · 쿠폰적용가","price":27830,"rank":null,"rate":77,"url":"https://item.gmarket.co.kr/Item?goodsCode=2191515947","was":123660},{"cat":"식품","id":"gmarket-4852542445","img":"imgs/gmarket-4852542445.jpg","kind":"deal","mall":"G마켓","name":"베이컨머쉬룸크림 파스타소스 430g, 3개","note":"CJ제일제당 공식 · 스타배송 · 쿠폰가","price":12900,"rank":null,"rate":46,"url":"https://item.gmarket.co.kr/Item?goodsCode=4852542445","was":24000},{"cat":"식품","id":"gmarket-3480802706","img":"imgs/gmarket-3480802706.jpg","kind":"deal","mall":"G마켓","name":"(지마켓 단독) 해태제과 G-막힌 간식박스 11종","note":"해태제과 공식 · 간식 11종 구성 · 연말 선물용","price":13200,"rank":null,"rate":45,"url":"https://item.gmarket.co.kr/Item?goodsCode=3480802706","was":24000},{"cat":"식품","id":"gmarket-3520078509","img":"imgs/gmarket-3520078509.jpg","kind":"deal","mall":"G마켓","name":"삼양 나가사끼짬뽕 10개 + 1963 우지라면 8개 (총 18개)","note":"삼양 공식 · 라면 18개 묶음 · 쿠폰가","price":12900,"rank":null,"rate":43,"url":"https://item.gmarket.co.kr/Item?goodsCode=3520078509","was":22800},{"cat":"생활/리빙","id":"gmarket-1817455583","img":"imgs/gmarket-1817455583.jpg","kind":"deal","mall":"G마켓","name":"다우니 탈취파워 섬유유연제 목련과 베리 1L 4개 / 다우니 핑크","note":"공식 다우니 · 쿠폰적용가 · 스타배송 내일 도착보장","price":17900,"rank":null,"rate":52,"url":"https://item.gmarket.co.kr/Item?goodsCode=1817455583","was":37900},{"cat":"식품","id":"gmarket-best-4800203181","img":"imgs/gmarket-best-4800203181.jpg","kind":"best","mall":"G마켓","name":"연세우유 세브란스 A2단백우유(멸균) 180ml 24개","note":"25%↓ 베스트 3위 · 연세우유 · 무료배송","price":18580,"rank":3,"rate":25,"url":"https://item.gmarket.co.kr/Item?goodsCode=4800203181","was":24900},{"cat":"식품","id":"gmarket-best-4734750175","img":"imgs/gmarket-best-4734750175.jpg","kind":"best","mall":"G마켓","name":"오리온 비쵸비 딸기 5P 125g x 6박스","note":"50%↓ 베스트 14위 · 오리온 공식 · 스타배송","price":12900,"rank":14,"rate":50,"url":"https://item.gmarket.co.kr/Item?goodsCode=4734750175","was":25900},{"cat":"의류","id":"gmarket-best-3352517849","img":"imgs/gmarket-best-3352517849.jpg","kind":"best","mall":"G마켓","name":"(상하세트출시) 가을겨울대비 적당한 두께로 답답함없는 온가족 밍크털 수면잠옷 상하세트 or 바지1+1","note":"79%↓ 베스트 17위 · 쿠폰적용가 · 무료배송","price":7970,"rank":17,"rate":79,"url":"https://item.gmarket.co.kr/Item?goodsCode=3352517849","was":39660},{"cat":"의류","id":"gmarket-best-3951378533","img":"imgs/gmarket-best-3951378533.jpg","kind":"best","mall":"G마켓","name":"(신세계마산점)아디다스 스니커즈 VL 코트","note":"28%↓ 베스트 18위 · 신세계마산점 · 무료배송","price":37440,"rank":18,"rate":28,"url":"https://item.gmarket.co.kr/Item?goodsCode=3951378533","was":52000},{"cat":"뷰티","id":"gmarket-best-2099999838","img":"imgs/gmarket-best-2099999838.jpg","kind":"best","mall":"G마켓","name":"해피바스 스마일 바디워시900g 3종세트 유자/체리/자몽","note":"57%↓ 베스트 26위 · 해피바스 공식 · 스타배송","price":12900,"rank":26,"rate":57,"url":"https://item.gmarket.co.kr/Item?goodsCode=2099999838","was":30000},{"cat":"의류","id":"ssg-1000702881672","img":"imgs/ssg-1000702881672.jpg","kind":"deal","mall":"SSG","name":"버버리 자이언트 체크 캐시미어 머플러 8076576 아카이브 베이지","note":"쓱특가 · 무료배송 · 정상가 675,000원","price":594000,"rank":null,"rate":12,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000702881672&siteNo=6004&salestrNo=6005","was":675000},{"cat":"뷰티","id":"ssg-1000793498925","img":"imgs/ssg-1000793498925.jpg","kind":"deal","mall":"SSG","name":"에스티로더 [12][S단독] NEW 더블 웨어 파운데이션 세트 (+더블웨어 15ml 정품 +브러쉬)+상품권 5천원","note":"쓱특가 · 192개 구매중 · 무료배송","price":73600,"rank":null,"rate":20,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000793498925&siteNo=6009&salestrNo=1004","was":92000},{"cat":"뷰티","id":"ssg-1000895025097","img":"imgs/ssg-1000895025097.jpg","kind":"deal","mall":"SSG","name":"에스티로더 [12][S단독] NEW 더블 웨어 스킨 핏 쿠션 세트 (+리필 정품)+상품권 5천원","note":"쓱특가 · 188개 구매중 · 무료배송","price":62400,"rank":null,"rate":20,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000895025097&siteNo=6009&salestrNo=1004","was":78000},{"cat":"뷰티","id":"ssg-1000416734903","img":"imgs/ssg-1000416734903.jpg","kind":"deal","mall":"SSG","name":"일리윤 세라마이드 로션 564ML*2입 (+집중 크림 30ML 3개 증정)","note":"쓱특가 · 무료배송 · 세라마이드 보습","price":32900,"rank":null,"rate":37,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000416734903&siteNo=6004&salestrNo=6005","was":52770},{"cat":"식품","id":"ssg-1000694072426","img":"imgs/ssg-1000694072426.jpg","kind":"deal","mall":"SSG","name":"경남제약 본사직영 레모나 에스산 S산 200포 X 1박스 (총 200포)","note":"쓱특가 · 스틱형 200포 · 35% 할인 반영가","price":21900,"rank":null,"rate":35,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000694072426&siteNo=6004&salestrNo=6005","was":33600},{"cat":"식품","id":"ssg-best-1000040538045","img":"imgs/ssg-best-1000040538045.jpg","kind":"best","mall":"SSG","name":"노브랜드 국산콩 두부 300g*2입","note":"랭킹 1위 · 주간배송 · 리뷰 4.8(406,881)","price":3480,"rank":1,"rate":0,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000040538045&siteNo=6001&salestrNo=2037","was":3480},{"cat":"식품","id":"ssg-best-1000906110692","img":"imgs/ssg-best-1000906110692.jpg","kind":"best","mall":"SSG","name":"버거킹 치즈와퍼주니어+비프불고기버거+콜라R+콜라R+쉐이킹프라이 스윗어니언","note":"47%↓ 랭킹 3위 · 모바일쿠폰 · 리뷰 4.6(40)","price":8700,"rank":3,"rate":47,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000906110692&siteNo=6004&salestrNo=6005","was":16600},{"cat":"의류","id":"ssg-best-1000743036551","img":"imgs/ssg-best-1000743036551.jpg","kind":"best","mall":"SSG","name":"나이키 남성 스포츠웨어 클럽 써마 핏 패딩 재킷 IB2976-010","note":"24%↓ 랭킹 6위 · 신세계백화점 · 리뷰 4.8(70)","price":141770,"rank":6,"rate":24,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000743036551&siteNo=6009&salestrNo=1004","was":188300},{"cat":"생활/리빙","id":"ssg-best-1000051612209","img":"imgs/ssg-best-1000051612209.jpg","kind":"best","mall":"SSG","name":"노브랜드 도톰한 물티슈 100매","note":"랭킹 7위 · 리뷰 4.8(290,379)","price":980,"rank":7,"rate":0,"url":"https://www.ssg.com/item/itemView.ssg?itemId=1000051612209&siteNo=6001&salestrNo=2037","was":980},{"cat":"식품","id":"ssg-best-0000008938206","img":"imgs/ssg-best-0000008938206.jpg","kind":"best","mall":"SSG","name":"딸기 500g 팩","note":"20%↓ 랭킹 11위 · 신선보장 · 리뷰 4.6(35,385)","price":9984,"rank":11,"rate":20,"url":"https://www.ssg.com/item/itemView.ssg?itemId=0000008938206&siteNo=6001&salestrNo=2037","was":12480},{"cat":"식품","id":"lotteon-LO2836763055","img":"imgs/lotteon-LO2836763055.jpg","kind":"deal","mall":"롯데온","name":"[APP전용] 대건명가 돼지국밥 630g*8팩","note":"쇼핑특가 · 최대혜택가 31,810원 · 무료배송","price":34200,"rank":null,"rate":31,"url":"https://www.lotteon.com/p/product/LO2836763055?sitmNo=LO2836763055_2836763057","was":50000},{"cat":"뷰티","id":"lotteon-LO2354778370","img":"imgs/lotteon-LO2354778370.jpg","kind":"deal","mall":"롯데온","name":"참존 탑클래스 7세대 리프팅 기초세트 4종(스킨2+에멀전2)","note":"쇼핑특가 · 공식브랜드 · 73% 할인","price":26900,"rank":null,"rate":73,"url":"https://www.lotteon.com/p/product/LO2354778370?sitmNo=LO2354778370_2354778371","was":100000},{"cat":"의류","id":"lotteon-LO2833668881","img":"imgs/lotteon-LO2833668881.jpg","kind":"deal","mall":"롯데온","name":"텐제로 7종세트 여성 FW 캐주얼 약기모 스판 목폴라 긴팔티셔츠 터틀넥티 F26T-403W7s","note":"쇼핑특가 · 7종 구성 · 무료배송","price":27720,"rank":null,"rate":72,"url":"https://www.lotteon.com/p/product/LO2833668881?sitmNo=LO2833668881_2833668882","was":99000},{"cat":"식품","id":"lotteon-LO2697219474","img":"imgs/lotteon-LO2697219474.jpg","kind":"deal","mall":"롯데온","name":"해풍맞고 자란 강화도 아삭 순무김치 100% 국내산 1kg","note":"쇼핑특가 · 무료배송 · 내일ON","price":13210,"rank":null,"rate":47,"url":"https://www.lotteon.com/p/product/LO2697219474?sitmNo=LO2697219474_2697219475","was":25270},{"cat":"식품","id":"lotteon-LO2793945746","img":"imgs/lotteon-LO2793945746.jpg","kind":"deal","mall":"롯데온","name":"새콤달콤 제철 제주 서귀포 극조생 감귤 2.5kg/4.5kg","note":"쇼핑특가 · 최대혜택가 8,290원","price":10360,"rank":null,"rate":42,"url":"https://www.lotteon.com/p/product/LO2793945746?sitmNo=LO2793945746_2793945747","was":18160},{"cat":"의류","id":"lotteon-best-LO2146107428","img":"imgs/lotteon-best-LO2146107428.jpg","kind":"best","mall":"롯데온","name":"지오다노 263501 장우산","note":"15%↓ 베스트 1위 · 여성의류 1위 · 리뷰 4.8(264)","price":21080,"rank":1,"rate":15,"url":"https://www.lotteon.com/p/product/LO2146107428?sitmNo=LO2146107428_2146107432","was":24800},{"cat":"식품","id":"lotteon-best-LO2719401972","img":"imgs/lotteon-best-LO2719401972.jpg","kind":"best","mall":"롯데온","name":"[APP전용] [아워홈] 간편도시락 온더고 한식 양식 10팩 세트(파김치 400g 증정)","note":"베스트 2위 · 냉장/간편식 1위 · 리뷰 4.8(139)","price":60000,"rank":2,"rate":0,"url":"https://www.lotteon.com/p/product/LO2719401972?sitmNo=LO2719401972_2719401978","was":60000},{"cat":"의류","id":"lotteon-best-LO2830461821","img":"imgs/lotteon-best-LO2830461821.jpg","kind":"best","mall":"롯데온","name":"뮬라웨어 여성 올데이 웜 팬츠 블랙 AWNELP715_BKBK","note":"83%↓ 베스트 18위 · 스포츠의류 1위 · 리뷰 4.6(11)","price":16720,"rank":18,"rate":83,"url":"https://www.lotteon.com/p/product/LO2830461821?sitmNo=LO2830461821_2830461822","was":99900},{"cat":"뷰티","id":"lotteon-best-LO2761592816","img":"imgs/lotteon-best-LO2761592816.jpg","kind":"best","mall":"롯데온","name":"커리쉴 [선착순2천P][본품증정] 에프터 살롱 케어 헤어팩 트리트먼트 250ml 세트","note":"32%↓ 베스트 31위 · 공식브랜드 · 리뷰 4.9(17)","price":37800,"rank":31,"rate":32,"url":"https://www.lotteon.com/p/product/LO2761592816?sitmNo=LO2761592816_2761592817","was":56000},{"cat":"식품","id":"lotteon-best-LO2836744071","img":"imgs/lotteon-best-LO2836744071.jpg","kind":"best","mall":"롯데온","name":"고당도 제주 노지 한라봉 가정용 혼합과 1.5kg 2.5kg 4.5kg 8kg","note":"37%↓ 베스트 43위 · 과일 1위 · 리뷰 5.0(4)","price":10360,"rank":43,"rate":37,"url":"https://www.lotteon.com/p/product/LO2836744071?sitmNo=LO2836744071_2836744072","was":16440},{"cat":"의류","id":"musinsa-4213377","img":"imgs/musinsa-4213377.jpg","kind":"deal","mall":"무신사","name":"무신사 스탠다드 우먼 우먼즈 캐시미어 블렌드 핸드메이드 쇼트 맥 코트 [오트밀]","note":"한정수량 선착순 특가 · 6/10개 남음 · 내일도착","price":87910,"rank":null,"rate":51,"url":"https://www.musinsa.com/products/4213377","was":179900},{"cat":"의류","id":"musinsa-1639175","img":"imgs/musinsa-1639175.jpg","kind":"deal","mall":"무신사","name":"캐피탈 라디오 튠즈 RECORD WAPPEN 롱슬리브 gray","note":"한정수량 선착순 특가 · 2/10개 남음 · 내일도착","price":9360,"rank":null,"rate":76,"url":"https://www.musinsa.com/products/1639175","was":39000},{"cat":"뷰티","id":"musinsa-5030791","img":"imgs/musinsa-5030791.jpg","kind":"deal","mall":"무신사","name":"데이지크 쥬시 듀이 글로우 틴트","note":"48시간 특가 · 최대 79% 할인","price":3500,"rank":null,"rate":79,"url":"https://www.musinsa.com/products/5030791","was":17000},{"cat":"뷰티","id":"musinsa-4862170","img":"imgs/musinsa-4862170.jpg","kind":"deal","mall":"무신사","name":"에스네이처 아쿠아 오아시스 토너 300ml+210ml 세트","note":"2026 무신사 뷰티 어워즈 · 69% 할인","price":14000,"rank":null,"rate":69,"url":"https://www.musinsa.com/products/4862170","was":45000},{"cat":"식품","id":"musinsa-7614985","img":"imgs/musinsa-7614985.jpg","kind":"deal","mall":"무신사","name":"셀렉스 프로핏 드링크 딸기초코 250ml 8입+모카 초콜릿 8입 (+딸기초코 1입 증정)","note":"2026 무신사 뷰티 어워즈 · 총 16개입 · 41% 할인","price":24720,"rank":null,"rate":41,"url":"https://www.musinsa.com/products/7614985","was":41900},{"cat":"뷰티","id":"musinsa-best-6159702","img":"imgs/musinsa-6159702.jpg","kind":"best","mall":"무신사","name":"글맆 글루 글로스","note":"30%↓ 많이 구매한 2위 · 판매 1.1만개 · 내일(토) 도착보장","price":11200,"rank":2,"rate":30,"url":"https://www.musinsa.com/products/6159702","was":16000},{"cat":"의류","id":"musinsa-best-7108774","img":"imgs/musinsa-7108774.jpg","kind":"best","mall":"무신사","name":"디미트리블랙 [10주년기획] © 모두의 Comfortemp® 미드웨이트 패딩_5 COLOR","note":"33%↓ 많이 구매한 4위 · 판매 5만개","price":89990,"rank":4,"rate":33,"url":"https://www.musinsa.com/products/7108774","was":133400},{"cat":"의류","id":"musinsa-best-3378514","img":"imgs/musinsa-3378514.jpg","kind":"best","mall":"무신사","name":"무신사 스탠다드 데일리 푸퍼 숏 패딩 재킷 [블랙]","note":"50%↓ 많이 구매한 6위 · 판매 9.4만개 · 내일(토) 도착보장","price":39990,"rank":6,"rate":50,"url":"https://www.musinsa.com/products/3378514","was":79900},{"cat":"뷰티","id":"musinsa-best-6707858","img":"imgs/musinsa-6707858.jpg","kind":"best","mall":"무신사","name":"메디힐 [총 30매] 에센셜 마스크 팩 7종 30매 (7종 택 3/교차 가능)","note":"52%↓ 많이 구매한 7위 · 판매 1.7만개","price":28900,"rank":7,"rate":52,"url":"https://www.musinsa.com/products/6707858","was":60000},{"cat":"식품","id":"musinsa-best-6002225","img":"imgs/musinsa-6002225.jpg","kind":"best","mall":"무신사","name":"빙그레 [36팩] 더단백 드링크 8종 택2 골라담기","note":"35%↓ 많이 구매한 13위 · 판매 5.6천개 · 빙그레","price":47600,"rank":13,"rate":35,"url":"https://www.musinsa.com/products/6002225","was":72900},{"cat":"의류","id":"29cm-4289272","img":"thumbs/29cm-4289272.jpg","kind":"best","mall":"29CM","name":"[[1/27(수) /셀럽 착용] Striped Fleece High-Neck Jacket (Camel)","note":"클로브 · 여성의류 베스트 1위","price":99540,"rank":1,"rate":37,"url":"https://www.29cm.co.kr/products/4289272","was":158000},{"cat":"의류","id":"29cm-4352698","img":"thumbs/29cm-4352698.jpg","kind":"best","mall":"29CM","name":"[11st]Half Fur Coat Ash Cream","note":"토르테 · 여성의류 베스트 2위","price":208420,"rank":2,"rate":16,"url":"https://www.29cm.co.kr/products/4352698","was":249000},{"cat":"의류","id":"29cm-4386401","img":"thumbs/29cm-4386401.jpg","kind":"best","mall":"29CM","name":"[강문경 PICK]  에센셜 딥 브이넥 니트 7color","note":"더니트컴퍼니 · 여성의류 베스트 3위","price":29900,"rank":3,"rate":50,"url":"https://www.29cm.co.kr/products/4386401","was":59900},{"cat":"의류","id":"29cm-2835282","img":"thumbs/29cm-2835282.jpg","kind":"best","mall":"29CM","name":"[7차 리오더][알로하 PICK][4COLORS][부클소재,패딩 안감] CLASSIC WOOL HALF COAT","note":"튜드먼트 · 여성의류 베스트 4위","price":139990,"rank":4,"rate":53,"url":"https://www.29cm.co.kr/products/2835282","was":299000},{"cat":"뷰티","id":"29cm-3404307","img":"thumbs/29cm-3404307.jpg","kind":"best","mall":"29CM","name":"바나코 피즈 핸드워시 키링(30ml)","note":"바나코 · 뷰티 베스트 1위","price":4130,"rank":1,"rate":59,"url":"https://www.29cm.co.kr/products/3404307","was":10000},{"cat":"뷰티","id":"29cm-2310629","img":"thumbs/29cm-2310629.jpg","kind":"best","mall":"29CM","name":"[전용 퍼 키링 증정] 시그니처 퍼퓸 핸드크림 50ml (7가지 향)","note":"딥퍼랑스 · 뷰티 베스트 3위","price":14200,"rank":3,"rate":25,"url":"https://www.29cm.co.kr/products/2310629","was":19000},{"cat":"뷰티","id":"29cm-3124961","img":"thumbs/29cm-3124961.jpg","kind":"best","mall":"29CM","name":"[ovis] 오비스 산양유 비누","note":"세그먼트 · 뷰티 베스트 4위","price":13900,"rank":4,"rate":0,"url":"https://www.29cm.co.kr/products/3124961","was":13900},{"cat":"생활/리빙","id":"29cm-3750969","img":"thumbs/29cm-3750969.jpg","kind":"best","mall":"29CM","name":"12/18-12/21 [공구마켓] 프리미엄 스테인리스 용기 지켜텐 단품","note":"리빙크리에이터 · 주방/생활 베스트 1위","price":12900,"rank":1,"rate":26,"url":"https://www.29cm.co.kr/products/3750969","was":17500},{"cat":"생활/리빙","id":"29cm-4392834","img":"thumbs/29cm-4392834.jpg","kind":"best","mall":"29CM","name":"클리어런스 이불 압축 파우치 XL 특가","note":"브랜든 · 주방/생활 베스트 2위","price":20900,"rank":2,"rate":62,"url":"https://www.29cm.co.kr/products/4392834","was":55000},{"cat":"생활/리빙","id":"29cm-3152091","img":"thumbs/29cm-3152091.jpg","kind":"best","mall":"29CM","name":"[목도리증정/Gift SET] 코몽이 소주잔 세트 (2P/4P)","note":"로파 서울 · 주방/생활 베스트 3위","price":18170,"rank":3,"rate":29,"url":"https://www.29cm.co.kr/products/3152091","was":25500},{"cat":"생활/리빙","id":"29cm-4392038","img":"thumbs/29cm-4392038.jpg","kind":"best","mall":"29CM","name":"12/18-12/21 [공구마켓] 두콩 PICK  두콩이 직접 고른 지켜텐 도시락 세트","note":"리빙크리에이터 · 주방/생활 베스트 4위","price":52700,"rank":4,"rate":32,"url":"https://www.29cm.co.kr/products/4392038","was":77400},{"cat":"식품","id":"29cm-2676834","img":"thumbs/29cm-2676834.jpg","kind":"best","mall":"29CM","name":"엑스트라 버진 올리브오일(틴) 500ml","note":"이야이야앤프렌즈 · 푸드 베스트 1위","price":38250,"rank":1,"rate":15,"url":"https://www.29cm.co.kr/products/2676834","was":45000},{"cat":"식품","id":"29cm-3639018","img":"thumbs/29cm-3639018.jpg","kind":"best","mall":"29CM","name":"[크리스마스 에디션] 산타 엑스트라 버진 올리브오일 500ml","note":"이야이야앤프렌즈 · 푸드 베스트 2위","price":63750,"rank":2,"rate":15,"url":"https://www.29cm.co.kr/products/3639018","was":75000},{"cat":"식품","id":"29cm-3837044","img":"thumbs/29cm-3837044.jpg","kind":"best","mall":"29CM","name":"[무화당] 저당 그래놀라 4종 (카카오/시나몬/바나나/무화과)","note":"무화당 · 푸드 베스트 3위","price":9350,"rank":3,"rate":38,"url":"https://www.29cm.co.kr/products/3837044","was":15000},{"cat":"식품","id":"29cm-2106560","img":"thumbs/29cm-2106560.jpg","kind":"best","mall":"29CM","name":"만수르 간식 와인안주 타무르데이츠 8개입","note":"타무르 · 푸드 베스트 4위","price":16830,"rank":4,"rate":15,"url":"https://www.29cm.co.kr/products/2106560","was":19800},{"cat":"식품","id":"cj-40213293","img":"thumbs/cj-40213293.jpg","kind":"best","mall":"CJ더마켓","name":"[UPCYCLE]햇반 윤기가득쌀밥 210g, 36개","note":"CJ더마켓 베스트 1위","price":40824,"rank":1,"rate":46,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40213293","was":75600},{"cat":"식품","id":"cj-40189156","img":"thumbs/cj-40189156.jpg","kind":"best","mall":"CJ더마켓","name":"[박스특가]햇반 찰잡곡밥 210g, 36개","note":"CJ더마켓 베스트 2위","price":45540,"rank":2,"rate":54,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40189156","was":99000},{"cat":"식품","id":"cj-40213292","img":"thumbs/cj-40213292.jpg","kind":"best","mall":"CJ더마켓","name":"[박스특가]햇반 윤기가득쌀밥 210g, 24개","note":"CJ더마켓 베스트 3위","price":28860,"rank":3,"rate":35,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40213292","was":44400},{"cat":"식품","id":"cj-40189153","img":"thumbs/cj-40189153.jpg","kind":"best","mall":"CJ더마켓","name":"[박스특가]햇반 잡곡밥 210g, 36개","note":"CJ더마켓 베스트 4위","price":45540,"rank":4,"rate":54,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40189153","was":99000},{"cat":"식품","id":"cj-40236185","img":"thumbs/cj-40236185.jpg","kind":"best","mall":"CJ더마켓","name":"[무료배송]얼티브 프로틴 밤맛 250ml, 18개","note":"CJ더마켓 베스트 5위","price":18270,"rank":5,"rate":65,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40236185","was":52200},{"cat":"식품","id":"cj-40198219","img":"thumbs/cj-40198219.jpg","kind":"best","mall":"CJ더마켓","name":"한끼통살 오븐 순살 닭다리4종, 3세트(총 12개)","note":"CJ더마켓 베스트 6위","price":11880,"rank":6,"rate":78,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40198219","was":54000},{"cat":"식품","id":"cj-40189151","img":"thumbs/cj-40189151.jpg","kind":"best","mall":"CJ더마켓","name":"[박스특가]햇반 흑미밥 210g, 36개","note":"CJ더마켓 베스트 7위","price":45540,"rank":7,"rate":54,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40189151","was":99000},{"cat":"식품","id":"cj-40206404","img":"thumbs/cj-40206404.jpg","kind":"best","mall":"CJ더마켓","name":"[박스특가]햇반 라이스플랜 파로통곡물밥 190g, 4개 번들, 6개(총 24개)","note":"CJ더마켓 베스트 8위","price":46134,"rank":8,"rate":45,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40206404","was":83880},{"cat":"식품","id":"cj-40235101","img":"thumbs/cj-40235101.jpg","kind":"best","mall":"CJ더마켓","name":"[무료배송]햇반 루피니빈 보리차 500ml, 24개(1box)(소비기한 2027-06-13)","note":"CJ더마켓 베스트 9위","price":15600,"rank":9,"rate":74,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40235101","was":60000},{"cat":"식품","id":"cj-40189157","img":"thumbs/cj-40189157.jpg","kind":"best","mall":"CJ더마켓","name":"[박스특가]햇반 발아현미밥 210g, 36개","note":"CJ더마켓 베스트 10위","price":47520,"rank":10,"rate":52,"url":"https://www.cjthemarket.com/the/product/product-main?prdCd=40189157","was":99000},{"cat":"식품","id":"kakao-95492146","img":"thumbs/kakao-95492146.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"[만원쿠폰+페이할인] 하기스 연말 결산 빅세일! 2+2팩 특가 네이처/밤부/맥스드라이 외","note":"톡딜 오늘 23:59 마감","price":100900,"rank":null,"rate":28,"url":"https://store.kakao.com/ykstore/products/95492146","was":140800},{"cat":"식품","id":"kakao-766349136","img":"thumbs/kakao-766349136.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"바겐슈타이거 IH 올인원 팬플레이트 1+1 국내생산","note":"톡딜 오늘 23:59 마감","price":39900,"rank":null,"rate":60,"url":"https://store.kakao.com/wagensteiger/products/766349136","was":99900},{"cat":"식품","id":"kakao-10228414","img":"thumbs/kakao-10228414.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"[1,000원 할인][20+20]더 빅토리아 탄산수/탄산음료 500mlx20펫/350mlx24캔 (총2박스/분리배송)","note":"톡딜 오늘 23:59 마감","price":17900,"rank":null,"rate":33,"url":"https://store.kakao.com/wjfood/products/10228414","was":26900},{"cat":"식품","id":"kakao-616312062","img":"thumbs/kakao-616312062.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"26년 겨울신상!  극세사 & 소프트플란넬 & 순면&기능성 워싱 차렵이불(SS~SK)","note":"톡딜 오늘 23:59 마감","price":9900,"rank":null,"rate":90,"url":"https://store.kakao.com/bellelier/products/616312062","was":99900},{"cat":"식품","id":"kakao-146403534","img":"thumbs/kakao-146403534.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"연육83%,밀가루없는 어묵탕230g 5팩(+간장와사비, 우동면)","note":"톡딜 오늘 23:59 마감","price":14400,"rank":null,"rate":39,"url":"https://store.kakao.com/hgfood/products/146403534","was":23900},{"cat":"식품","id":"kakao-97328338","img":"thumbs/kakao-97328338.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"울랄라 시즌오프 특가 찬스! 보아털 피치기모 겨울 신상 FW 베스트 파자마 모음전","note":"톡딜 오늘 23:59 마감","price":29900,"rank":null,"rate":65,"url":"https://store.kakao.com/ullala0191/products/97328338","was":86000},{"cat":"식품","id":"kakao-209134408","img":"thumbs/kakao-209134408.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"무색무향 국내생산! 크리넥스 울트라클린 화이트 프레시 25MX24롤X2팩 외 화장지/미용티슈/생필품 모음","note":"톡딜 오늘 23:59 마감","price":24900,"rank":null,"rate":35,"url":"https://store.kakao.com/ykstore/products/209134408","was":38900},{"cat":"식품","id":"kakao-443364290","img":"thumbs/kakao-443364290.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"[20팩, 단 하루만] 최종혜택가 18,300원 (10팩당 9,150원)] 고평량 70gsm 두꺼운 물티슈 10팩+10팩","note":"톡딜 오늘 23:59 마감","price":19800,"rank":null,"rate":33,"url":"https://store.kakao.com/amanteshop/products/443364290","was":29900},{"cat":"식품","id":"kakao-525497858","img":"thumbs/kakao-525497858.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"(농할) 국내산 26년산 특등급 경기미 10kg 외 삼광쌀 새청무 신동진 수향미 백미 햅쌀","note":"톡딜 12/29 23:59 마감","price":32700,"rank":null,"rate":10,"url":"https://store.kakao.com/foodandpick/products/525497858","was":36500},{"cat":"식품","id":"kakao-680882455","img":"thumbs/kakao-680882455.jpg","kind":"deal","mall":"카카오톡쇼핑","name":"[대구 10미 / 대용량 1KG]진짜 오리지날 대구!! 생 달구벌 막창 대용량 1KG (약 5인분 구성)","note":"톡딜 오늘 23:59 마감","price":12900,"rank":null,"rate":58,"url":"https://store.kakao.com/yoloburo/products/680882455","was":30900},{"cat":"식품","id":"otto-2934","img":"thumbs/otto-2934.jpg","kind":"best","mall":"오뚜기몰","name":"(패밀리데이엔+1)[99마켓] 맛있는 오뚜기밥 3입 5개 골라담기","note":"오뚜기몰 베스트 1위","price":19900,"rank":1,"rate":0,"url":"https://www.otokimall.com/front/product/2934","was":0},{"cat":"식품","id":"otto-2937","img":"thumbs/otto-2937.jpg","kind":"best","mall":"오뚜기몰","name":"(패밀리데이엔+1)[99마켓] 컵밥 7개 골라담기","note":"오뚜기몰 베스트 2위","price":19900,"rank":2,"rate":0,"url":"https://www.otokimall.com/front/product/2937","was":0},{"cat":"식품","id":"otto-2805","img":"thumbs/otto-2805.jpg","kind":"best","mall":"오뚜기몰","name":"(패밀리데이엔+1)[99마켓] 라면 멀티팩 5개 골라담기","note":"오뚜기몰 베스트 3위","price":19900,"rank":3,"rate":0,"url":"https://www.otokimall.com/front/product/2805","was":0},{"cat":"식품","id":"otto-2935","img":"thumbs/otto-2935.jpg","kind":"best","mall":"오뚜기몰","name":"(패밀리데이엔+1)[99마켓] 컵라면 용기 7개 골라담기","note":"오뚜기몰 베스트 4위","price":9900,"rank":4,"rate":0,"url":"https://www.otokimall.com/front/product/2935","was":0},{"cat":"식품","id":"otto-503","img":"thumbs/otto-503.jpg","kind":"best","mall":"오뚜기몰","name":"진라면 매운맛 (120GX5)","note":"오뚜기몰 베스트 5위","price":3980,"rank":5,"rate":0,"url":"https://www.otokimall.com/front/product/503","was":0},{"cat":"식품","id":"otto-6000","img":"thumbs/otto-6000.jpg","kind":"best","mall":"오뚜기몰","name":"(패밀리데이엔+1)[99마켓] 오뚜기밥 작은밥 3입 3개 골라담기","note":"오뚜기몰 베스트 6위","price":9900,"rank":6,"rate":0,"url":"https://www.otokimall.com/front/product/6000","was":0},{"cat":"식품","id":"otto-4194","img":"thumbs/otto-4194.jpg","kind":"best","mall":"오뚜기몰","name":"[20%할인] 콕콕콕 컵라면 4종 골라담기 (선택)","note":"오뚜기몰 베스트 7위","price":1420,"rank":7,"rate":20,"url":"https://www.otokimall.com/front/product/4194","was":1780},{"cat":"식품","id":"otto-7245","img":"thumbs/otto-7245.jpg","kind":"best","mall":"오뚜기몰","name":"참깨라면 크리스마스 에디션 선물세트","note":"오뚜기몰 베스트 8위","price":13900,"rank":8,"rate":0,"url":"https://www.otokimall.com/front/product/7245","was":0},{"cat":"식품","id":"otto-4141","img":"thumbs/otto-4141.jpg","kind":"best","mall":"오뚜기몰","name":"가뿐한끼 촉촉스팀 닭가슴살 블랙페퍼 100G","note":"오뚜기몰 베스트 9위","price":2680,"rank":9,"rate":16,"url":"https://www.otokimall.com/front/product/4141","was":3180},{"cat":"식품","id":"otto-4347","img":"thumbs/otto-4347.jpg","kind":"best","mall":"오뚜기몰","name":"뿌셔뿌셔 6종 골라담기 (선택)","note":"오뚜기몰 베스트 10위","price":1080,"rank":10,"rate":0,"url":"https://www.otokimall.com/front/product/4347","was":0},{"cat":"생활/리빙","id":"daiso-1023371","img":"thumbs/daiso-1023371.jpg","kind":"best","mall":"다이소몰","name":"템포 롤 화장지(24 m)","note":"다이소몰 베스트 1위 · 누적 631,790개","price":500,"rank":1,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1023371","was":0},{"cat":"생활/리빙","id":"daiso-1030480","img":"thumbs/daiso-1030480.jpg","kind":"best","mall":"다이소몰","name":"헬로 데일리 미용티슈 280매","note":"다이소몰 베스트 2위 · 누적 1,102,274개","price":1000,"rank":2,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1030480","was":0},{"cat":"생활/리빙","id":"daiso-1035225","img":"thumbs/daiso-1035225.jpg","kind":"best","mall":"다이소몰","name":"쿠키 포장 봉투 8X9cm 70매","note":"다이소몰 베스트 3위 · 누적 3,371개","price":1000,"rank":3,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1035225","was":0},{"cat":"생활/리빙","id":"daiso-1026654","img":"thumbs/daiso-1026654.jpg","kind":"best","mall":"다이소몰","name":"리빙 뽑아쓰는 키친타월 150매입","note":"다이소몰 베스트 4위 · 누적 774,531개","price":1000,"rank":4,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1026654","was":0},{"cat":"생활/리빙","id":"daiso-1073723","img":"thumbs/daiso-1073723.jpg","kind":"best","mall":"다이소몰","name":"디즈니 미키앤프렌즈 물티슈 150매 캡형","note":"다이소몰 베스트 5위 · 누적 71,008개","price":1000,"rank":5,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1073723","was":0},{"cat":"생활/리빙","id":"daiso-1050541","img":"thumbs/daiso-1050541.jpg","kind":"best","mall":"다이소몰","name":"크라프트 포장 박스 중형 3개입","note":"다이소몰 베스트 6위 · 누적 20,420개","price":1000,"rank":6,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1050541","was":0},{"cat":"생활/리빙","id":"daiso-1058338","img":"thumbs/daiso-1058338.jpg","kind":"best","mall":"다이소몰","name":"송월 깔끔 핸드타월 30 X 30 cm 진청","note":"다이소몰 베스트 7위 · 누적 10,465개","price":1000,"rank":7,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1058338","was":0},{"cat":"생활/리빙","id":"daiso-1009196","img":"thumbs/daiso-1009196.jpg","kind":"best","mall":"다이소몰","name":"밸브형 압축팩 45X70cm","note":"다이소몰 베스트 8위 · 누적 3,622개","price":1000,"rank":8,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1009196","was":0},{"cat":"생활/리빙","id":"daiso-1049711","img":"thumbs/daiso-1049711.jpg","kind":"best","mall":"다이소몰","name":"리벳 핸들 디저트 포크 17 cm","note":"다이소몰 베스트 9위 · 누적 3,775개","price":1000,"rank":9,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1049711","was":0},{"cat":"생활/리빙","id":"daiso-1058362","img":"thumbs/daiso-1058362.jpg","kind":"best","mall":"다이소몰","name":"송월 면 핸드타월 30 X 30 cm 다크베이지","note":"다이소몰 베스트 10위 · 누적 4,770개","price":1000,"rank":10,"rate":0,"url":"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1058362","was":0},{"cat":"식품","id":"dongwon-001243313","img":"thumbs/dongwon-001243313.jpg","kind":"best","mall":"동원몰","name":"동원 양반 수라 한우사골곰탕 460g (1~2인분)","note":"동원몰 베스트 1위","price":2300,"rank":1,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=001243313","was":0},{"cat":"식품","id":"dongwon-003931895","img":"thumbs/dongwon-003931895.jpg","kind":"best","mall":"동원몰","name":"비비드키친 저당 닭가슴살 치폴레 브리또(125g)","note":"동원몰 베스트 2위","price":3900,"rank":2,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=003931895","was":0},{"cat":"식품","id":"dongwon-003688554","img":"thumbs/dongwon-003688554.jpg","kind":"best","mall":"동원몰","name":"동원 리챔 순닭가슴살 135g","note":"동원몰 베스트 3위","price":2680,"rank":3,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=003688554","was":0},{"cat":"식품","id":"dongwon-003920174","img":"thumbs/dongwon-003920174.jpg","kind":"best","mall":"동원몰","name":"더반찬 어묵탕(800g)","note":"동원몰 베스트 4위","price":7900,"rank":4,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=003920174","was":0},{"cat":"식품","id":"dongwon-003994599","img":"thumbs/dongwon-003994599.jpg","kind":"best","mall":"동원몰","name":"[1+1] 동원 저스트 노슈가 스위트콘 340g","note":"동원몰 베스트 5위","price":2200,"rank":5,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=003994599","was":0},{"cat":"식품","id":"dongwon-003835941","img":"thumbs/dongwon-003835941.jpg","kind":"best","mall":"동원몰","name":"피지 디나자임 딥클린 프리미엄 액체세제 일반드럼 겸용 오리지널 용기 2.7L","note":"동원몰 베스트 6위","price":17500,"rank":6,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=003835941","was":0},{"cat":"식품","id":"dongwon-001342190","img":"thumbs/dongwon-001342190.jpg","kind":"best","mall":"동원몰","name":"동원 딤섬 새우하가우 300g x 2봉","note":"동원몰 베스트 7위","price":10800,"rank":7,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=001342190","was":0},{"cat":"식품","id":"dongwon-003579775","img":"thumbs/dongwon-003579775.jpg","kind":"best","mall":"동원몰","name":"동원 자연산골뱅이 매실청 140g","note":"동원몰 베스트 8위","price":3880,"rank":8,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=003579775","was":0},{"cat":"식품","id":"dongwon-001387769","img":"thumbs/dongwon-001387769.jpg","kind":"best","mall":"동원몰","name":"동원샘물 무라벨 생수 2L x 6병","note":"동원몰 베스트 9위","price":3850,"rank":9,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=001387769","was":0},{"cat":"식품","id":"dongwon-001311287","img":"thumbs/dongwon-001311287.jpg","kind":"best","mall":"동원몰","name":"동원 퀴진 크리스피 한입돈까스 450g","note":"동원몰 베스트 10위","price":6500,"rank":10,"rate":0,"url":"https://www.dongwonmall.com/product/detail.do?productId=001311287","was":0},{"cat":"뷰티","id":"oy-A000000223414","img":"thumbs/oy-A000000223414.jpg","kind":"best","mall":"올리브영","name":"[2026 어워즈/15년 연속 1위] 메디힐 에센셜 마스크팩 10+1매/10매 7종 골라담기","note":"올리브영 판매랭킹 1위 · 세일·쿠폰·오늘드림","price":9950,"rank":1,"rate":50,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414","was":20000},{"cat":"뷰티","id":"oy-A000001004778","img":"thumbs/oy-A000001004778.jpg","kind":"best","mall":"올리브영","name":"[어워즈1등] 에스트라 아토베리어365 크림 80ml 어워즈 한정기획 (+립밤 본품 10g)","note":"올리브영 판매랭킹 2위 · 세일·쿠폰·증정·오늘드림","price":25300,"rank":2,"rate":23,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004778","was":33000},{"cat":"뷰티","id":"oy-A000001002233","img":"thumbs/oy-A000001002233.jpg","kind":"best","mall":"올리브영","name":"[블랙헤드지우개] 블랑네이처 피지연화 클렌징오일 120ml","note":"올리브영 판매랭킹 3위 · 세일·쿠폰·오늘드림","price":18500,"rank":3,"rate":38,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001002233","was":29900},{"cat":"뷰티","id":"oy-A000001004805","img":"thumbs/oy-A000001004805.jpg","kind":"best","mall":"올리브영","name":"[어워즈] 라로슈포제 시카플라스트 밤 B5+ 100ml (+파우치+시카 토너 50ml+히알루 세럼 3ml)","note":"올리브영 판매랭킹 4위 · 세일·쿠폰·증정·오늘드림","price":29300,"rank":4,"rate":29,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004805","was":41000},{"cat":"뷰티","id":"oy-A000001004450","img":"thumbs/oy-A000001004450.jpg","kind":"best","mall":"올리브영","name":"[2026 어워즈/3년 연속 1위] 메디힐 더마 토너패드 100+100매 기획 7종 골라담기","note":"올리브영 판매랭킹 5위 · 세일·쿠폰·오늘드림","price":28500,"rank":5,"rate":29,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004450","was":39900},{"cat":"뷰티","id":"oy-A000001005333","img":"thumbs/oy-A000001005333.jpg","kind":"best","mall":"올리브영","name":"토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈 한정기획(+리필50ml*2+세럼20ml*2+인텐시브크림20ml)","note":"올리브영 판매랭킹 6위 · 세일·쿠폰·증정·오늘드림","price":34500,"rank":6,"rate":31,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005333","was":50000},{"cat":"뷰티","id":"oy-A000001003698","img":"thumbs/oy-A000001003698.jpg","kind":"best","mall":"올리브영","name":"[어워즈7일특가/4년연속수상/수분천재크림] 에스네이처 아쿠아 스쿠알란 수분크림 60ml더블기획(+10ml+세럼10ml)","note":"올리브영 판매랭킹 7위 · 세일·쿠폰·증정·오늘드림","price":21500,"rank":7,"rate":50,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003698","was":43000},{"cat":"뷰티","id":"oy-A000001005457","img":"thumbs/oy-A000001005457.jpg","kind":"best","mall":"올리브영","name":"[1위 쿠션/어워즈 기획] 정샘물 에센셜 스킨 누더 쿠션 (미니블러+BB 5ml+퍼프2p)","note":"올리브영 판매랭킹 8위 · 세일·쿠폰·오늘드림","price":37600,"rank":8,"rate":22,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005457","was":48000},{"cat":"뷰티","id":"oy-A000001004697","img":"thumbs/oy-A000001004697.jpg","kind":"best","mall":"올리브영","name":"[어워즈 수상] 아누아 피디알엔 히알루론산 캡슐 100 세럼 30ml 더블 어워즈 기획 (+크림 30ml +마스크1매)","note":"올리브영 판매랭킹 9위 · 세일·쿠폰·오늘드림","price":27300,"rank":9,"rate":53,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004697","was":57500},{"cat":"뷰티","id":"oy-A000001005235","img":"thumbs/oy-A000001005235.jpg","kind":"best","mall":"올리브영","name":"[5년연속1위] 어노브 딥 데미지 리페어 헤어 마스크 (트리트먼트/헤어팩) 320ml 더블/듀오 기획","note":"올리브영 판매랭킹 10위 · 세일·쿠폰·증정·오늘드림","price":28600,"rank":10,"rate":32,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005235","was":42000},{"cat":"뷰티","id":"oy-A000001005470","img":"thumbs/oy-A000001005470.jpg","kind":"best","mall":"올리브영","name":"[2026 어워즈 / 입문 레티놀] 아이오페 슈퍼바운스 세럼 30+30mL 리필 기획","note":"올리브영 판매랭킹 11위 · 세일·쿠폰·오늘드림","price":35600,"rank":11,"rate":43,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005470","was":63000},{"cat":"뷰티","id":"oy-A000001006265","img":"thumbs/oy-A000001006265.jpg","kind":"best","mall":"올리브영","name":"[장벽앰플/기획] 코스노리 판테놀 베리어 앰플 10 50ml 기획 (+에멀전 30ml)","note":"올리브영 판매랭킹 12위 · 세일·쿠폰·오늘드림","price":14900,"rank":12,"rate":38,"url":"https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001006265","was":24000},{"cat":"생활/리빙","id":"ohou-1261019","img":"thumbs/ohou-1261019.jpg","kind":"deal","mall":"오늘의집","name":"베네베딩 BEST 기능성 방수매트리스커버/패드/이불 등 침구 모음전","note":"오늘의딜 · 최저가 4,964원부터","price":4964,"rank":null,"rate":83,"url":"https://store.ohou.se/goods/1261019","was":30000},{"cat":"생활/리빙","id":"ohou-1732931","img":"thumbs/ohou-1732931.jpg","kind":"deal","mall":"오늘의집","name":"마리슈타이거 루미 자동 센서 휴지통 20L 베이지 화이트 그레이","note":"오늘의딜 · 쿠폰+카카오페이 할인가","price":38232,"rank":null,"rate":64,"url":"https://store.ohou.se/goods/1732931","was":108000},{"cat":"생활/리빙","id":"ohou-3563528","img":"thumbs/ohou-3563528.jpg","kind":"deal","mall":"오늘의집","name":"클래파 \"300g 초경량\" 자동먼지비움 BLDC 무선청소기 + 물걸레키트 + 먼지봉투 5장","note":"오늘의딜 · 카카오페이 할인가 · 무료배송","price":131100,"rank":null,"rate":52,"url":"https://store.ohou.se/goods/3563528","was":278000},{"cat":"생활/리빙","id":"ohou-3663726","img":"thumbs/ohou-3663726.jpg","kind":"deal","mall":"오늘의집","name":"모다리빙 국내생산! 모던 가정용 분리수거함 틈새수납함 정리함 4colors 2단/3단+스티커증정","note":"오늘의딜 · 쿠폰+카카오페이 할인가","price":27594,"rank":null,"rate":58,"url":"https://store.ohou.se/goods/3663726","was":66000},{"cat":"식품","id":"ohou-3942270","img":"thumbs/ohou-3942270.jpg","kind":"deal","mall":"오늘의집","name":"더프레시 [인기잡곡] 국내산 현미 찹쌀 500g (실중량) 외 41종 곡물 골라담기","note":"오늘의딜 · 쿠폰 할인가 · 무료배송","price":1683,"rank":null,"rate":81,"url":"https://store.ohou.se/goods/3942270","was":8900},{"cat":"생활/리빙","id":"ohou-685694","img":"thumbs/ohou-685694.jpg","kind":"deal","mall":"오늘의집","name":"모던하우스 타원볼 4P+미니볼 2P 세트 外 99종","note":"오늘의딜 · 쿠폰 할인가 · 무료배송","price":11900,"rank":null,"rate":60,"url":"https://store.ohou.se/goods/685694","was":29900},{"cat":"생활/리빙","id":"ohou-4178193","img":"thumbs/ohou-4178193.jpg","kind":"deal","mall":"오늘의집","name":"오늘의집 layer 고리회전형 어깨뿔방지 PVC논슬립 옷걸이,4colors,30P/50P","note":"오늘의딜 · 쿠폰 할인가","price":16915,"rank":null,"rate":43,"url":"https://store.ohou.se/goods/4178193","was":29900},{"cat":"생활/리빙","id":"ohou-4359968","img":"thumbs/ohou-4359968.jpg","kind":"deal","mall":"오늘의집","name":"다룸 [오늘의집 단독] NEW 마블 제로컬렉션 음식물처리기 3L 가정용 분쇄 건조기","note":"오늘의딜 · 쿠폰+토스 할인가 · 무료배송","price":169100,"rank":null,"rate":71,"url":"https://store.ohou.se/goods/4359968","was":599000},{"cat":"생활/리빙","id":"ohou-345755","img":"thumbs/ohou-345755.jpg","kind":"best","mall":"오늘의집","name":"코튼리빙 [하루특가/최대30%혜택] 10장세트 40수 코마사 호텔컬렉션 200g 수건 타월","note":"리뷰 131,131 · 무료배송","price":34900,"rank":null,"rate":56,"url":"https://ohou.se/productions/345755/selling","was":0},{"cat":"생활/리빙","id":"ohou-107013","img":"thumbs/ohou-107013.jpg","kind":"best","mall":"오늘의집","name":"타카타카 new39컬러 유아KC인증 솔리드/스트라이프패턴 WP워터쉴드 방수매트리스커버 13사이즈","note":"리뷰 102,307 · 무료배송","price":9900,"rank":null,"rate":58,"url":"https://ohou.se/productions/107013/selling","was":0},{"cat":"생활/리빙","id":"ohou-1132309","img":"thumbs/ohou-1132309.jpg","kind":"best","mall":"오늘의집","name":"진심감성 논슬립 어깨뿔방지 옷걸이 50개 6colors (니트/정장/맨투맨)","note":"리뷰 34,699 · 무료배송","price":29900,"rank":null,"rate":64,"url":"https://ohou.se/productions/1132309/selling","was":0},{"cat":"생활/리빙","id":"ohou-3400990","img":"thumbs/ohou-3400990.jpg","kind":"best","mall":"오늘의집","name":"하우스레시피 [오늘의집 단독] 12시간마다 자동살균 화이트/스텐430 센서휴지통 20L/30L","note":"리뷰 12,214 · 무료배송","price":59900,"rank":null,"rate":46,"url":"https://ohou.se/productions/3400990/selling","was":0}],"malls":[{"count":10,"home":"https://www.kurly.com/","name":"컬리"},{"count":10,"home":"https://shopping.naver.com/","name":"네이버"},{"count":10,"home":"https://www.gmarket.co.kr/","name":"G마켓"},{"count":10,"home":"https://www.ssg.com/","name":"SSG"},{"count":10,"home":"https://www.lotteon.com/","name":"롯데온"},{"count":10,"home":"https://www.musinsa.com/","name":"무신사"},{"count":15,"home":"https://www.29cm.co.kr/","name":"29CM"},{"count":10,"home":"https://www.cjthemarket.com/","name":"CJ더마켓"},{"count":10,"home":"https://store.kakao.com/","name":"카카오톡쇼핑"},{"count":10,"home":"https://www.otokimall.com/","name":"오뚜기몰"},{"count":10,"home":"https://www.daisomall.co.kr/","name":"다이소몰"},{"count":10,"home":"https://www.dongwonmall.com/","name":"동원몰"},{"count":12,"home":"https://www.oliveyoung.co.kr/store/main/getBestList.do","name":"올리브영"},{"count":12,"home":"https://store.ohou.se/","name":"오늘의집"}],"schema":2,"stats":{"best":101,"deals":48,"malls":14,"total":149}};
+  var REC = {};
+  var HOT = {};
+  window.__STATIC_DATA__ = STATIC_DATA;
+  window.initialData = STATIC_DATA;
+  var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(obj, status) {
+    return new Response(JSON.stringify(obj), {
+      status: status || 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+  function param(url, name) {
+    var q = url.indexOf("?");
+    if (q < 0) return "";
+    var parts = url.slice(q + 1).split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var k = kv[0] || "";
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var raw = kv.slice(1).join("=") || "";
+        try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+      }
+    }
+    return "";
+  }
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      if (!origFetch) { dataPromise = Promise.resolve(STATIC_DATA); return dataPromise; }
+      dataPromise = origFetch("./data.json?t=" + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+        .then(function (d) { return mapData(d); })
+        .catch(function () { return STATIC_DATA; });
+    }
+    return dataPromise;
+  }
+  function mapData(d) {
+    if (!d || typeof d !== "object") return d;
+    if (Array.isArray(d.items)) { d.items.forEach(function (it) { if (it.img && it.img.indexOf("api/thumb?id=") === 0) { it.img = "thumbs/" + it.img.slice("api/thumb?id=".length) + ".jpg"; } }); }
+    return d;
+  }
+  function handle(ep, url, D) {
+    
+    if (ep === "load" || ep === "refresh") return jsonResponse(D);
+    if (ep === "thumb") return new Response(null, { status: 404 });
+    if (ep === "health") return jsonResponse({ ok: true, static: true });
+
+    return jsonResponse({ ok: false, message: "이 기능은 정적 스냅샷에서 지원되지 않아요." }, 404);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var path = url.split("?")[0];
+    var m = path.match(/(?:^|\/)api\/([A-Za-z0-9_]+)$/);
+    if (!m) return origFetch ? origFetch(input, init) : Promise.reject(new Error("offline"));
+    var ep = m[1];
+    return loadData().then(function (D) { return handle(ep, url, D); });
+  };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>쇼핑 노트</title>
+<style>
+
+  :root {
+    --paper: #f7f4ee;
+    --surface: #ffffff;
+    --surface-2: #f1ece3;
+    --ink: #191512;
+    --muted: #7b716a;
+    --line: #e5ded2;
+    --hot: #d92b2b;
+    --hot-soft: rgba(217, 43, 43, 0.10);
+    --gold: #b07d18;
+    --ok: #15803d;
+    --kurly: #5f0f40;
+    --naver: #067a39;
+    --gmarket: #1d6ad2;
+    --ssg: #bd3c08;
+    --lotteon: #b80070;
+    --musinsa: #1d1d1d;
+    --gold-stamp: #8f6210;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14110f;
+      --surface: #1e1a17;
+      --surface-2: #262120;
+      --ink: #f5efe6;
+      --muted: #a79b8f;
+      --line: #332c27;
+      --hot: #ff6b5e;
+      --hot-soft: rgba(255, 107, 94, 0.14);
+      --gold: #e0ab4a;
+      --ok: #4ade80;
+      --kurly: #f0a6c8;
+      --naver: #46d68a;
+      --gmarket: #7cb3ff;
+      --ssg: #ff9a6b;
+      --lotteon: #ff7cc4;
+      --musinsa: #e6e1da;
+      --gold-stamp: #e0ab4a;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .stamp-best { color: #14110f; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* tabs */
+  .tabs {
+    position: sticky; top: 0; z-index: 20;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--paper);
+    padding: 12px 0 8px;
+    margin: 0 0 4px;
+  }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    padding: 11px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* deal header */
+  .board-head {
+    background: #1c1816;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    margin: 6px 0 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .board-head::after {
+    content: "";
+    position: absolute; right: -40px; bottom: -60px;
+    width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle, var(--hot) 0%, transparent 70%);
+    opacity: 0.55;
+  }
+  .board-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.16em;
+    color: var(--gold); margin: 0 0 6px;
+  }
+  .board-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 26px; line-height: 1.15; margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .board-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 14px;
+    font-size: 12px; color: #d6cec4; position: relative; z-index: 1;
+  }
+  .board-meta b { color: #fff; font-family: 'JetBrains Mono', monospace; }
+  .notice {
+    margin: 10px 0 0; padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    font-size: 11.5px; line-height: 1.45; color: #ded5ca;
+    position: relative; z-index: 1;
+  }
+  .notice b { color: #fff; }
+  .quick-links {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 10px 0 0; position: relative; z-index: 1;
+  }
+  .quick-link {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: 0 14px; border-radius: 12px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.24);
+    color: #fff; font-size: 13px; font-weight: 700;
+    text-decoration: none; white-space: nowrap;
+  }
+  .quick-link:active { background: rgba(255,255,255,0.24); }
+
+  /* platform filters */
+  .plat-row {
+    display: flex; flex-wrap: wrap; gap: 6px; overflow-x: visible;
+    padding: 2px 0 10px;
+  }
+  .chip {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px; font-weight: 600;
+    white-space: nowrap; cursor: pointer;
+    font-family: inherit;
+  }
+  .plat-row .chip { padding: 5px 10px; font-size: 12px; }
+  .chip.active { background: var(--hot); border-color: var(--hot); color: #fff; }
+
+  .kind-row {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    margin: 0 0 10px;
+  }
+  .kind-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit; font-size: 13.5px; font-weight: 800;
+    padding: 11px 6px; border-radius: 12px; cursor: pointer;
+    min-height: 44px;
+  }
+  .kind-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip.plat-chip { color: var(--c); }
+  .chip.plat-chip[data-plat="컬리"] { --c: var(--kurly); }
+  .chip.plat-chip[data-plat="네이버"] { --c: var(--naver); }
+  .chip.plat-chip[data-plat="G마켓"] { --c: var(--gmarket); }
+  .chip.plat-chip[data-plat="SSG"] { --c: var(--ssg); }
+  .chip.plat-chip[data-plat="롯데온"] { --c: var(--lotteon); }
+  .chip.plat-chip[data-plat="무신사"] { --c: var(--musinsa); }
+  .chip.plat-chip.active { background: var(--c); border-color: var(--c); color: var(--paper); }
+  .plat-wrap { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .plat-ssg { color: var(--ssg); }
+  .plat-lotteon { color: var(--lotteon); }
+  .plat-musinsa { color: var(--musinsa); }
+  .kind-pill {
+    font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+    border: 1px solid currentColor; white-space: nowrap;
+  }
+  .kind-deal { color: var(--hot); }
+  .kind-best { color: var(--gold); }
+  .stamp-best { background: var(--gold-stamp); color: #fff; }
+  .rate-inline { color: var(--hot); font-weight: 800; }
+
+  /* deal cards */
+  .deal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 660px) { .deal-grid { grid-template-columns: 1fr 1fr; } }
+
+  .deal {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    display: flex; flex-direction: column;
+    position: relative;
+    min-width: 0;
+  }
+  .deal.hide { display: none; }
+  .deal-main {
+    display: flex; align-items: flex-start; gap: 11px;
+    min-width: 0;
+  }
+  .deal-thumb {
+    width: 80px; height: 80px; flex: 0 0 80px;
+    object-fit: cover; display: block;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .deal-info { flex: 1 1 auto; min-width: 0; }
+  .deal-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px;
+  }
+  .plat {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+    padding: 3px 8px; border-radius: 6px;
+    border: 1px solid currentColor;
+  }
+  .plat-kurly { color: var(--kurly); }
+  .plat-naver { color: var(--naver); }
+  .plat-gmarket { color: var(--gmarket); }
+  .stamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; font-weight: 800;
+    color: #fff; background: var(--hot);
+    padding: 3px 8px; border-radius: 8px;
+    transform: rotate(-4deg);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+  }
+  .stamp small { font-size: 10px; }
+  .deal-name {
+    font-size: 14.5px; font-weight: 700; line-height: 1.38;
+    margin: 0 0 5px;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .deal-note {
+    font-size: 11.5px; color: var(--muted);
+    margin: 0 0 10px; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .deal-price {
+    display: flex; align-items: baseline; gap: 8px;
+    margin-top: auto; padding-top: 2px;
+  }
+  .was {
+    font-size: 12px; color: var(--muted);
+    text-decoration: line-through;
+  }
+  .now {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 800;
+    color: var(--hot);
+  }
+  .now span { font-size: 12px; font-weight: 700; }
+  .deal-acts {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 10px;
+  }
+  .add-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 9px 8px; border-radius: 10px;
+    cursor: pointer;
+  }
+  .add-btn.added {
+    background: var(--surface-2);
+    color: var(--muted);
+    border-color: var(--line);
+    cursor: default;
+  }
+  .deal-link {
+    flex: 0 0 auto;
+    font-size: 12.5px; font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--hot);
+    padding: 3px 1px;
+    white-space: nowrap;
+  }
+  .board-foot {
+    font-size: 11.5px; color: var(--muted);
+    margin: 14px 2px 0; line-height: 1.5;
+  }
+
+  /* ---- 내 쇼핑 리스트 (기존 기능) ---- */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .ask-link {
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 10px 8px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700; font-size: 13px;
+  }
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: #f1c98a;
+    background: rgba(241, 201, 138, 0.14);
+    padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .kpi { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 10px; }
+  .kpi-label { font-size: 11px; color: #a9a09a; margin-bottom: 4px; }
+  .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; overflow-x: visible; margin-bottom: 12px; padding-bottom: 2px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%; padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 14px; font-family: inherit;
+  }
+  .btn {
+    width: 100%; padding: 12px;
+    border: 0; border-radius: 12px;
+    background: var(--hot);
+    color: #fff;
+    font-weight: 700; font-size: 14px;
+    cursor: pointer; margin-top: 4px;
+    font-family: inherit;
+  }
+  .item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .chk { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--hot); cursor: pointer; flex-shrink: 0; }
+  .item-body { flex: 1; min-width: 0; }
+  .item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .item-name { font-weight: 700; font-size: 15px; }
+  .item.done .item-name { text-decoration: line-through; color: var(--muted); }
+  .item-price { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .cat-tag {
+    display: inline-block;
+    background: var(--hot-soft);
+    color: var(--hot);
+    padding: 2px 7px; border-radius: 6px;
+    font-size: 11px; font-weight: 700;
+    margin-right: 6px;
+  }
+  .del {
+    background: transparent; border: 0;
+    color: var(--muted); font-size: 12px;
+    cursor: pointer; padding: 2px 6px;
+    font-family: inherit;
+  }
+
+
+  /* ===== 14개 마켓 확장 스타일 ===== */
+  :root {
+    --cm29: #1a1a1a;
+    --cj: #c8102e;
+    --kakao: #7a5b00;
+    --otto: #b5121b;
+    --daiso: #c4121e;
+    --dongwon: #0068b7;
+    --oy: #4f5d00;
+    --ohou: #007a87;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cm29: #ece7df;
+      --cj: #ff8f9b;
+      --kakao: #fee500;
+      --otto: #ff8f8f;
+      --daiso: #ff8a8a;
+      --dongwon: #6ec1ff;
+      --oy: #c8e04a;
+      --ohou: #5ce1e6;
+    }
+  }
+.chip.plat-chip[data-plat="컬리"] { --c: var(--kurly); }
+  .chip.plat-chip[data-plat="네이버"] { --c: var(--naver); }
+  .chip.plat-chip[data-plat="G마켓"] { --c: var(--gmarket); }
+  .chip.plat-chip[data-plat="SSG"] { --c: var(--ssg); }
+  .chip.plat-chip[data-plat="롯데온"] { --c: var(--lotteon); }
+  .chip.plat-chip[data-plat="무신사"] { --c: var(--musinsa); }
+  .chip.plat-chip[data-plat="29CM"] { --c: var(--cm29); }
+  .chip.plat-chip[data-plat="CJ더마켓"] { --c: var(--cj); }
+  .chip.plat-chip[data-plat="카카오톡쇼핑"] { --c: var(--kakao); }
+  .chip.plat-chip[data-plat="오뚜기몰"] { --c: var(--otto); }
+  .chip.plat-chip[data-plat="다이소몰"] { --c: var(--daiso); }
+  .chip.plat-chip[data-plat="동원몰"] { --c: var(--dongwon); }
+  .chip.plat-chip[data-plat="올리브영"] { --c: var(--oy); }
+  .chip.plat-chip[data-plat="오늘의집"] { --c: var(--ohou); }
+  .plat[data-mall="컬리"] { color: var(--kurly); }
+  .plat[data-mall="네이버"] { color: var(--naver); }
+  .plat[data-mall="G마켓"] { color: var(--gmarket); }
+  .plat[data-mall="SSG"] { color: var(--ssg); }
+  .plat[data-mall="롯데온"] { color: var(--lotteon); }
+  .plat[data-mall="무신사"] { color: var(--musinsa); }
+  .plat[data-mall="29CM"] { color: var(--cm29); }
+  .plat[data-mall="CJ더마켓"] { color: var(--cj); }
+  .plat[data-mall="카카오톡쇼핑"] { color: var(--kakao); }
+  .plat[data-mall="오뚜기몰"] { color: var(--otto); }
+  .plat[data-mall="다이소몰"] { color: var(--daiso); }
+  .plat[data-mall="동원몰"] { color: var(--dongwon); }
+  .plat[data-mall="올리브영"] { color: var(--oy); }
+  .plat[data-mall="오늘의집"] { color: var(--ohou); }
+
+  .refresh-btn { font-family: inherit; cursor: pointer; }
+  .refresh-btn:disabled { opacity: 0.6; cursor: default; }
+  .refresh-status {
+    margin: 8px 0 0; min-height: 1.1em;
+    font-size: 11.5px; line-height: 1.4; color: #ded5ca;
+    position: relative; z-index: 1;
+  }
+  .loading { color: var(--muted); font-size: 13px; padding: 24px 6px; text-align: center; grid-column: 1 / -1; }
+  .deal.tappable { cursor: pointer; }
+  .deal.tappable:active { border-color: var(--hot); }
+  button.deal-link {
+    background: transparent; border: 0; border-bottom: 1.5px solid var(--hot);
+    font-family: inherit; cursor: pointer; color: var(--ink); padding: 3px 1px;
+  }
+  .link-slot { display: inline-flex; flex: 0 0 auto; }
+
+  /* ---- 상품 링크 바텀시트 ---- */
+  .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 60; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 61;
+    margin: 0 auto; max-width: 860px; max-height: 86vh; overflow-y: auto;
+    background: var(--surface); color: var(--ink);
+    border-radius: 20px 20px 0 0;
+    padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+  }
+  .sheet-handle { width: 42px; height: 5px; border-radius: 999px; background: var(--line); margin: 4px auto 12px; }
+  .sheet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .sheet-title { font-size: 16px; font-weight: 800; line-height: 1.4; margin: 0 0 6px; word-break: keep-all; }
+  .sheet-price { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: var(--hot); margin: 0 0 4px; }
+  .sheet-price .was { font-family: 'Pretendard', sans-serif; font-size: 12px; color: var(--muted); text-decoration: line-through; margin-right: 8px; font-weight: 500; }
+  .sheet-price .unit { font-size: 12px; font-weight: 700; }
+  .sheet-note { font-size: 12px; color: var(--muted); margin: 0 0 10px; word-break: keep-all; }
+  .sheet-notice { font-size: 12.5px; line-height: 1.45; color: var(--ok); background: var(--surface-2); border-radius: 10px; padding: 8px 10px; margin: 0 0 8px; }
+  .sheet-url {
+    width: 100%; resize: none; box-sizing: border-box;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.45;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+    color: var(--ink); padding: 8px 10px; margin: 0 0 10px; word-break: break-all;
+  }
+  .sheet-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .sheet-btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 46px; padding: 8px 10px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer;
+  }
+  .sheet-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .sheet-btn:active { opacity: 0.75; }
+  .sheet-mall-link { grid-column: 1 / -1; }
+  .sheet-close {
+    width: 100%; min-height: 44px; border-radius: 12px; border: 0;
+    background: var(--surface-2); color: var(--muted); font-family: inherit;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  body.sheet-open { overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="deals" role="tab" aria-selected="true">🔥 특가 · 👑 인기</button>
+    <button class="tab" data-tab="list" role="tab" aria-selected="false">📝 내 쇼핑 리스트</button>
+  </div>
+
+  <!-- ================= 탭 1 : 오늘의 특가 ================= -->
+  <section class="panel active" id="panel-deals" role="tabpanel">
+    <div class="board-head">
+      <p class="board-kicker" id="boardKicker">DEAL &amp; BEST BOARD</p>
+      <h1 class="board-title">오늘 특가 + 인기상품<br>14개 마켓에서 모았어요</h1>
+      <div class="board-meta">
+        <span>지금 보이는 <b id="dealCount">0</b>개</span>
+        <span>특가 <b id="statDeals">0</b> · 인기 <b id="statBest">0</b> · 마켓 <b id="statMalls">14</b></span>
+        <span>컬리 · 네이버 · G마켓 · SSG · 롯데온 · 무신사 · 29CM · CJ더마켓 · 카카오톡쇼핑 · 오뚜기몰 · 다이소몰 · 동원몰 · 올리브영 · 오늘의집</span>
+      </div>
+      <p class="notice"><b>새로 담은 8곳</b> 29CM · CJ더마켓 · 카카오톡쇼핑(톡딜) · 오뚜기몰 · 다이소몰 · 동원몰 · 올리브영 · 오늘의집. 실시간 API 6개 마켓은 <b>🔄 실시간 새로고침</b>으로 최신 특가를 다시 불러와요.</p>
+      <div class="quick-links">
+        <a class="quick-link" href="https://www.coupang.com/np/goldbox">쿠팡 골드박스 ↗</a>
+        <a class="quick-link" href="https://www.oliveyoung.co.kr/store/main/getBestList.do">올리브영 베스트 ↗</a>
+        <button class="quick-link refresh-btn" id="refreshBtn" type="button">🔄 실시간 새로고침</button>
+      </div>
+      <p class="refresh-status" id="refreshStatus"></p>
+    </div>
+
+    <div class="kind-row" id="kindFilters" role="tablist" aria-label="상품 유형">
+      <button class="kind-chip active" data-kind="all" role="tab" aria-selected="true">전체</button>
+      <button class="kind-chip" data-kind="deal" role="tab" aria-selected="false">🔥 특가</button>
+      <button class="kind-chip" data-kind="best" role="tab" aria-selected="false">👑 인기상품</button>
+    </div>
+
+    <div class="plat-row" id="platFilters">
+      <button class="chip active" data-plat="전체">전체</button>
+      <button class="chip plat-chip" data-plat="컬리">컬리</button>
+      <button class="chip plat-chip" data-plat="네이버">네이버</button>
+      <button class="chip plat-chip" data-plat="G마켓">G마켓</button>
+      <button class="chip plat-chip" data-plat="SSG">SSG</button>
+      <button class="chip plat-chip" data-plat="롯데온">롯데온</button>
+      <button class="chip plat-chip" data-plat="무신사">무신사</button>
+      <button class="chip plat-chip" data-plat="29CM">29CM</button>
+      <button class="chip plat-chip" data-plat="CJ더마켓">CJ더마켓</button>
+      <button class="chip plat-chip" data-plat="카카오톡쇼핑">카카오톡쇼핑</button>
+      <button class="chip plat-chip" data-plat="오뚜기몰">오뚜기몰</button>
+      <button class="chip plat-chip" data-plat="다이소몰">다이소몰</button>
+      <button class="chip plat-chip" data-plat="동원몰">동원몰</button>
+      <button class="chip plat-chip" data-plat="올리브영">올리브영</button>
+      <button class="chip plat-chip" data-plat="오늘의집">오늘의집</button>
+    </div>
+
+    <div class="plat-row" id="dealCatFilters" style="padding-top:0;">
+      <button class="chip active" data-dcat="전체">전체</button>
+      <button class="chip" data-dcat="식품">🥗 식품</button>
+      <button class="chip" data-dcat="의류">👕 의류·신발</button>
+      <button class="chip" data-dcat="뷰티">💄 뷰티</button>
+      <button class="chip" data-dcat="생활/리빙">🧴 생활·리빙</button>
+    </div>
+
+    <div class="plat-row" id="dealSortRow" style="padding-top:0;">
+      <button class="chip active" data-sort="rate">↓ 할인율순</button>
+      <button class="chip" data-sort="price">↑ 금액순</button>
+      <button class="chip" data-sort="save">↓ 할인액순</button>
+      <button class="chip" data-sort="rank" id="sortRank" style="display:none;">↑ 인기순</button>
+    </div>
+
+    <div class="deal-grid" id="dealList">
+      <p class="loading">상품을 불러오는 중이에요…</p>
+    </div>
+
+    <p class="board-foot" id="boardFoot">마켓별 실시간 API와 확인된 가격이에요. 특가는 수량·시간 한정이라<br>값이 바뀌거나 품절될 수 있어요. 담아둔 건 ‘내 쇼핑 리스트’ 탭에서 볼 수 있어요.</p>
+  </section>
+
+  <!-- ================= 탭 2 : 내 쇼핑 리스트 ================= -->
+  <section class="panel" id="panel-list" role="tabpanel">
+    <div class="quick-actions">
+      <a class="ask-link" href="prompt:쇼핑 노트 미니앱에 있는 살 것 목록 최저가 찾아줘">최저가 찾기 부탁하기 →</a>
+      <a class="ask-link" href="prompt:쇼핑 노트 미니앱 목록 보고 구매 도와줘">구매 진행 부탁하기 →</a>
+    </div>
+
+    <div class="hero">
+      <span class="hero-badge">SHOPPING &amp; WISHLIST</span>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">살 것</div><div class="kpi-val" id="kTodo">0개</div></div>
+        <div class="kpi"><div class="kpi-label">예상 합계</div><div class="kpi-val" id="kTodoSum">0원</div></div>
+        <div class="kpi"><div class="kpi-label">구매 완료</div><div class="kpi-val" id="kDoneSum">0원</div></div>
+      </div>
+    </div>
+
+    <div class="chips" id="catFilters">
+      <button class="chip active" data-cat="전체">전체</button>
+      <button class="chip" data-cat="특가">🔥 특가담기</button>
+      <button class="chip" data-cat="자전거/장비">자전거/장비</button>
+      <button class="chip" data-cat="생필품">생필품</button>
+      <button class="chip" data-cat="선물/기타">선물/기타</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">살 것 · 위시리스트 추가</h2>
+      <div class="form-grid">
+        <div><label>품목명</label><input type="text" id="sName" placeholder="예: 체인 왁스, 동계 장갑"></div>
+        <div><label>카테고리</label>
+          <select id="sCat">
+            <option value="자전거/장비">자전거/장비</option>
+            <option value="생필품">생필품</option>
+            <option value="선물/기타">선물/기타</option>
+          </select>
+        </div>
+        <div><label>예상 가격 (원)</label><input type="number" id="sPrice" placeholder="35000"></div>
+        <div><label>메모 / 옵션</label><input type="text" id="sMemo" placeholder="사이즈, 색상, 사이트 등"></div>
+        <div class="full"><button class="btn" id="addBtn">목록에 추가</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">쇼핑 목록</h2>
+      <div id="itemList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- 정적 상품 링크 보관함 (top 79개 상품 — 카드에 DOM 으로 옮겨 붙인다) -->
+<div id="staticLinks" hidden>
+<a class="deal-link s-item-link" data-deal-id="kurly-5053143" href="https://www.kurly.com/goods/5053143">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kurly-1001084488" href="https://www.kurly.com/goods/1001084488">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kurly-1000329339" href="https://www.kurly.com/goods/1000329339">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kurly-1002313746" href="https://www.kurly.com/goods/1002313746">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kurly-5074653" href="https://www.kurly.com/goods/5074653">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="naver-8950954958" href="https://smartstore.naver.com/main/products/8950954958">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="naver-10663290383" href="https://smartstore.naver.com/main/products/10663290383">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="naver-5251692177" href="https://smartstore.naver.com/main/products/5251692177">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="naver-11146379810" href="https://smartstore.naver.com/main/products/11146379810">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="naver-5828824627" href="https://brand.naver.com/maeil/products/5828824627">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-2191515947" href="https://item.gmarket.co.kr/Item?goodsCode=2191515947">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-4852542445" href="https://item.gmarket.co.kr/Item?goodsCode=4852542445">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-3480802706" href="https://item.gmarket.co.kr/Item?goodsCode=3480802706">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-3520078509" href="https://item.gmarket.co.kr/Item?goodsCode=3520078509">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-1817455583" href="https://item.gmarket.co.kr/Item?goodsCode=1817455583">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-best-4734750175" href="https://item.gmarket.co.kr/Item?goodsCode=4734750175">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-best-3352517849" href="https://item.gmarket.co.kr/Item?goodsCode=3352517849">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="gmarket-best-2099999838" href="https://item.gmarket.co.kr/Item?goodsCode=2099999838">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ssg-1000416734903" href="https://www.ssg.com/item/itemView.ssg?itemId=1000416734903&amp;siteNo=6004&amp;salestrNo=6005">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ssg-1000694072426" href="https://www.ssg.com/item/itemView.ssg?itemId=1000694072426&amp;siteNo=6004&amp;salestrNo=6005">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ssg-best-1000906110692" href="https://www.ssg.com/item/itemView.ssg?itemId=1000906110692&amp;siteNo=6004&amp;salestrNo=6005">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ssg-best-1000743036551" href="https://www.ssg.com/item/itemView.ssg?itemId=1000743036551&amp;siteNo=6009&amp;salestrNo=1004">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="lotteon-LO2354778370" href="https://www.lotteon.com/p/product/LO2354778370?sitmNo=LO2354778370_2354778371">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="lotteon-LO2833668881" href="https://www.lotteon.com/p/product/LO2833668881?sitmNo=LO2833668881_2833668882">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="lotteon-LO2697219474" href="https://www.lotteon.com/p/product/LO2697219474?sitmNo=LO2697219474_2697219475">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="lotteon-LO2793945746" href="https://www.lotteon.com/p/product/LO2793945746?sitmNo=LO2793945746_2793945747">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="lotteon-best-LO2830461821" href="https://www.lotteon.com/p/product/LO2830461821?sitmNo=LO2830461821_2830461822">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="musinsa-4213377" href="https://www.musinsa.com/products/4213377">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="musinsa-1639175" href="https://www.musinsa.com/products/1639175">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="musinsa-5030791" href="https://www.musinsa.com/products/5030791">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="musinsa-4862170" href="https://www.musinsa.com/products/4862170">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="musinsa-7614985" href="https://www.musinsa.com/products/7614985">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="musinsa-best-3378514" href="https://www.musinsa.com/products/3378514">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="musinsa-best-6707858" href="https://www.musinsa.com/products/6707858">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="29cm-4229975" href="https://www.29cm.co.kr/products/4229975">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="29cm-4386401" href="https://www.29cm.co.kr/products/4386401">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="29cm-3272588" href="https://www.29cm.co.kr/products/3272588">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="29cm-3630997" href="https://www.29cm.co.kr/products/3630997">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40213293" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40213293">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40198219" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40198219">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40204017" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40204017">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40222676" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40222676">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40214885" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40214885">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40167727" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40167727">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40217312" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40217312">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40214098" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40214098">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="cj-40228265" href="https://www.cjthemarket.com/the/product/product-main?prdCd=40228265">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kakao-337070973" href="https://store.kakao.com/hyungjiesquire/products/337070973">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kakao-580617146" href="https://store.kakao.com/macroon/products/580617146">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kakao-819007851" href="https://store.kakao.com/myeonggashop/products/819007851">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="kakao-185448191" href="https://store.kakao.com/amorepacific/products/185448191">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="otto-2934" href="https://www.otokimall.com/front/product/2934">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="otto-2937" href="https://www.otokimall.com/front/product/2937">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="otto-4194" href="https://www.otokimall.com/front/product/4194">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="otto-4141" href="https://www.otokimall.com/front/product/4141">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="daiso-1061360" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1061360">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="daiso-64635" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=64635">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="daiso-1058502" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1058502">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="daiso-10390182" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=10390182">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="dongwon-003903601" href="https://www.dongwonmall.com/product/detail.do?productId=003903601">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="dongwon-001387769" href="https://www.dongwonmall.com/product/detail.do?productId=001387769">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="dongwon-003661031" href="https://www.dongwonmall.com/product/detail.do?productId=003661031">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="dongwon-003676800" href="https://www.dongwonmall.com/product/detail.do?productId=003676800">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="oy-A000000223414" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="oy-A000001003698" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003698">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="oy-A000001004697" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004697">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="oy-A000001005470" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005470">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-1261019" href="https://store.ohou.se/goods/1261019">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-1732931" href="https://store.ohou.se/goods/1732931">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-3563528" href="https://store.ohou.se/goods/3563528">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-3663726" href="https://store.ohou.se/goods/3663726">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-3942270" href="https://store.ohou.se/goods/3942270">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-685694" href="https://store.ohou.se/goods/685694">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-4178193" href="https://store.ohou.se/goods/4178193">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-4359968" href="https://store.ohou.se/goods/4359968">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-345755" href="https://ohou.se/productions/345755/selling">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-107013" href="https://ohou.se/productions/107013/selling">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-1132309" href="https://ohou.se/productions/1132309/selling">상품 보기 ↗</a>
+  <a class="deal-link s-item-link" data-deal-id="ohou-3400990" href="https://ohou.se/productions/3400990/selling">상품 보기 ↗</a>
+</div>
+
+<!-- 정적 쇼핑몰 홈 링크 보관함 (바텀시트의 ‘쇼핑몰 열기 ↗’로 옮겨 붙인다) -->
+<div id="staticMallLinks" hidden>
+<a class="sheet-btn sheet-mall-link" data-mall="컬리" href="https://www.kurly.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="네이버" href="https://shopping.naver.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="G마켓" href="https://www.gmarket.co.kr/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="SSG" href="https://www.ssg.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="롯데온" href="https://www.lotteon.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="무신사" href="https://www.musinsa.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="29CM" href="https://www.29cm.co.kr/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="CJ더마켓" href="https://www.cjthemarket.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="카카오톡쇼핑" href="https://store.kakao.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="오뚜기몰" href="https://www.otokimall.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="다이소몰" href="https://www.daisomall.co.kr/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="동원몰" href="https://www.dongwonmall.com/">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="올리브영" href="https://www.oliveyoung.co.kr/store/main/getBestList.do">쇼핑몰 열기 ↗</a>
+  <a class="sheet-btn sheet-mall-link" data-mall="오늘의집" href="https://store.ohou.se/">쇼핑몰 열기 ↗</a>
+</div>
+
+<!-- ===== 상품 링크 바텀시트 (정적 링크 한도 밖 상품용) ===== -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="itemSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <span class="plat" id="sheetPlat" data-mall="">쇼핑몰</span>
+  </div>
+  <h3 class="sheet-title" id="sheetTitle"></h3>
+  <div class="sheet-price" id="sheetPrice"></div>
+  <p class="sheet-note" id="sheetNote"></p>
+  <p class="sheet-notice" id="sheetNotice">상품 주소를 복사했어요. 앱에서 붙여넣거나 채팅으로 링크를 받아 열 수 있어요.</p>
+  <textarea class="sheet-url" id="sheetUrl" rows="2" readonly aria-label="상품 주소"></textarea>
+  <div class="sheet-acts">
+    <button class="sheet-btn" id="sheetCopyBtn" type="button">주소 다시 복사</button>
+    <a class="sheet-btn primary" id="sheetPrompt" href="prompt:쇼핑 앱에서 고른 상품 링크 보내줘">채팅으로 링크 받기</a>
+    <span id="sheetMallSlot" style="display:contents;"></span>
+  </div>
+  <button class="sheet-close" id="sheetClose" type="button">닫기</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let DATA = null;
+let items = [];
+let activeCat = '전체';
+let activePlats = new Set();
+let activeKind = 'all';
+let activeSort = 'rate';
+let sortDir = 'desc';
+let activeDealCats = new Set();
+
+const STATIC_STORE = $('staticLinks');
+const MALL_STORE = $('staticMallLinks');
+const staticMap = new Map();
+STATIC_STORE.querySelectorAll('.s-item-link').forEach(a => staticMap.set(a.dataset.dealId, a));
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function won(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+function fmtWon(n) {
+  const v = Number(n) || 0;
+  if (v >= 10000) return (v / 10000).toFixed(v % 10000 === 0 ? 0 : 1) + '만원';
+  return v.toLocaleString('ko-KR') + '원';
+}
+
+/* ---------- 탭 전환 ---------- */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => {
+      const on = t === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    $('panel-' + tab.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+});
+
+/* ---------- 저장된 항목 ---------- */
+function getItems() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('shop_item_')) {
+      try { out.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+    }
+  }
+  return out.sort((a, b) => Number(a.done) - Number(b.done) || Number(b.id) - Number(a.id));
+}
+
+/* ---------- 특가·인기상품 : 렌더 · 정렬 · 필터 ---------- */
+const dealList = $('dealList');
+const sortRankChip = $('sortRank');
+
+function cardHTML(it) {
+  const price = Number(it.price) || 0;
+  const was = Number(it.was) || 0;
+  const showWas = was > price;
+  const rate = Number(it.rate) || 0;
+  const isBest = it.kind === 'best';
+  const stamp = isBest
+    ? (it.rank != null && it.rank !== '' ? it.rank + '<small>위</small>' : '인기')
+    : rate + '<small>%</small>';
+  const stampCls = isBest ? 'stamp stamp-best' : 'stamp';
+  const kindPill = isBest
+    ? '<span class="kind-pill kind-best">인기</span>'
+    : '<span class="kind-pill kind-deal">특가</span>';
+  const rateInline = (isBest && rate > 0) ? '<b class="rate-inline">' + rate + '%↓</b> ' : '';
+  const hasLink = staticMap.has(it.id);
+  const acts = hasLink
+    ? '<button class="add-btn">+ 내 리스트에 담기</button><span class="link-slot" data-id="' + esc(it.id) + '"></span>'
+    : '<button class="add-btn">+ 내 리스트에 담기</button><button class="deal-link" type="button" data-open="' + esc(it.id) + '">링크 열기</button>';
+  return '<article class="deal' + (hasLink ? '' : ' tappable') + '"' +
+    ' data-kind="' + esc(it.kind) + '"' +
+    ' data-platform="' + esc(it.mall) + '"' +
+    ' data-rate="' + rate + '"' +
+    ' data-price="' + price + '"' +
+    ' data-was="' + (showWas ? was : price) + '"' +
+    ' data-rank="' + (it.rank == null ? '' : it.rank) + '"' +
+    ' data-deal-id="' + esc(it.id) + '"' +
+    ' data-cat="' + esc(it.cat) + '"' +
+    ' data-name="' + esc(it.name) + '"' +
+    ' data-url="' + esc(it.url) + '"' +
+    ' data-has-link="' + (hasLink ? '1' : '0') + '">' +
+    '<div class="deal-main">' +
+      '<img class="deal-thumb" src="' + esc(it.img) + '" alt="' + esc(it.name) + '" width="80" height="80" loading="lazy">' +
+      '<div class="deal-info">' +
+        '<div class="deal-top">' +
+          '<span class="plat-wrap"><span class="plat" data-mall="' + esc(it.mall) + '">' + esc(it.mall) + '</span>' + kindPill + '</span>' +
+          '<span class="' + stampCls + '">' + stamp + '</span>' +
+        '</div>' +
+        '<h3 class="deal-name">' + esc(it.name) + '</h3>' +
+        '<p class="deal-note">' + rateInline + esc(it.note || '') + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="deal-price">' +
+      (showWas ? '<span class="was">' + won(was) + '원</span>' : '') +
+      '<strong class="now">' + won(price) + '<span>원</span></strong>' +
+    '</div>' +
+    '<div class="deal-acts">' + acts + '</div>' +
+  '</article>';
+}
+
+function renderDeals() {
+  /* 옮겨 붙였던 정적 링크는 보관함으로 되돌린 뒤 다시 그린다 */
+  document.querySelectorAll('.s-item-link').forEach(a => {
+    if (a.parentElement !== STATIC_STORE) STATIC_STORE.appendChild(a);
+  });
+  dealList.innerHTML = items.map(cardHTML).join('');
+  dealList.querySelectorAll('.link-slot').forEach(slot => {
+    const a = staticMap.get(slot.dataset.id);
+    if (a) slot.appendChild(a);
+  });
+  if (DATA && DATA.stats) {
+    $('statDeals').textContent = DATA.stats.deals;
+    $('statBest').textContent = DATA.stats.best;
+    $('statMalls').textContent = DATA.stats.malls;
+  }
+  sortDeals();
+  filterDeals();
+  markAddedDeals();
+}
+
+function sortDeals() {
+  const cards = [...dealList.querySelectorAll('.deal')];
+  const mul = sortDir === 'asc' ? 1 : -1;
+  cards.sort((a, b) => {
+    const ra = Number(a.dataset.rate), rb = Number(b.dataset.rate);
+    const pa = Number(a.dataset.price), pb = Number(b.dataset.price);
+    const sa = Number(a.dataset.was) - pa, sb = Number(b.dataset.was) - pb;
+    if (activeSort === 'rank') {
+      const ka = a.dataset.rank ? Number(a.dataset.rank) : 9999;
+      const kb = b.dataset.rank ? Number(b.dataset.rank) : 9999;
+      return (ka - kb) * mul || rb - ra || sb - sa;
+    }
+    if (activeSort === 'price') return (pa - pb) * mul || rb - ra;
+    if (activeSort === 'save') return (sa - sb) * mul || rb - ra;
+    return (ra - rb) * mul || sb - sa;
+  });
+  cards.forEach(c => dealList.appendChild(c));
+}
+
+function filterDeals() {
+  let shown = 0;
+  dealList.querySelectorAll('.deal').forEach(card => {
+    const okKind = activeKind === 'all' || card.dataset.kind === activeKind;
+    const okPlat = activePlats.size === 0 || activePlats.has(card.dataset.platform);
+    const okCat = activeDealCats.size === 0 || activeDealCats.has(card.dataset.cat);
+    const on = okKind && okPlat && okCat;
+    card.classList.toggle('hide', !on);
+    if (on) shown++;
+  });
+  $('dealCount').textContent = shown;
+}
+
+function markAddedDeals() {
+  const saved = new Set(getItems().filter(x => x.dealId).map(x => x.dealId));
+  dealList.querySelectorAll('.add-btn').forEach(btn => {
+    const card = btn.closest('.deal');
+    const added = saved.has(card.dataset.dealId);
+    btn.classList.toggle('added', added);
+    btn.textContent = added ? '✓ 리스트에 있음' : '+ 내 리스트에 담기';
+    btn.disabled = added;
+  });
+}
+
+/* 유형 필터 : 전체 / 🔥 특가 / 👑 인기상품 */
+document.querySelectorAll('#kindFilters .kind-chip').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#kindFilters .kind-chip').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    });
+    activeKind = btn.dataset.kind;
+    sortRankChip.style.display = activeKind === 'best' ? '' : 'none';
+    if (activeKind === 'best') {
+      if (activeSort !== 'rank') { activeSort = 'rank'; sortDir = 'asc'; }
+    } else if (activeSort === 'rank') {
+      activeSort = 'rate'; sortDir = 'desc';
+    }
+    updateSortLabels();
+    sortDeals();
+    filterDeals();
+  };
+});
+
+document.querySelectorAll('#platFilters .chip').forEach(btn => {
+  btn.onclick = () => {
+    const val = btn.dataset.plat;
+    if (val === '전체') {
+      activePlats.clear();
+    } else {
+      if (activePlats.has(val)) activePlats.delete(val);
+      else activePlats.add(val);
+    }
+    document.querySelectorAll('#platFilters .chip').forEach(b => {
+      const p = b.dataset.plat;
+      b.classList.toggle('active', p === '전체' ? activePlats.size === 0 : activePlats.has(p));
+    });
+    filterDeals();
+  };
+});
+
+document.querySelectorAll('#dealCatFilters .chip').forEach(btn => {
+  btn.onclick = () => {
+    const val = btn.dataset.dcat;
+    if (val === '전체') {
+      activeDealCats.clear();
+    } else {
+      if (activeDealCats.has(val)) activeDealCats.delete(val);
+      else activeDealCats.add(val);
+    }
+    document.querySelectorAll('#dealCatFilters .chip').forEach(b => {
+      const c = b.dataset.dcat;
+      b.classList.toggle('active', c === '전체' ? activeDealCats.size === 0 : activeDealCats.has(c));
+    });
+    filterDeals();
+  };
+});
+
+const SORT_LABELS = { rate: '할인율순', price: '금액순', save: '할인액순', rank: '인기순' };
+
+function updateSortLabels() {
+  document.querySelectorAll('#dealSortRow .chip').forEach(btn => {
+    const k = btn.dataset.sort;
+    const isAct = k === activeSort;
+    btn.classList.toggle('active', isAct);
+    const defArrow = (k === 'price' || k === 'rank') ? '↑' : '↓';
+    const arrow = isAct ? (sortDir === 'asc' ? '↑' : '↓') : defArrow;
+    btn.textContent = arrow + ' ' + SORT_LABELS[k];
+  });
+}
+
+document.querySelectorAll('#dealSortRow .chip').forEach(btn => {
+  btn.onclick = () => {
+    const k = btn.dataset.sort;
+    if (activeSort === k) {
+      sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+    } else {
+      activeSort = k;
+      sortDir = (k === 'price' || k === 'rank') ? 'asc' : 'desc';
+    }
+    updateSortLabels();
+    sortDeals();
+  };
+});
+
+function addDeal(btn) {
+  const card = btn.closest('.deal');
+  const id = String(Date.now());
+  const kind = card.dataset.kind;
+  const rate = Number(card.dataset.rate) || 0;
+  const price = Number(card.dataset.price) || 0;
+  const was = Number(card.dataset.was) || 0;
+  const rank = card.dataset.rank;
+  let memo;
+  if (kind === 'best') {
+    const head = rank ? rank + '위' : '인기상품';
+    memo = rate > 0
+      ? head + ' · ' + rate + '% 할인' + (was > price ? ' (정가 ' + won(was) + '원)' : '')
+      : head;
+  } else {
+    memo = rate + '% 할인' + (was > price ? ' (정가 ' + won(was) + '원)' : '');
+  }
+  const item = {
+    id,
+    name: card.dataset.name,
+    cat: card.dataset.platform,
+    price,
+    memo,
+    done: false,
+    deal: true,
+    dealId: card.dataset.dealId,
+    url: card.dataset.url
+  };
+  localStorage.setItem('shop_item_' + id, JSON.stringify(item));
+  markAddedDeals();
+  render();
+}
+
+dealList.addEventListener('click', e => {
+  const add = e.target.closest('.add-btn');
+  if (add) {
+    if (add.disabled) return;
+    addDeal(add);
+    return;
+  }
+  const openBtn = e.target.closest('[data-open]');
+  if (openBtn) {
+    e.preventDefault();
+    openSheet(openBtn.dataset.open);
+    return;
+  }
+  if (e.target.closest('a')) return;   /* 정적 링크는 그대로 열리게 둔다 */
+  const card = e.target.closest('.deal');
+  if (!card) return;
+  if (card.dataset.hasLink === '0') openSheet(card.dataset.dealId);
+});
+
+/* ---------- 상품 링크 바텀시트 (#itemSheet) ---------- */
+let sheetItem = null;
+
+function savePick(it) {
+  try {
+    localStorage.setItem('shop_pick', JSON.stringify({
+      id: it.id, mall: it.mall, name: it.name, price: it.price, url: it.url,
+      at: new Date().toISOString()
+    }));
+  } catch (e) {}
+}
+
+function copyText(text) {
+  /* textarea + document.execCommand('copy') 로 복사한다 */
+  let ok = false;
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0'; ta.style.left = '0';
+    ta.style.width = '1px'; ta.style.height = '1px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus({ preventScroll: true });
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  return ok;
+}
+
+function setSheetNotice(text, good) {
+  const el = $('sheetNotice');
+  el.textContent = text;
+  el.style.color = good ? 'var(--ok)' : 'var(--hot)';
+}
+
+function cssq(s) { return String(s).replace(/["\\]/g, '\\$&'); }
+
+function openSheet(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  sheetItem = it;
+  const slot = $('sheetMallSlot');
+  while (slot.firstChild) MALL_STORE.appendChild(slot.firstChild);
+  const plat = $('sheetPlat');
+  plat.textContent = it.mall;
+  plat.setAttribute('data-mall', it.mall);
+  $('sheetTitle').textContent = it.name;
+  const was = Number(it.was) || 0, price = Number(it.price) || 0;
+  $('sheetPrice').innerHTML = (was > price ? '<span class="was">' + won(was) + '원</span>' : '') +
+    won(price) + '<span class="unit">원</span>';
+  $('sheetNote').textContent = it.note || '';
+  const ta = $('sheetUrl');
+  ta.value = it.url;
+  ta.textContent = it.url;
+  const mallLink = MALL_STORE.querySelector('.sheet-mall-link[data-mall="' + cssq(it.mall) + '"]');
+  if (mallLink) slot.appendChild(mallLink);
+  savePick(it);
+  $('sheetBackdrop').hidden = false;
+  $('itemSheet').hidden = false;
+  document.body.classList.add('sheet-open');
+  const ok = copyText(it.url);
+  if (ok) setSheetNotice('상품 주소를 복사했어요. 앱에서 붙여넣거나 ‘쇼핑몰 열기’로 이동해 보세요.', true);
+  else setSheetNotice('주소를 길게 눌러 복사한 뒤 앱에 붙여넣어 주세요.', false);
+}
+
+function closeSheet() {
+  $('sheetBackdrop').hidden = true;
+  $('itemSheet').hidden = true;
+  document.body.classList.remove('sheet-open');
+}
+
+$('sheetClose').onclick = closeSheet;
+$('sheetBackdrop').onclick = closeSheet;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('itemSheet').hidden) closeSheet();
+});
+$('sheetCopyBtn').onclick = () => {
+  if (!sheetItem) return;
+  if (copyText(sheetItem.url)) setSheetNotice('상품 주소를 다시 복사했어요.', true);
+  else setSheetNotice('주소를 길게 눌러 복사해 주세요.', false);
+};
+$('sheetPrompt').addEventListener('click', () => { if (sheetItem) savePick(sheetItem); });
+
+/* ---------- 실시간 새로고침 (백엔드 api/refresh) ---------- */
+let refreshing = false;
+
+function updateBoardDates(isoStr) {
+  const dt = isoStr ? new Date(isoStr) : new Date();
+  if (isNaN(dt.getTime())) return;
+  const kst = new Date(dt.getTime() + (9 * 60 + dt.getTimezoneOffset()) * 60000);
+  const y = kst.getFullYear();
+  const m = kst.getMonth() + 1;
+  const day = kst.getDate();
+  const w = ['일','월','화','수','목','금','토'][kst.getDay()];
+  const pad = n => (n < 10 ? '0' + n : '' + n);
+  const kicker = $('boardKicker');
+  if (kicker) kicker.textContent = 'DEAL & BEST BOARD · ' + y + '.' + pad(m) + '.' + pad(day) + ' (' + w + ')';
+  const foot = $('boardFoot');
+  if (foot) {
+    const hm = pad(kst.getHours()) + ':' + pad(kst.getMinutes());
+    foot.innerHTML = y + '년 ' + m + '월 ' + day + '일 ' + hm + ' 기준, 마켓별 실시간 API와 확인된 가격이에요. 특가는 수량·시간 한정이라<br>값이 바뀌거나 품절될 수 있어요. 담아둔 건 ‘내 쇼핑 리스트’ 탭에서 볼 수 있어요.';
+  }
+}
+
+function applySnapshot(d) {
+  if (!d || !Array.isArray(d.items)) return false;
+  DATA = d;
+  items = d.items;
+  updateBoardDates(d.collected_at);
+  renderDeals();
+  return true;
+}
+
+async function refreshNow(force) {
+  if (refreshing) return;
+  refreshing = true;
+  const btn = $('refreshBtn');
+  const st = $('refreshStatus');
+  btn.disabled = true;
+  btn.textContent = '⏳ 새로고침 중…';
+  st.textContent = '실시간 마켓 6곳에서 최신 특가를 불러오는 중이에요…';
+  try {
+    const r = await fetch('api/refresh' + (force ? '?force=1' : ''), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    applySnapshot(d);
+    const okList = d.refreshed || [];
+    const errList = Object.keys(d.errors || {});
+    if (errList.length) {
+      st.textContent = '갱신 ' + (okList.length ? okList.join('·') : '없음') + ' / 실패 ' + errList.join('·');
+    } else if (okList.length) {
+      const t = (d.collected_at || '').slice(11, 16);
+      st.textContent = okList.length + '개 마켓 실시간 갱신 완료' + (t ? ' (' + t + ')' : '');
+    } else {
+      st.textContent = '최신 상태예요 (30분 안에 갱신됨)';
+    }
+  } catch (e) {
+    st.textContent = '지금은 새로고침에 연결하지 못했어요. 잠시 후 다시 해보세요.';
+  } finally {
+    refreshing = false;
+    btn.disabled = false;
+    btn.textContent = '🔄 실시간 새로고침';
+  }
+}
+$('refreshBtn').onclick = () => refreshNow(true);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !DATA) return;
+  const t = Date.parse(DATA.collected_at || '');
+  if (!t || (Date.now() - t) > 30 * 60 * 1000) {
+    fetch('api/refresh', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (d && Array.isArray(d.items) && d.collected_at !== (DATA && DATA.collected_at)) applySnapshot(d);
+    }).catch(() => {});
+  }
+});
+
+/* ---------- 내 쇼핑 리스트 ---------- */
+function render() {
+  const all = getItems();
+  const todos = all.filter(x => !x.done);
+  const dones = all.filter(x => x.done);
+  $('kTodo').textContent = todos.length + '개';
+  $('kTodoSum').textContent = fmtWon(todos.reduce((s, x) => s + (Number(x.price) || 0), 0));
+  $('kDoneSum').textContent = fmtWon(dones.reduce((s, x) => s + (Number(x.price) || 0), 0));
+
+  const filtered = activeCat === '전체' ? all
+    : activeCat === '특가' ? all.filter(x => x.deal)
+    : all.filter(x => x.cat === activeCat);
+
+  const list = $('itemList');
+  if (!filtered.length) {
+    list.innerHTML = activeCat === '특가'
+      ? '<div style="color:var(--muted);font-size:13px;">아직 담은 특가가 없어요. ‘오늘의 특가’ 탭에서 담아보세요!</div>'
+      : '<div style="color:var(--muted);font-size:13px;">아직 담긴 항목이 없어요. 사고 싶은 걸 적어보세요!</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(x => `
+    <div class="item ${x.done ? 'done' : ''}">
+      <input type="checkbox" class="chk" ${x.done ? 'checked' : ''} onchange="toggleItem('${esc(x.id)}')">
+      <div class="item-body">
+        <div class="item-top">
+          <span class="item-name">${esc(x.name)}</span>
+          <span>
+            ${x.price ? `<span class="item-price">${Number(x.price).toLocaleString('ko-KR')}원</span>` : ''}
+            <button class="del" onclick="delItem('${esc(x.id)}')">삭제</button>
+          </span>
+        </div>
+        <div class="item-meta">
+          <span class="cat-tag">${esc(x.cat || '기타')}</span>
+          <span>${esc(x.memo || '')}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.toggleItem = id => {
+  const raw = localStorage.getItem('shop_item_' + id);
+  if (!raw) return;
+  const item = JSON.parse(raw);
+  item.done = !item.done;
+  localStorage.setItem('shop_item_' + id, JSON.stringify(item));
+  render();
+};
+
+window.delItem = id => {
+  localStorage.removeItem('shop_item_' + id);
+  render();
+  markAddedDeals();
+};
+
+$('addBtn').onclick = () => {
+  const name = $('sName').value.trim();
+  if (!name) return;
+  const id = String(Date.now());
+  localStorage.setItem('shop_item_' + id, JSON.stringify({
+    id,
+    name,
+    cat: $('sCat').value,
+    price: parseInt($('sPrice').value, 10) || 0,
+    memo: $('sMemo').value.trim(),
+    done: false
+  }));
+  $('sName').value = '';
+  $('sPrice').value = '';
+  $('sMemo').value = '';
+  render();
+};
+
+document.querySelectorAll('#catFilters .chip').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#catFilters .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    render();
+  };
+});
+
+/* ---------- 시작 ---------- */
+function init() {
+  if (window.initialData && Array.isArray(window.initialData.items)) {
+    applySnapshot(window.initialData);
+    const t = Date.parse(window.initialData.collected_at || '');
+    if (!t || (Date.now() - t) > 30 * 60 * 1000) {
+      refreshNow(false);
+    }
+  } else {
+    updateBoardDates();
+    dealList.innerHTML = '<p class="loading">상품을 불러오는 중이에요…</p>';
+    fetch('api/load', { cache: 'no-store' }).then(r => r.json()).then(d => {
+      if (!applySnapshot(d)) throw new Error('bad snapshot');
+      const t = Date.parse(d.collected_at || '');
+      if (!t || (Date.now() - t) > 30 * 60 * 1000) refreshNow(false);
+    }).catch(() => {
+      dealList.innerHTML = '<p class="loading">상품 데이터를 불러오지 못했어요. 미니앱을 다시 열어 주세요.</p>';
+    });
+  }
+  updateSortLabels();
+  render();
+}
+init();
+</script>
+</body>
+</html>

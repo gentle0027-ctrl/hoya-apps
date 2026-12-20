@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script>
+/* [Cloudflare Pages 정적 스냅샷용 fetch 심(shim)]
+   원본 미니앱의 백엔드(app.py) 응답을 data.json 스냅샷으로 대체합니다. */
+(function () {
+  var APP = "music";
+  var STATIC_DATA = {"date":"2026-12-20","date_label":"12/20(일)","hero_desc":"오늘(12/20(일)) 안산·서울 -6~3°C, 구름 조금. '추운 겨울날' 감성부터 달리기·드라이브까지 80곡을 골랐어요. 각 목록 상단의 ▶ 전체듣기로 지금 고른 목록을 바로 연속 재생할 수 있어요.","hero_title":"오늘은 추운 겨울날,\u003cbr>이런 노래 어때요?","weather_category":"추운 겨울날"};
+  var REC = {};
+  var HOT = {};
+  window.__STATIC_DATA__ = STATIC_DATA;
+  window.initialData = STATIC_DATA;
+  var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(obj, status) {
+    return new Response(JSON.stringify(obj), {
+      status: status || 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+  function param(url, name) {
+    var q = url.indexOf("?");
+    if (q < 0) return "";
+    var parts = url.slice(q + 1).split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var k = kv[0] || "";
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var raw = kv.slice(1).join("=") || "";
+        try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+      }
+    }
+    return "";
+  }
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      if (!origFetch) { dataPromise = Promise.resolve(STATIC_DATA); return dataPromise; }
+      dataPromise = origFetch("./data.json?t=" + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+        .then(function (d) { return mapData(d); })
+        .catch(function () { return STATIC_DATA; });
+    }
+    return dataPromise;
+  }
+  function mapData(d) {
+    if (!d || typeof d !== "object") return d;
+    return d;
+  }
+  function handle(ep, url, D) {
+    if (ep === "load") return jsonResponse(D);
+    return jsonResponse({ ok: false, message: "이 기능은 정적 스냅샷에서 지원되지 않아요." }, 404);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var path = url.split("?")[0];
+    var m = path.match(/(?:^|\/)api\/([A-Za-z0-9_]+)$/);
+    if (!m) return origFetch ? origFetch(input, init) : Promise.reject(new Error("offline"));
+    var ep = m[1];
+    return loadData().then(function (D) { return handle(ep, url, D); });
+  };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>음악 추천</title>
+<style>
+  :root {
+    --ground: #F1F4FA;
+    --card: #FFFFFF;
+    --fill: #E9EEF7;
+    --line: #DCE3F0;
+    --text: #0C1526;
+    --quiet: #5C6A82;
+    --faint: #8B97AC;
+    --key: #0A4FD8;
+    --on-key: #FFFFFF;
+    --red: #D93A34;
+    --hero-ink: #F2F6FF;
+    --hero-dim: #9FB2D4;
+    --gold: #F0B90B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #070C16;
+      --card: #111A2B;
+      --fill: #1A2539;
+      --line: #22314B;
+      --text: #EAF0FB;
+      --quiet: #94A4BF;
+      --faint: #6B7C97;
+      --key: #4F8CFF;
+      --on-key: #07101F;
+      --red: #FF7B72;
+      --hero-ink: #EAF1FF;
+      --hero-dim: #8FA6CC;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 12px calc(34px + env(safe-area-inset-bottom));
+  }
+  button { font: inherit; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+
+  /* hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 15px 16px 13px;
+    color: var(--hero-ink);
+    background: linear-gradient(152deg, #0A1730 0%, #14305F 58%, #0A1730 100%);
+    box-shadow: 0 10px 26px rgba(9, 32, 80, .18);
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 24px),
+      radial-gradient(120% 70% at 105% -20%, rgba(240,185,11,.20), transparent 58%);
+  }
+  .hero > * { position: relative; }
+  .hero-kicker {
+    margin: 0 0 4px;
+    font-family: 'Barlow Condensed', Pretendard, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    color: var(--hero-dim);
+  }
+  .hero-title {
+    margin: 0;
+    font-size: clamp(20px, 5.4vw, 26px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  .hero-desc {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(242,246,255,.76);
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .hero-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 4px 9px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.10);
+    font-size: 11.5px;
+    color: rgba(242,246,255,.80);
+  }
+  .hero-stat b { font-size: 15px; font-weight: 800; color: #FFFFFF; letter-spacing: -.02em; }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    margin-top: 9px;
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.30);
+    border-radius: 11px;
+    background: rgba(255,255,255,.10);
+    color: var(--hero-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .hero-btn:active { transform: scale(.97); }
+  .playall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 11px;
+    max-width: 480px;
+  }
+  .hero-play {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 56px;
+    padding: 8px 12px;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #FFE27A 0%, var(--gold) 100%);
+    color: #1B1400;
+    text-decoration: none;
+    box-shadow: 0 5px 14px rgba(0,0,0,.28);
+    transition: transform .12s ease-out;
+  }
+  .hero-play:active { transform: scale(.97); }
+  .hero-play .pl {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+  }
+  .hero-play .pl b {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .hero-play .pl span {
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #3A2C00;
+    white-space: nowrap;
+  }
+  @media (max-width: 340px) {
+    .playall { grid-template-columns: 1fr; }
+  }
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    color: var(--hero-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin: 10px 0 0;
+    min-width: 0;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    overflow: hidden;
+    padding: 0 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] { background: var(--text); color: var(--ground); border-color: var(--text); }
+
+  /* chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+    min-width: 0;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    white-space: nowrap;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--key); border-color: var(--key); color: var(--on-key); }
+  .chip .n { margin-left: 4px; font-size: 11px; font-weight: 600; opacity: .72; }
+
+  .listbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .list-summary {
+    margin: 0;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .liked-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .liked-toggle:active { transform: scale(.97); }
+  .liked-toggle[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--ground); }
+
+  .note {
+    margin: 7px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--faint);
+  }
+  .note[hidden] { display: none; }
+
+  /* compact song rows */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 8px;
+    min-width: 0;
+  }
+  @media (min-width: 720px) {
+    .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 7px; }
+  }
+  .group-head {
+    grid-column: 1 / -1;
+    margin: 4px 2px 0;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    color: var(--text);
+  }
+  .group-head[hidden] { display: none; }
+  .group-head .n { margin-left: 4px; font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 5px 6px 5px 7px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--card);
+  }
+  .row[hidden] { display: none; }
+  .badge {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .badge[data-g="발라드"] { background: #FBE7EE; color: #9B2350; }
+  .badge[data-g="인디"] { background: #E4F2EA; color: #1B6644; }
+  .badge[data-g="케이팝"] { background: #ECE7FB; color: #5531A3; }
+  .badge[data-g="댄스"] { background: #FDEFDD; color: #8E4A08; }
+  .badge[data-g="제이팝"] { background: #E3EFFB; color: #175694; }
+  .badge[data-g="팝"] { background: #ECEFF6; color: #3B4759; }
+  @media (prefers-color-scheme: dark) {
+    .badge[data-g="발라드"] { background: rgba(255,120,160,.16); color: #FFA9C0; }
+    .badge[data-g="인디"] { background: rgba(78,210,160,.16); color: #7FE0B8; }
+    .badge[data-g="케이팝"] { background: rgba(160,130,255,.18); color: #C6B3FF; }
+    .badge[data-g="댄스"] { background: rgba(255,170,80,.16); color: #FFC987; }
+    .badge[data-g="제이팝"] { background: rgba(90,170,255,.18); color: #9DCBFF; }
+    .badge[data-g="팝"] { background: rgba(170,185,210,.14); color: #C9D4E6; }
+  }
+  .mid {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .t {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .a {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .a .ar { min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+  .a .g {
+    flex: 0 0 auto;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .acts {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .12s ease-out;
+  }
+  .play:active { transform: scale(.96); }
+  .fav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .12s ease-out, color .15s ease-out;
+  }
+  .fav:active { transform: scale(.94); }
+  .fav[aria-pressed="true"] { color: var(--red); background: rgba(217,58,52,.12); }
+
+  .empty {
+    margin-top: 12px;
+    padding: 26px 14px;
+    border-radius: 16px;
+    background: var(--card);
+    text-align: center;
+    color: var(--quiet);
+    font-size: 13px;
+  }
+  .listbar-acts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .list-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #14171F;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .list-play[hidden] { display: none; }
+  .list-play:active { transform: scale(.97); }
+  .empty[hidden] { display: none; }
+
+  .foot {
+    margin: 14px 2px 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--faint);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="hero-kicker">TAEHO KIM · 유튜브 뮤직 취향 기반</p>
+    <h1 class="hero-title" id="heroTitle">오늘 날씨에 맞춘,<br>이런 노래 어때요?</h1>
+    <p class="hero-desc" id="heroDesc">오늘의 서울·안산 날씨 감성부터 달리기·드라이브까지 80곡을 골랐어요. 각 목록 상단의 ▶ 전체듣기로 지금 고른 목록을 바로 연속 재생할 수 있어요.</p>
+    <div class="hero-stats">
+      <span class="hero-stat"><b>80</b>곡</span>
+      <span class="hero-stat"><b>6</b>장르</span>
+      <span class="hero-stat">찜 <b id="likedCount">0</b>곡</span>
+    </div>
+    <div class="hero-actions">
+      <button class="hero-btn" type="button" id="todayBtn">오늘의 추천 보기</button>
+      <a class="hero-link" href="https://music.youtube.com/library">유튜브 뮤직 열기 →</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="추천 기준">
+    <button class="tab" type="button" role="tab" aria-selected="true" data-tab="taste">내 취향 믹스</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="genre">장르별</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="age">연령대별</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="weather">날씨·상황별</button>
+  </nav>
+
+  <div class="chips" id="chips" role="group" aria-label="세부 선택"></div>
+
+  <div class="listbar">
+    <p class="list-summary" id="listSummary">내 취향 믹스 · 80곡</p>
+    <div class="listbar-acts">
+      <a class="list-play" data-for="taste:all" href="https://www.youtube.com/watch_videos?video_ids=8q85sL9T7YM,ztOFvSDXQU0,_DbraInE6F8,0FI64e5JLRI,NnRjwEhFU70,64uidOIH2vY,hGWMhVbaJNg,izssDYTMXis,LrMnzL7Qw2o,8p9QekWxMis,dqT3W2gR4Rg,rCqwTGhcG3M,yTT36bnjDnA,t8P-zdkoeJA,_ZkUb7iIOqQ,e7_1cqOtVsc,9Ibf10h9U0c,9U8uA702xrE,uLUvHUzd4UA,bB8rDZPNjyI,jeqdYqsrsA0,ZO1xdXOXarc,V6TEcoNUmc8,AbZH7XWDW_k,3ymwOvzhwHs,HaEYUJ2aRHs,ghrlZIMDzbM,6ZUIwj3FgUY,phuiiNCxRMg,SZiwpL62to8,Vs64cZbeY88,UuV2BmJ1p_I,by4SYYWlhEs,m9SMT5ipbxk,TQ8WlA2GXbk,3NNhrqHZqlI,0xSiBpUdW4E,ony539T074w,CwkzK-F0Y00,IFCDLIKSArs,o1sUaVJUeB0,7wmC_xX_JJU,xTvyyoF_LZY,aC9HkZW2hZk,H9NJenpBV2I,UQ8cXH7qbVU,dvgZkm1xWPE,WKZO-CWeOVA,J7p4bzqLvCw,vxUBYHz_q1I" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="taste:now" href="https://www.youtube.com/watch_videos?video_ids=8q85sL9T7YM,ztOFvSDXQU0,_DbraInE6F8,0FI64e5JLRI,rCqwTGhcG3M,yTT36bnjDnA,bB8rDZPNjyI,tejVBQKYVYw,GTfpMxV1DAs,feMj3lNAvEo,hUGWhdQmdUI,V0h5N3Kswps,tBR6SqKL_UA,QHVBHSI0NfQ,q1goDdjwCsM" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="taste:like" href="https://www.youtube.com/watch_videos?video_ids=NnRjwEhFU70,64uidOIH2vY,hGWMhVbaJNg,izssDYTMXis,LrMnzL7Qw2o,8p9QekWxMis,t8P-zdkoeJA,_ZkUb7iIOqQ,e7_1cqOtVsc,9U8uA702xrE,uLUvHUzd4UA,jeqdYqsrsA0,ZO1xdXOXarc,V6TEcoNUmc8,AbZH7XWDW_k,3ymwOvzhwHs,TQ8WlA2GXbk,3NNhrqHZqlI,0xSiBpUdW4E,ony539T074w,IFCDLIKSArs,o1sUaVJUeB0,7wmC_xX_JJU,H9NJenpBV2I,UQ8cXH7qbVU,WKZO-CWeOVA,YkLLcIKhJ64,GRQl9k71EBg,GJvGf_ifiKw,Snyan1_jGWc,YBzJ0jmHv-4,HFoterf6KLQ,uSdlduWm4HM,FJiOVjGfJ5o,SJUWooZnfVQ,FIsCYzu_1Gc,Q-erYa8cwnc,w4nihuYVTW0,zO-iApOlZHE" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="taste:run" href="https://www.youtube.com/watch_videos?video_ids=dqT3W2gR4Rg,9Ibf10h9U0c,HaEYUJ2aRHs,ghrlZIMDzbM,6ZUIwj3FgUY,phuiiNCxRMg,SZiwpL62to8,Vs64cZbeY88,UuV2BmJ1p_I,by4SYYWlhEs,m9SMT5ipbxk,CwkzK-F0Y00,xTvyyoF_LZY,aC9HkZW2hZk,dvgZkm1xWPE,J7p4bzqLvCw,vxUBYHz_q1I,fJ9rUzIMcZQ,2Kff0U8w-aU,hh5GKVa8VtM,tkzYyEp4zB4,WdiSosDz4ss,4AgDYTuZWOw,NNCBq0JHXsU,0c7zGU2C2mM,dGZqpVCJP3k" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="genre:케이팝" href="https://www.youtube.com/watch_videos?video_ids=bB8rDZPNjyI,jeqdYqsrsA0,ZO1xdXOXarc,V6TEcoNUmc8,AbZH7XWDW_k,3ymwOvzhwHs,Q-erYa8cwnc,2Kff0U8w-aU,hh5GKVa8VtM,tkzYyEp4zB4,WdiSosDz4ss,w4nihuYVTW0" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="genre:제이팝" href="https://www.youtube.com/watch_videos?video_ids=by4SYYWlhEs,m9SMT5ipbxk,TQ8WlA2GXbk,3NNhrqHZqlI,0xSiBpUdW4E,ony539T074w,CwkzK-F0Y00,IFCDLIKSArs,o1sUaVJUeB0,7wmC_xX_JJU,dGZqpVCJP3k,zO-iApOlZHE" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="genre:팝" href="https://www.youtube.com/watch_videos?video_ids=xTvyyoF_LZY,aC9HkZW2hZk,H9NJenpBV2I,UQ8cXH7qbVU,dvgZkm1xWPE,WKZO-CWeOVA,J7p4bzqLvCw,vxUBYHz_q1I,fJ9rUzIMcZQ,YkLLcIKhJ64,GRQl9k71EBg,GJvGf_ifiKw" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="genre:인디" href="https://www.youtube.com/watch_videos?video_ids=rCqwTGhcG3M,yTT36bnjDnA,t8P-zdkoeJA,_ZkUb7iIOqQ,e7_1cqOtVsc,9Ibf10h9U0c,9U8uA702xrE,uLUvHUzd4UA,hUGWhdQmdUI,V0h5N3Kswps,tBR6SqKL_UA,QHVBHSI0NfQ,q1goDdjwCsM,SJUWooZnfVQ,FIsCYzu_1Gc" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="genre:발라드" href="https://www.youtube.com/watch_videos?video_ids=8q85sL9T7YM,ztOFvSDXQU0,_DbraInE6F8,0FI64e5JLRI,NnRjwEhFU70,64uidOIH2vY,hGWMhVbaJNg,izssDYTMXis,LrMnzL7Qw2o,8p9QekWxMis,dqT3W2gR4Rg,tejVBQKYVYw,Snyan1_jGWc,GTfpMxV1DAs,feMj3lNAvEo,YBzJ0jmHv-4,HFoterf6KLQ,uSdlduWm4HM,FJiOVjGfJ5o" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="genre:댄스" href="https://www.youtube.com/watch_videos?video_ids=HaEYUJ2aRHs,ghrlZIMDzbM,6ZUIwj3FgUY,phuiiNCxRMg,SZiwpL62to8,Vs64cZbeY88,UuV2BmJ1p_I,4AgDYTuZWOw,NNCBq0JHXsU,0c7zGU2C2mM" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="age:10대" href="https://www.youtube.com/watch_videos?video_ids=9Ibf10h9U0c,9U8uA702xrE,ZO1xdXOXarc,V6TEcoNUmc8,3ymwOvzhwHs,HaEYUJ2aRHs,ghrlZIMDzbM,6ZUIwj3FgUY,phuiiNCxRMg,SZiwpL62to8,Vs64cZbeY88,by4SYYWlhEs,m9SMT5ipbxk,CwkzK-F0Y00,xTvyyoF_LZY,aC9HkZW2hZk,WKZO-CWeOVA,vxUBYHz_q1I,tejVBQKYVYw,Q-erYa8cwnc,2Kff0U8w-aU,hh5GKVa8VtM,tkzYyEp4zB4,WdiSosDz4ss,w4nihuYVTW0,NNCBq0JHXsU,0c7zGU2C2mM,dGZqpVCJP3k" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="age:20대" href="https://www.youtube.com/watch_videos?video_ids=8q85sL9T7YM,ztOFvSDXQU0,0FI64e5JLRI,NnRjwEhFU70,64uidOIH2vY,hGWMhVbaJNg,rCqwTGhcG3M,yTT36bnjDnA,t8P-zdkoeJA,_ZkUb7iIOqQ,e7_1cqOtVsc,9Ibf10h9U0c,9U8uA702xrE,uLUvHUzd4UA,bB8rDZPNjyI,jeqdYqsrsA0,ZO1xdXOXarc,V6TEcoNUmc8,AbZH7XWDW_k,3ymwOvzhwHs,HaEYUJ2aRHs,ghrlZIMDzbM,6ZUIwj3FgUY,phuiiNCxRMg,SZiwpL62to8,Vs64cZbeY88,UuV2BmJ1p_I,by4SYYWlhEs,m9SMT5ipbxk,TQ8WlA2GXbk,3NNhrqHZqlI,0xSiBpUdW4E,ony539T074w,CwkzK-F0Y00,IFCDLIKSArs,xTvyyoF_LZY,aC9HkZW2hZk,H9NJenpBV2I,UQ8cXH7qbVU,dvgZkm1xWPE,WKZO-CWeOVA,J7p4bzqLvCw,vxUBYHz_q1I,tejVBQKYVYw,Snyan1_jGWc,GTfpMxV1DAs,feMj3lNAvEo,YBzJ0jmHv-4,FJiOVjGfJ5o,hUGWhdQmdUI" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="age:30대" href="https://www.youtube.com/watch_videos?video_ids=8q85sL9T7YM,ztOFvSDXQU0,_DbraInE6F8,0FI64e5JLRI,NnRjwEhFU70,64uidOIH2vY,hGWMhVbaJNg,izssDYTMXis,LrMnzL7Qw2o,8p9QekWxMis,dqT3W2gR4Rg,rCqwTGhcG3M,t8P-zdkoeJA,e7_1cqOtVsc,uLUvHUzd4UA,bB8rDZPNjyI,jeqdYqsrsA0,ZO1xdXOXarc,AbZH7XWDW_k,3ymwOvzhwHs,HaEYUJ2aRHs,UuV2BmJ1p_I,TQ8WlA2GXbk,3NNhrqHZqlI,0xSiBpUdW4E,ony539T074w,IFCDLIKSArs,o1sUaVJUeB0,7wmC_xX_JJU,xTvyyoF_LZY,H9NJenpBV2I,UQ8cXH7qbVU,dvgZkm1xWPE,J7p4bzqLvCw,vxUBYHz_q1I,fJ9rUzIMcZQ,YkLLcIKhJ64,GJvGf_ifiKw,tejVBQKYVYw,Snyan1_jGWc,GTfpMxV1DAs,feMj3lNAvEo,YBzJ0jmHv-4,HFoterf6KLQ,uSdlduWm4HM,FJiOVjGfJ5o,hUGWhdQmdUI,V0h5N3Kswps,tBR6SqKL_UA,QHVBHSI0NfQ" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="age:40대+" href="https://www.youtube.com/watch_videos?video_ids=_DbraInE6F8,64uidOIH2vY,izssDYTMXis,LrMnzL7Qw2o,8p9QekWxMis,dqT3W2gR4Rg,o1sUaVJUeB0,7wmC_xX_JJU,H9NJenpBV2I,UQ8cXH7qbVU,dvgZkm1xWPE,fJ9rUzIMcZQ,YkLLcIKhJ64,GRQl9k71EBg,GJvGf_ifiKw,HFoterf6KLQ,uSdlduWm4HM,FJiOVjGfJ5o,4AgDYTuZWOw" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="weather:맑은 날" href="https://www.youtube.com/watch_videos?video_ids=64uidOIH2vY,izssDYTMXis,LrMnzL7Qw2o,rCqwTGhcG3M,yTT36bnjDnA,_ZkUb7iIOqQ,e7_1cqOtVsc,9Ibf10h9U0c,9U8uA702xrE,jeqdYqsrsA0,AbZH7XWDW_k,3ymwOvzhwHs,HaEYUJ2aRHs,6ZUIwj3FgUY,Vs64cZbeY88,by4SYYWlhEs,TQ8WlA2GXbk,0xSiBpUdW4E,IFCDLIKSArs,xTvyyoF_LZY,aC9HkZW2hZk,WKZO-CWeOVA,YkLLcIKhJ64,Snyan1_jGWc,YBzJ0jmHv-4,hUGWhdQmdUI,tBR6SqKL_UA,SJUWooZnfVQ,FIsCYzu_1Gc,Q-erYa8cwnc,2Kff0U8w-aU,w4nihuYVTW0,zO-iApOlZHE" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="weather:비 오는 날" href="https://www.youtube.com/watch_videos?video_ids=8q85sL9T7YM,0FI64e5JLRI,NnRjwEhFU70,hGWMhVbaJNg,LrMnzL7Qw2o,8p9QekWxMis,rCqwTGhcG3M,t8P-zdkoeJA,uLUvHUzd4UA,bB8rDZPNjyI,ZO1xdXOXarc,V6TEcoNUmc8,3NNhrqHZqlI,ony539T074w,o1sUaVJUeB0,H9NJenpBV2I,UQ8cXH7qbVU,GRQl9k71EBg,tejVBQKYVYw,Snyan1_jGWc,GTfpMxV1DAs,HFoterf6KLQ,uSdlduWm4HM,V0h5N3Kswps,QHVBHSI0NfQ,q1goDdjwCsM" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="weather:추운 겨울날" href="https://www.youtube.com/watch_videos?video_ids=8q85sL9T7YM,ztOFvSDXQU0,_DbraInE6F8,NnRjwEhFU70,64uidOIH2vY,izssDYTMXis,8p9QekWxMis,dqT3W2gR4Rg,ZO1xdXOXarc,V6TEcoNUmc8,ony539T074w,o1sUaVJUeB0,7wmC_xX_JJU,H9NJenpBV2I,GRQl9k71EBg,GJvGf_ifiKw,GTfpMxV1DAs,feMj3lNAvEo,YBzJ0jmHv-4,HFoterf6KLQ,FJiOVjGfJ5o,V0h5N3Kswps,q1goDdjwCsM" hidden>▶ 전체듣기 ↗</a>
+      <a class="list-play" data-for="weather:드라이브·러닝" href="https://www.youtube.com/watch_videos?video_ids=dqT3W2gR4Rg,t8P-zdkoeJA,_ZkUb7iIOqQ,9Ibf10h9U0c,HaEYUJ2aRHs,ghrlZIMDzbM,6ZUIwj3FgUY,phuiiNCxRMg,SZiwpL62to8,Vs64cZbeY88,UuV2BmJ1p_I,by4SYYWlhEs,m9SMT5ipbxk,CwkzK-F0Y00,xTvyyoF_LZY,aC9HkZW2hZk,dvgZkm1xWPE,J7p4bzqLvCw,vxUBYHz_q1I,fJ9rUzIMcZQ,2Kff0U8w-aU,hh5GKVa8VtM,tkzYyEp4zB4,WdiSosDz4ss,4AgDYTuZWOw,NNCBq0JHXsU,0c7zGU2C2mM,dGZqpVCJP3k" hidden>▶ 전체듣기 ↗</a>
+      <button class="liked-toggle" type="button" id="likedToggle" aria-pressed="false">♡ 찜한 곡만</button>
+    </div>
+  </div>
+
+  <p class="note" id="tasteNote">유튜브 뮤직(TAEHO KIM)의 최근 재생(벤 · 최유리 · SOLE · Crush · 거미 · 소수빈 · 탑현)과 '좋아요 표시한 음악' · 'LIKE' · '러닝' 기준 80곡 · ▶ 재생을 누르면 유튜브 뮤직에서 바로 재생돼요.</p>
+
+  <main class="list" id="list">
+    <h2 class="group-head" data-head="now">지금 듣는 아티스트<span class="n">15곡</span></h2>
+    <h2 class="group-head" data-head="like">비슷한 감성 추천<span class="n">39곡</span></h2>
+    <h2 class="group-head" data-head="run">러닝 플레이리스트 추천<span class="n">26곡</span></h2>
+      <article class="row" data-id="ben_lonely" data-i="0" data-genre="발라드" data-ages="20대,30대" data-weather="비 오는 날,추운 겨울날" data-taste="now">
+        <span class="badge" data-g="발라드" aria-hidden="true">01</span>
+        <div class="mid">
+          <h3 class="t">혼술하고 싶은 밤</h3>
+          <p class="a"><span class="ar">벤</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=8q85sL9T7YM" aria-label="혼술하고 싶은 밤 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="ben_lonely" aria-pressed="false" aria-label="혼술하고 싶은 밤 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="ben_dream" data-i="1" data-genre="발라드" data-ages="20대,30대" data-weather="추운 겨울날" data-taste="now">
+        <span class="badge" data-g="발라드" aria-hidden="true">02</span>
+        <div class="mid">
+          <h3 class="t">꿈처럼</h3>
+          <p class="a"><span class="ar">벤</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=ztOFvSDXQU0" aria-label="꿈처럼 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="ben_dream" aria-pressed="false" aria-label="꿈처럼 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="gummy_snow" data-i="2" data-genre="발라드" data-ages="30대,40대+" data-weather="추운 겨울날" data-taste="now">
+        <span class="badge" data-g="발라드" aria-hidden="true">03</span>
+        <div class="mid">
+          <h3 class="t">눈꽃</h3>
+          <p class="a"><span class="ar">거미</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=_DbraInE6F8" aria-label="눈꽃 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="gummy_snow" aria-pressed="false" aria-label="눈꽃 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="sosubin_stay" data-i="3" data-genre="발라드" data-ages="20대,30대" data-weather="비 오는 날" data-taste="now">
+        <span class="badge" data-g="발라드" aria-hidden="true">04</span>
+        <div class="mid">
+          <h3 class="t">머물러주오</h3>
+          <p class="a"><span class="ar">소수빈</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=0FI64e5JLRI" aria-label="머물러주오 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="sosubin_stay" aria-pressed="false" aria-label="머물러주오 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="iu_night" data-i="4" data-genre="발라드" data-ages="20대,30대" data-weather="추운 겨울날,비 오는 날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">05</span>
+        <div class="mid">
+          <h3 class="t">밤편지</h3>
+          <p class="a"><span class="ar">아이유</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=NnRjwEhFU70" aria-label="밤편지 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="iu_night" aria-pressed="false" aria-label="밤편지 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="paulkim_every" data-i="5" data-genre="발라드" data-ages="20대,30대,40대+" data-weather="맑은 날,추운 겨울날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">06</span>
+        <div class="mid">
+          <h3 class="t">모든 날 모든 순간</h3>
+          <p class="a"><span class="ar">폴킴</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=64uidOIH2vY" aria-label="모든 날 모든 순간 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="paulkim_every" aria-pressed="false" aria-label="모든 날 모든 순간 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="heize_rain" data-i="6" data-genre="발라드" data-ages="20대,30대" data-weather="비 오는 날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">07</span>
+        <div class="mid">
+          <h3 class="t">비도 오고 그래서</h3>
+          <p class="a"><span class="ar">헤이즈</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=hGWMhVbaJNg" aria-label="비도 오고 그래서 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="heize_rain" aria-pressed="false" aria-label="비도 오고 그래서 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="sung_everystar" data-i="7" data-genre="발라드" data-ages="30대,40대+" data-weather="추운 겨울날,맑은 날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">08</span>
+        <div class="mid">
+          <h3 class="t">너의 모든 순간</h3>
+          <p class="a"><span class="ar">성시경</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=izssDYTMXis" aria-label="너의 모든 순간 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="sung_everystar" aria-pressed="false" aria-label="너의 모든 순간 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="leemoon_road" data-i="8" data-genre="발라드" data-ages="30대,40대+" data-weather="비 오는 날,맑은 날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">09</span>
+        <div class="mid">
+          <h3 class="t">가로수 그늘 아래서면</h3>
+          <p class="a"><span class="ar">이문세</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=LrMnzL7Qw2o" aria-label="가로수 그늘 아래서면 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="leemoon_road" aria-pressed="false" aria-label="가로수 그늘 아래서면 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="kimgwang_thirty" data-i="9" data-genre="발라드" data-ages="30대,40대+" data-weather="추운 겨울날,비 오는 날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">10</span>
+        <div class="mid">
+          <h3 class="t">서른 즈음에</h3>
+          <p class="a"><span class="ar">김광석</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=8p9QekWxMis" aria-label="서른 즈음에 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="kimgwang_thirty" aria-pressed="false" aria-label="서른 즈음에 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="limjaebum_bi" data-i="10" data-genre="발라드" data-ages="30대,40대+" data-weather="드라이브·러닝,추운 겨울날" data-taste="run">
+        <span class="badge" data-g="발라드" aria-hidden="true">11</span>
+        <div class="mid">
+          <h3 class="t">비상</h3>
+          <p class="a"><span class="ar">임재범</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=dqT3W2gR4Rg" aria-label="비상 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="limjaebum_bi" aria-pressed="false" aria-label="비상 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="choi_forest" data-i="11" data-genre="인디" data-ages="20대,30대" data-weather="맑은 날,비 오는 날" data-taste="now">
+        <span class="badge" data-g="인디" aria-hidden="true">12</span>
+        <div class="mid">
+          <h3 class="t">숲</h3>
+          <p class="a"><span class="ar">최유리</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=rCqwTGhcG3M" aria-label="숲 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="choi_forest" aria-pressed="false" aria-label="숲 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="sole_ivory" data-i="12" data-genre="인디" data-ages="20대" data-weather="맑은 날" data-taste="now">
+        <span class="badge" data-g="인디" aria-hidden="true">13</span>
+        <div class="mid">
+          <h3 class="t">ivory</h3>
+          <p class="a"><span class="ar">SOLE</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=yTT36bnjDnA" aria-label="ivory 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="sole_ivory" aria-pressed="false" aria-label="ivory 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="jannabi_for" data-i="13" data-genre="인디" data-ages="20대,30대" data-weather="비 오는 날,드라이브·러닝" data-taste="like">
+        <span class="badge" data-g="인디" aria-hidden="true">14</span>
+        <div class="mid">
+          <h3 class="t">주저하는 연인들을 위해</h3>
+          <p class="a"><span class="ar">잔나비</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=t8P-zdkoeJA" aria-label="주저하는 연인들을 위해 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="jannabi_for" aria-pressed="false" aria-label="주저하는 연인들을 위해 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="baek_square" data-i="14" data-genre="인디" data-ages="20대" data-weather="맑은 날,드라이브·러닝" data-taste="like">
+        <span class="badge" data-g="인디" aria-hidden="true">15</span>
+        <div class="mid">
+          <h3 class="t">Square (2017)</h3>
+          <p class="a"><span class="ar">백예린</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=_ZkUb7iIOqQ" aria-label="Square (2017) 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="baek_square" aria-pressed="false" aria-label="Square (2017) 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="10cm_gradient" data-i="15" data-genre="인디" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="인디" aria-hidden="true">16</span>
+        <div class="mid">
+          <h3 class="t">그라데이션</h3>
+          <p class="a"><span class="ar">10cm</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=e7_1cqOtVsc" aria-label="그라데이션 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="10cm_gradient" aria-pressed="false" aria-label="그라데이션 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="leemujin_signal" data-i="16" data-genre="인디" data-ages="10대,20대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="인디" aria-hidden="true">17</span>
+        <div class="mid">
+          <h3 class="t">신호등</h3>
+          <p class="a"><span class="ar">이무진</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=9Ibf10h9U0c" aria-label="신호등 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="leemujin_signal" aria-pressed="false" aria-label="신호등 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="bol4_universe" data-i="17" data-genre="인디" data-ages="10대,20대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="인디" aria-hidden="true">18</span>
+        <div class="mid">
+          <h3 class="t">우주를 줄게</h3>
+          <p class="a"><span class="ar">볼빨간사춘기</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=9U8uA702xrE" aria-label="우주를 줄게 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="bol4_universe" aria-pressed="false" aria-label="우주를 줄게 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="zion_flower" data-i="18" data-genre="인디" data-ages="20대,30대" data-weather="비 오는 날" data-taste="like">
+        <span class="badge" data-g="인디" aria-hidden="true">19</span>
+        <div class="mid">
+          <h3 class="t">양화대교</h3>
+          <p class="a"><span class="ar">자이언티</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=uLUvHUzd4UA" aria-label="양화대교 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="zion_flower" aria-pressed="false" aria-label="양화대교 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="crush_seesaw" data-i="19" data-genre="케이팝" data-ages="20대,30대" data-weather="비 오는 날" data-taste="now">
+        <span class="badge" data-g="케이팝" aria-hidden="true">20</span>
+        <div class="mid">
+          <h3 class="t">삐그덕 (seesaw)</h3>
+          <p class="a"><span class="ar">Crush (feat. 아이유)</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=bB8rDZPNjyI" aria-label="삐그덕 (seesaw) 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="crush_seesaw" aria-pressed="false" aria-label="삐그덕 (seesaw) 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="iu_goodday" data-i="20" data-genre="케이팝" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="케이팝" aria-hidden="true">21</span>
+        <div class="mid">
+          <h3 class="t">좋은 날</h3>
+          <p class="a"><span class="ar">아이유</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=jeqdYqsrsA0" aria-label="좋은 날 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="iu_goodday" aria-pressed="false" aria-label="좋은 날 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="bts_spring" data-i="21" data-genre="케이팝" data-ages="10대,20대,30대" data-weather="추운 겨울날,비 오는 날" data-taste="like">
+        <span class="badge" data-g="케이팝" aria-hidden="true">22</span>
+        <div class="mid">
+          <h3 class="t">봄날</h3>
+          <p class="a"><span class="ar">방탄소년단</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=ZO1xdXOXarc" aria-label="봄날 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="bts_spring" aria-pressed="false" aria-label="봄날 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="nwjns_ditto" data-i="22" data-genre="케이팝" data-ages="10대,20대" data-weather="추운 겨울날,비 오는 날" data-taste="like">
+        <span class="badge" data-g="케이팝" aria-hidden="true">23</span>
+        <div class="mid">
+          <h3 class="t">Ditto</h3>
+          <p class="a"><span class="ar">NewJeans</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=V6TEcoNUmc8" aria-label="Ditto 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="nwjns_ditto" aria-pressed="false" aria-label="Ditto 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="taeyeon_invu" data-i="23" data-genre="케이팝" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="케이팝" aria-hidden="true">24</span>
+        <div class="mid">
+          <h3 class="t">INVU</h3>
+          <p class="a"><span class="ar">태연</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=AbZH7XWDW_k" aria-label="INVU 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="taeyeon_invu" aria-pressed="false" aria-label="INVU 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="twice_feel" data-i="24" data-genre="케이팝" data-ages="10대,20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="케이팝" aria-hidden="true">25</span>
+        <div class="mid">
+          <h3 class="t">Feel Special</h3>
+          <p class="a"><span class="ar">TWICE</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=3ymwOvzhwHs" aria-label="Feel Special 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="twice_feel" aria-pressed="false" aria-label="Feel Special 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="bts_dynamite" data-i="25" data-genre="댄스" data-ages="10대,20대,30대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">26</span>
+        <div class="mid">
+          <h3 class="t">Dynamite</h3>
+          <p class="a"><span class="ar">방탄소년단</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=HaEYUJ2aRHs" aria-label="Dynamite 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="bts_dynamite" aria-pressed="false" aria-label="Dynamite 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="nwjns_hype" data-i="26" data-genre="댄스" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">27</span>
+        <div class="mid">
+          <h3 class="t">Hype Boy</h3>
+          <p class="a"><span class="ar">NewJeans</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=ghrlZIMDzbM" aria-label="Hype Boy 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="nwjns_hype" aria-pressed="false" aria-label="Hype Boy 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="ive_iam" data-i="27" data-genre="댄스" data-ages="10대,20대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">28</span>
+        <div class="mid">
+          <h3 class="t">I AM</h3>
+          <p class="a"><span class="ar">IVE</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=6ZUIwj3FgUY" aria-label="I AM 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="ive_iam" aria-pressed="false" aria-label="I AM 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="aespa_supernova" data-i="28" data-genre="댄스" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">29</span>
+        <div class="mid">
+          <h3 class="t">Supernova</h3>
+          <p class="a"><span class="ar">aespa</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=phuiiNCxRMg" aria-label="Supernova 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="aespa_supernova" aria-pressed="false" aria-label="Supernova 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="lessera_anti" data-i="29" data-genre="댄스" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">30</span>
+        <div class="mid">
+          <h3 class="t">ANTIFRAGILE</h3>
+          <p class="a"><span class="ar">LE SSERAFIM</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=SZiwpL62to8" aria-label="ANTIFRAGILE 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="lessera_anti" aria-pressed="false" aria-label="ANTIFRAGILE 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="jungkook_seven" data-i="30" data-genre="댄스" data-ages="10대,20대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">31</span>
+        <div class="mid">
+          <h3 class="t">Seven</h3>
+          <p class="a"><span class="ar">정국 (feat. Latto)</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=Vs64cZbeY88" aria-label="Seven 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="jungkook_seven" aria-pressed="false" aria-label="Seven 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="zico_any" data-i="31" data-genre="댄스" data-ages="20대,30대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">32</span>
+        <div class="mid">
+          <h3 class="t">아무노래</h3>
+          <p class="a"><span class="ar">지코</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=UuV2BmJ1p_I" aria-label="아무노래 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="zico_any" aria-pressed="false" aria-label="아무노래 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="yoasobi_yoru" data-i="32" data-genre="제이팝" data-ages="10대,20대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="제이팝" aria-hidden="true">33</span>
+        <div class="mid">
+          <h3 class="t">夜に駆ける</h3>
+          <p class="a"><span class="ar">YOASOBI</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=by4SYYWlhEs" aria-label="夜に駆ける 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="yoasobi_yoru" aria-pressed="false" aria-label="夜に駆ける 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="yoasobi_idol" data-i="33" data-genre="제이팝" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="제이팝" aria-hidden="true">34</span>
+        <div class="mid">
+          <h3 class="t">アイドル</h3>
+          <p class="a"><span class="ar">YOASOBI</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=m9SMT5ipbxk" aria-label="アイドル 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="yoasobi_idol" aria-pressed="false" aria-label="アイドル 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="higedan_pretender" data-i="34" data-genre="제이팝" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">35</span>
+        <div class="mid">
+          <h3 class="t">Pretender</h3>
+          <p class="a"><span class="ar">Official髭男dism</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=TQ8WlA2GXbk" aria-label="Pretender 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="higedan_pretender" aria-pressed="false" aria-label="Pretender 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="kenshi_lemon" data-i="35" data-genre="제이팝" data-ages="20대,30대" data-weather="비 오는 날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">36</span>
+        <div class="mid">
+          <h3 class="t">Lemon</h3>
+          <p class="a"><span class="ar">米津玄師</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=3NNhrqHZqlI" aria-label="Lemon 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="kenshi_lemon" aria-pressed="false" aria-label="Lemon 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="aimyon_marigold" data-i="36" data-genre="제이팝" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">37</span>
+        <div class="mid">
+          <h3 class="t">マリーゴールド</h3>
+          <p class="a"><span class="ar">あいみょん</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=0xSiBpUdW4E" aria-label="マリーゴールド 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="aimyon_marigold" aria-pressed="false" aria-label="マリーゴールド 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="kinggnu_hakujitsu" data-i="37" data-genre="제이팝" data-ages="20대,30대" data-weather="비 오는 날,추운 겨울날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">38</span>
+        <div class="mid">
+          <h3 class="t">白日</h3>
+          <p class="a"><span class="ar">King Gnu</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=ony539T074w" aria-label="白日 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="kinggnu_hakujitsu" aria-pressed="false" aria-label="白日 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="lisa_gurenge" data-i="38" data-genre="제이팝" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="제이팝" aria-hidden="true">39</span>
+        <div class="mid">
+          <h3 class="t">紅蓮華</h3>
+          <p class="a"><span class="ar">LiSA</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=CwkzK-F0Y00" aria-label="紅蓮華 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="lisa_gurenge" aria-pressed="false" aria-label="紅蓮華 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="fujii_kirari" data-i="39" data-genre="제이팝" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">40</span>
+        <div class="mid">
+          <h3 class="t">きらり</h3>
+          <p class="a"><span class="ar">藤井風</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=IFCDLIKSArs" aria-label="きらり 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="fujii_kirari" aria-pressed="false" aria-label="きらり 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="utada_first" data-i="40" data-genre="제이팝" data-ages="30대,40대+" data-weather="추운 겨울날,비 오는 날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">41</span>
+        <div class="mid">
+          <h3 class="t">First Love</h3>
+          <p class="a"><span class="ar">宇多田ヒカル</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=o1sUaVJUeB0" aria-label="First Love 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="utada_first" aria-pressed="false" aria-label="First Love 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="mika_yuki" data-i="41" data-genre="제이팝" data-ages="30대,40대+" data-weather="추운 겨울날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">42</span>
+        <div class="mid">
+          <h3 class="t">雪の華</h3>
+          <p class="a"><span class="ar">中島美嘉</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=7wmC_xX_JJU" aria-label="雪の華 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="mika_yuki" aria-pressed="false" aria-label="雪の華 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="ed_shape" data-i="42" data-genre="팝" data-ages="10대,20대,30대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="팝" aria-hidden="true">43</span>
+        <div class="mid">
+          <h3 class="t">Shape of You</h3>
+          <p class="a"><span class="ar">Ed Sheeran</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=xTvyyoF_LZY" aria-label="Shape of You 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="ed_shape" aria-pressed="false" aria-label="Shape of You 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="taylor_cruel" data-i="43" data-genre="팝" data-ages="10대,20대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="팝" aria-hidden="true">44</span>
+        <div class="mid">
+          <h3 class="t">Cruel Summer</h3>
+          <p class="a"><span class="ar">Taylor Swift</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=aC9HkZW2hZk" aria-label="Cruel Summer 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="taylor_cruel" aria-pressed="false" aria-label="Cruel Summer 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="adele_easy" data-i="44" data-genre="팝" data-ages="20대,30대,40대+" data-weather="비 오는 날,추운 겨울날" data-taste="like">
+        <span class="badge" data-g="팝" aria-hidden="true">45</span>
+        <div class="mid">
+          <h3 class="t">Easy On Me</h3>
+          <p class="a"><span class="ar">Adele</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=H9NJenpBV2I" aria-label="Easy On Me 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="adele_easy" aria-pressed="false" aria-label="Easy On Me 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="adele_someone" data-i="45" data-genre="팝" data-ages="20대,30대,40대+" data-weather="비 오는 날" data-taste="like">
+        <span class="badge" data-g="팝" aria-hidden="true">46</span>
+        <div class="mid">
+          <h3 class="t">Someone Like You</h3>
+          <p class="a"><span class="ar">Adele</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=UQ8cXH7qbVU" aria-label="Someone Like You 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="adele_someone" aria-pressed="false" aria-label="Someone Like You 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="coldplay_viva" data-i="46" data-genre="팝" data-ages="20대,30대,40대+" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="팝" aria-hidden="true">47</span>
+        <div class="mid">
+          <h3 class="t">Viva La Vida</h3>
+          <p class="a"><span class="ar">Coldplay</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=dvgZkm1xWPE" aria-label="Viva La Vida 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="coldplay_viva" aria-pressed="false" aria-label="Viva La Vida 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="billie_birds" data-i="47" data-genre="팝" data-ages="10대,20대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="팝" aria-hidden="true">48</span>
+        <div class="mid">
+          <h3 class="t">BIRDS OF A FEATHER</h3>
+          <p class="a"><span class="ar">Billie Eilish</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=WKZO-CWeOVA" aria-label="BIRDS OF A FEATHER 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="billie_birds" aria-pressed="false" aria-label="BIRDS OF A FEATHER 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="weeknd_blinding" data-i="48" data-genre="팝" data-ages="20대,30대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="팝" aria-hidden="true">49</span>
+        <div class="mid">
+          <h3 class="t">Blinding Lights</h3>
+          <p class="a"><span class="ar">The Weeknd</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=J7p4bzqLvCw" aria-label="Blinding Lights 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="weeknd_blinding" aria-pressed="false" aria-label="Blinding Lights 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="charlie_attention" data-i="49" data-genre="팝" data-ages="10대,20대,30대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="팝" aria-hidden="true">50</span>
+        <div class="mid">
+          <h3 class="t">Attention</h3>
+          <p class="a"><span class="ar">Charlie Puth</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=vxUBYHz_q1I" aria-label="Attention 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="charlie_attention" aria-pressed="false" aria-label="Attention 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="queen_bohemian" data-i="50" data-genre="팝" data-ages="30대,40대+" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="팝" aria-hidden="true">51</span>
+        <div class="mid">
+          <h3 class="t">Bohemian Rhapsody</h3>
+          <p class="a"><span class="ar">Queen</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=fJ9rUzIMcZQ" aria-label="Bohemian Rhapsody 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="queen_bohemian" aria-pressed="false" aria-label="Bohemian Rhapsody 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="abba_dancing" data-i="51" data-genre="팝" data-ages="30대,40대+" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="팝" aria-hidden="true">52</span>
+        <div class="mid">
+          <h3 class="t">Dancing Queen</h3>
+          <p class="a"><span class="ar">ABBA</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=YkLLcIKhJ64" aria-label="Dancing Queen 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="abba_dancing" aria-pressed="false" aria-label="Dancing Queen 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="airsupply_all" data-i="52" data-genre="팝" data-ages="40대+" data-weather="비 오는 날,추운 겨울날" data-taste="like">
+        <span class="badge" data-g="팝" aria-hidden="true">53</span>
+        <div class="mid">
+          <h3 class="t">All Out of Love</h3>
+          <p class="a"><span class="ar">Air Supply</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=GRQl9k71EBg" aria-label="All Out of Love 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="airsupply_all" aria-pressed="false" aria-label="All Out of Love 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="wham_last" data-i="53" data-genre="팝" data-ages="30대,40대+" data-weather="추운 겨울날" data-taste="like">
+        <span class="badge" data-g="팝" aria-hidden="true">54</span>
+        <div class="mid">
+          <h3 class="t">Last Christmas</h3>
+          <p class="a"><span class="ar">Wham!</span><span class="g">팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=GJvGf_ifiKw" aria-label="Last Christmas 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="wham_last" aria-pressed="false" aria-label="Last Christmas 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="top_hyun" data-i="54" data-genre="발라드" data-ages="10대,20대,30대" data-weather="비 오는 날" data-taste="now">
+        <span class="badge" data-g="발라드" aria-hidden="true">55</span>
+        <div class="mid">
+          <h3 class="t">사랑한다고 말해줘</h3>
+          <p class="a"><span class="ar">탑현</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=tejVBQKYVYw" aria-label="사랑한다고 말해줘 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="top_hyun" aria-pressed="false" aria-label="사랑한다고 말해줘 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="hanroro_love" data-i="55" data-genre="발라드" data-ages="20대,30대" data-weather="비 오는 날,맑은 날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">56</span>
+        <div class="mid">
+          <h3 class="t">사랑하게 될 거야</h3>
+          <p class="a"><span class="ar">한로로</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=Snyan1_jGWc" aria-label="사랑하게 될 거야 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="hanroro_love" aria-pressed="false" aria-label="사랑하게 될 거야 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="ben_yeolae" data-i="56" data-genre="발라드" data-ages="20대,30대" data-weather="추운 겨울날,비 오는 날" data-taste="now">
+        <span class="badge" data-g="발라드" aria-hidden="true">57</span>
+        <div class="mid">
+          <h3 class="t">열애중</h3>
+          <p class="a"><span class="ar">벤</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=GTfpMxV1DAs" aria-label="열애중 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="ben_yeolae" aria-pressed="false" aria-label="열애중 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="ben_180" data-i="57" data-genre="발라드" data-ages="20대,30대" data-weather="추운 겨울날" data-taste="now">
+        <span class="badge" data-g="발라드" aria-hidden="true">58</span>
+        <div class="mid">
+          <h3 class="t">180도</h3>
+          <p class="a"><span class="ar">벤</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=feMj3lNAvEo" aria-label="180도 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="ben_180" aria-pressed="false" aria-label="180도 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="paulkim_meet" data-i="58" data-genre="발라드" data-ages="20대,30대" data-weather="맑은 날,추운 겨울날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">59</span>
+        <div class="mid">
+          <h3 class="t">너를 만나</h3>
+          <p class="a"><span class="ar">폴킴</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=YBzJ0jmHv-4" aria-label="너를 만나 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="paulkim_meet" aria-pressed="false" aria-label="너를 만나 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="leeseungchul_none" data-i="59" data-genre="발라드" data-ages="30대,40대+" data-weather="비 오는 날,추운 겨울날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">60</span>
+        <div class="mid">
+          <h3 class="t">그런 사람 또 없습니다</h3>
+          <p class="a"><span class="ar">이승철</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=HFoterf6KLQ" aria-label="그런 사람 또 없습니다 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="leeseungchul_none" aria-pressed="false" aria-label="그런 사람 또 없습니다 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="baekjiyoung_bullet" data-i="60" data-genre="발라드" data-ages="30대,40대+" data-weather="비 오는 날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">61</span>
+        <div class="mid">
+          <h3 class="t">총 맞은 것처럼</h3>
+          <p class="a"><span class="ar">백지영</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=uSdlduWm4HM" aria-label="총 맞은 것처럼 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="baekjiyoung_bullet" aria-pressed="false" aria-label="총 맞은 것처럼 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="parkhyoshin_wild" data-i="61" data-genre="발라드" data-ages="20대,30대,40대+" data-weather="추운 겨울날" data-taste="like">
+        <span class="badge" data-g="발라드" aria-hidden="true">62</span>
+        <div class="mid">
+          <h3 class="t">야생화</h3>
+          <p class="a"><span class="ar">박효신</span><span class="g">발라드</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=FJiOVjGfJ5o" aria-label="야생화 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="parkhyoshin_wild" aria-pressed="false" aria-label="야생화 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="sole_myself" data-i="62" data-genre="인디" data-ages="20대,30대" data-weather="맑은 날" data-taste="now">
+        <span class="badge" data-g="인디" aria-hidden="true">63</span>
+        <div class="mid">
+          <h3 class="t">MYSELF (feat. 죠지)</h3>
+          <p class="a"><span class="ar">SOLE</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=hUGWhdQmdUI" aria-label="MYSELF (feat. 죠지) 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="sole_myself" aria-pressed="false" aria-label="MYSELF (feat. 죠지) 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="choi_nightsea" data-i="63" data-genre="인디" data-ages="20대,30대" data-weather="비 오는 날,추운 겨울날" data-taste="now">
+        <span class="badge" data-g="인디" aria-hidden="true">64</span>
+        <div class="mid">
+          <h3 class="t">밤, 바다</h3>
+          <p class="a"><span class="ar">최유리</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=V0h5N3Kswps" aria-label="밤, 바다 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="choi_nightsea" aria-pressed="false" aria-label="밤, 바다 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="sosubin_ok" data-i="64" data-genre="인디" data-ages="20대,30대" data-weather="맑은 날" data-taste="now">
+        <span class="badge" data-g="인디" aria-hidden="true">65</span>
+        <div class="mid">
+          <h3 class="t">잘 되길 바랄게</h3>
+          <p class="a"><span class="ar">소수빈</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=tBR6SqKL_UA" aria-label="잘 되길 바랄게 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="sosubin_ok" aria-pressed="false" aria-label="잘 되길 바랄게 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="choi_love" data-i="65" data-genre="인디" data-ages="20대,30대" data-weather="비 오는 날" data-taste="now">
+        <span class="badge" data-g="인디" aria-hidden="true">66</span>
+        <div class="mid">
+          <h3 class="t">사랑</h3>
+          <p class="a"><span class="ar">최유리</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=QHVBHSI0NfQ" aria-label="사랑 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="choi_love" aria-pressed="false" aria-label="사랑 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="sole_gone" data-i="66" data-genre="인디" data-ages="20대,30대" data-weather="비 오는 날,추운 겨울날" data-taste="now">
+        <span class="badge" data-g="인디" aria-hidden="true">67</span>
+        <div class="mid">
+          <h3 class="t">미련한 사랑</h3>
+          <p class="a"><span class="ar">SOLE</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=q1goDdjwCsM" aria-label="미련한 사랑 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="sole_gone" aria-pressed="false" aria-label="미련한 사랑 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="jannabi_dreams" data-i="67" data-genre="인디" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="인디" aria-hidden="true">68</span>
+        <div class="mid">
+          <h3 class="t">꿈과 책과 힘과 벽</h3>
+          <p class="a"><span class="ar">잔나비</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=SJUWooZnfVQ" aria-label="꿈과 책과 힘과 벽 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="jannabi_dreams" aria-pressed="false" aria-label="꿈과 책과 힘과 벽 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="baek_ambient" data-i="68" data-genre="인디" data-ages="20대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="인디" aria-hidden="true">69</span>
+        <div class="mid">
+          <h3 class="t">야간비행</h3>
+          <p class="a"><span class="ar">백예린</span><span class="g">인디</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=FIsCYzu_1Gc" aria-label="야간비행 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="baek_ambient" aria-pressed="false" aria-label="야간비행 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="bts_bwl" data-i="69" data-genre="케이팝" data-ages="10대,20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="케이팝" aria-hidden="true">70</span>
+        <div class="mid">
+          <h3 class="t">작은 것들을 위한 시 (Boy With Luv)</h3>
+          <p class="a"><span class="ar">방탄소년단</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=Q-erYa8cwnc" aria-label="작은 것들을 위한 시 (Boy With Luv) 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="bts_bwl" aria-pressed="false" aria-label="작은 것들을 위한 시 (Boy With Luv) 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="nwjns_omg" data-i="70" data-genre="케이팝" data-ages="10대,20대" data-weather="맑은 날,드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="케이팝" aria-hidden="true">71</span>
+        <div class="mid">
+          <h3 class="t">OMG</h3>
+          <p class="a"><span class="ar">NewJeans</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=2Kff0U8w-aU" aria-label="OMG 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="nwjns_omg" aria-pressed="false" aria-label="OMG 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="ive_lovedive" data-i="71" data-genre="케이팝" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="케이팝" aria-hidden="true">72</span>
+        <div class="mid">
+          <h3 class="t">LOVE DIVE</h3>
+          <p class="a"><span class="ar">IVE</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=hh5GKVa8VtM" aria-label="LOVE DIVE 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="ive_lovedive" aria-pressed="false" aria-label="LOVE DIVE 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="aespa_nextlevel" data-i="72" data-genre="케이팝" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="케이팝" aria-hidden="true">73</span>
+        <div class="mid">
+          <h3 class="t">Next Level</h3>
+          <p class="a"><span class="ar">aespa</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=tkzYyEp4zB4" aria-label="Next Level 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="aespa_nextlevel" aria-pressed="false" aria-label="Next Level 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="lessera_unforgiven" data-i="73" data-genre="케이팝" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="케이팝" aria-hidden="true">74</span>
+        <div class="mid">
+          <h3 class="t">UNFORGIVEN</h3>
+          <p class="a"><span class="ar">LE SSERAFIM</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=WdiSosDz4ss" aria-label="UNFORGIVEN 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="lessera_unforgiven" aria-pressed="false" aria-label="UNFORGIVEN 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="twice_whatislove" data-i="74" data-genre="케이팝" data-ages="10대,20대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="케이팝" aria-hidden="true">75</span>
+        <div class="mid">
+          <h3 class="t">What Is Love?</h3>
+          <p class="a"><span class="ar">TWICE</span><span class="g">케이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=w4nihuYVTW0" aria-label="What Is Love? 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="twice_whatislove" aria-pressed="false" aria-label="What Is Love? 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="psy_gangnam" data-i="75" data-genre="댄스" data-ages="20대,30대,40대+" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">76</span>
+        <div class="mid">
+          <h3 class="t">강남스타일</h3>
+          <p class="a"><span class="ar">싸이</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=4AgDYTuZWOw" aria-label="강남스타일 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="psy_gangnam" aria-pressed="false" aria-label="강남스타일 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="bts_butter" data-i="76" data-genre="댄스" data-ages="10대,20대,30대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">77</span>
+        <div class="mid">
+          <h3 class="t">Butter</h3>
+          <p class="a"><span class="ar">방탄소년단</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=NNCBq0JHXsU" aria-label="Butter 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="bts_butter" aria-pressed="false" aria-label="Butter 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="nwjns_supershy" data-i="77" data-genre="댄스" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="댄스" aria-hidden="true">78</span>
+        <div class="mid">
+          <h3 class="t">Super Shy</h3>
+          <p class="a"><span class="ar">NewJeans</span><span class="g">댄스</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=0c7zGU2C2mM" aria-label="Super Shy 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="nwjns_supershy" aria-pressed="false" aria-label="Super Shy 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="yoasobi_gunjo" data-i="78" data-genre="제이팝" data-ages="10대,20대" data-weather="드라이브·러닝" data-taste="run">
+        <span class="badge" data-g="제이팝" aria-hidden="true">79</span>
+        <div class="mid">
+          <h3 class="t">群青</h3>
+          <p class="a"><span class="ar">YOASOBI</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=dGZqpVCJP3k" aria-label="群青 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="yoasobi_gunjo" aria-pressed="false" aria-label="群青 찜하기">♡</button>
+        </div>
+      </article>
+      <article class="row" data-id="kenshi_chikyugi" data-i="79" data-genre="제이팝" data-ages="20대,30대" data-weather="맑은 날" data-taste="like">
+        <span class="badge" data-g="제이팝" aria-hidden="true">80</span>
+        <div class="mid">
+          <h3 class="t">地球儀</h3>
+          <p class="a"><span class="ar">米津玄師</span><span class="g">제이팝</span></p>
+        </div>
+        <div class="acts">
+          <a class="play" href="https://music.youtube.com/watch?v=zO-iApOlZHE" aria-label="地球儀 유튜브 뮤직에서 바로 재생">▶ 재생 ↗</a>
+          <button class="fav" type="button" data-fav="kenshi_chikyugi" aria-pressed="false" aria-label="地球儀 찜하기">♡</button>
+        </div>
+      </article>
+  </main>
+
+  <div class="empty" id="empty" hidden>아직 찜한 곡이 없어요. 곡 오른쪽의 ♡를 눌러 담아 보세요.</div>
+
+  <footer class="foot">
+    <p>각 곡의 ▶ 재생 ↗ 버튼은 유튜브 뮤직의 그 곡 재생 주소(music.youtube.com/watch?v=…)로 바로 연결돼요. 위쪽 ▶ 전체듣기 1·2부는 유튜브 연속 재생 주소(www.youtube.com/watch_videos?video_ids=…)로 연결돼 재생목록이 끊김 없이 이어져요(한 주소에 최대 50곡 · 18개 목록별 전체듣기). 취향은 유튜브 뮤직(TAEHO KIM)의 최근 재생과 '좋아요 표시한 음악' · 'LIKE' · '러닝' 목록에서 확인한 내용을 바탕으로 했어요.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var list = document.getElementById('list');
+  var rows = Array.prototype.slice.call(list.querySelectorAll('.row'));
+  var heads = Array.prototype.slice.call(list.querySelectorAll('.group-head'));
+  var chipsEl = document.getElementById('chips');
+  var summaryEl = document.getElementById('listSummary');
+  var likedToggle = document.getElementById('likedToggle');
+  var likedCountEl = document.getElementById('likedCount');
+  var tasteNote = document.getElementById('tasteNote');
+  var emptyEl = document.getElementById('empty');
+  var todayBtn = document.getElementById('todayBtn');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+  var GENRES = ['케이팝', '제이팝', '팝', '인디', '발라드', '댄스'];
+  var AGES = ['10대', '20대', '30대', '40대+'];
+  var WEATHERS = ['맑은 날', '비 오는 날', '추운 겨울날', '드라이브·러닝'];
+  var TASTES = [
+    ['all', '전체'],
+    ['now', '지금 듣는 아티스트'],
+    ['like', '비슷한 감성 추천'],
+    ['run', '러닝 플레이리스트']
+  ];
+
+  function defaults(tab) {
+    if (tab === 'taste') return 'all';
+    if (tab === 'genre') return '케이팝';
+    if (tab === 'age') return '30대';
+    return '추운 겨울날';
+  }
+
+  function loadState() {
+    var base = { tab: 'taste', sub: 'all', likedOnly: false };
+    try {
+      var raw = sessionStorage.getItem('music_view');
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && ['taste', 'genre', 'age', 'weather'].indexOf(s.tab) >= 0) {
+          base.tab = s.tab;
+          base.sub = typeof s.sub === 'string' && s.sub ? s.sub : defaults(s.tab);
+          base.likedOnly = !!s.likedOnly;
+        }
+      }
+    } catch (e) {}
+    return base;
+  }
+
+  function saveState() {
+    try { sessionStorage.setItem('music_view', JSON.stringify(state)); } catch (e) {}
+  }
+
+  function favKey(id) { return 'music_fav_' + id; }
+
+  var favs = {};
+  rows.forEach(function (c) {
+    var id = c.getAttribute('data-id');
+    try { if (localStorage.getItem(favKey(id))) favs[id] = true; } catch (e) {}
+  });
+
+  var state = loadState();
+
+  function cardCount(tab, sub) {
+    var n = 0;
+    rows.forEach(function (c) {
+      if (tab === 'taste') {
+        var t = c.getAttribute('data-taste');
+        if (!t) return;
+        if (sub === 'all' || t === sub) n++;
+      } else if (tab === 'genre') {
+        if (c.getAttribute('data-genre') === sub) n++;
+      } else if (tab === 'age') {
+        if (c.getAttribute('data-ages').split(',').indexOf(sub) >= 0) n++;
+      } else if (tab === 'weather') {
+        if (c.getAttribute('data-weather').split(',').indexOf(sub) >= 0) n++;
+      }
+    });
+    return n;
+  }
+
+  function matches(c) {
+    if (state.likedOnly) return !!favs[c.getAttribute('data-id')];
+    if (state.tab === 'taste') {
+      var t = c.getAttribute('data-taste');
+      if (!t) return false;
+      return state.sub === 'all' || t === state.sub;
+    }
+    if (state.tab === 'genre') return c.getAttribute('data-genre') === state.sub;
+    if (state.tab === 'age') return c.getAttribute('data-ages').split(',').indexOf(state.sub) >= 0;
+    return c.getAttribute('data-weather').split(',').indexOf(state.sub) >= 0;
+  }
+
+  function renderChips() {
+    var options;
+    if (state.tab === 'taste') {
+      options = TASTES.map(function (o) { return [o[0], o[1], cardCount('taste', o[0])]; });
+    } else if (state.tab === 'genre') {
+      options = GENRES.map(function (g) { return [g, g, cardCount('genre', g)]; });
+    } else if (state.tab === 'age') {
+      options = AGES.map(function (a) { return [a, a, cardCount('age', a)]; });
+    } else {
+      options = WEATHERS.map(function (w) { return [w, w, cardCount('weather', w)]; });
+    }
+    chipsEl.textContent = '';
+    options.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('data-sub', o[0]);
+      b.setAttribute('aria-pressed', String(state.sub === o[0] && !state.likedOnly));
+      b.appendChild(document.createTextNode(o[1]));
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = String(o[2]);
+      b.appendChild(n);
+      b.addEventListener('click', function () {
+        state.likedOnly = false;
+        state.sub = o[0];
+        saveState();
+        renderChips();
+        apply();
+      });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function sortKey(el) {
+    if (el.classList.contains('group-head')) {
+      if (!state.likedOnly && state.tab === 'taste') {
+        var h = el.getAttribute('data-head');
+        return (h === 'now' ? 0 : h === 'like' ? 1 : 2) * 1000;
+      }
+      return -1;
+    }
+    if (!state.likedOnly && state.tab === 'taste') {
+      var t = el.getAttribute('data-taste');
+      var g = t === 'now' ? 0 : t === 'like' ? 1 : t === 'run' ? 2 : 9;
+      return g * 1000 + 1 + Number(el.getAttribute('data-i'));
+    }
+    return Number(el.getAttribute('data-i')) + 1;
+  }
+
+  var summaryLabels = {
+    taste: '내 취향 믹스',
+    genre: '장르별',
+    age: '연령대별',
+    weather: '날씨·상황별'
+  };
+
+  function subLabel() {
+    if (state.tab === 'taste') {
+      for (var i = 0; i < TASTES.length; i++) if (TASTES[i][0] === state.sub) return TASTES[i][1];
+    }
+    return state.sub;
+  }
+
+  function apply() {
+    var visible = 0;
+    var all = heads.concat(rows);
+    all.sort(function (a, b) { return sortKey(a) - sortKey(b); });
+    all.forEach(function (el) {
+      if (el.classList.contains('group-head')) {
+        var showHead = !state.likedOnly && state.tab === 'taste' && state.sub === 'all';
+        el.hidden = !showHead;
+        list.appendChild(el);
+        return;
+      }
+      var ok = matches(el);
+      el.hidden = !ok;
+      if (ok) visible++;
+      list.appendChild(el);
+    });
+    tabs.forEach(function (t) {
+      var on = !state.likedOnly && t.getAttribute('data-tab') === state.tab;
+      t.setAttribute('aria-selected', String(on));
+    });
+    var chipEls = Array.prototype.slice.call(chipsEl.querySelectorAll('.chip'));
+    chipEls.forEach(function (ch) {
+      ch.setAttribute('aria-pressed', String(!state.likedOnly && ch.getAttribute('data-sub') === state.sub));
+    });
+    likedToggle.setAttribute('aria-pressed', String(state.likedOnly));
+    var listPlays = Array.prototype.slice.call(document.querySelectorAll('.list-play'));
+    var curKey = state.tab + ':' + state.sub;
+    listPlays.forEach(function (lp) {
+      lp.hidden = state.likedOnly || lp.getAttribute('data-for') !== curKey;
+    });
+    tasteNote.hidden = !(state.tab === 'taste' && !state.likedOnly);
+    emptyEl.hidden = visible !== 0;
+    if (state.likedOnly) {
+      summaryEl.textContent = '찜한 곡만 · ' + visible + '곡';
+    } else if (state.tab === 'taste' && state.sub === 'all') {
+      summaryEl.textContent = '내 취향 믹스 · ' + visible + '곡';
+    } else {
+      summaryEl.textContent = subLabel() + ' · ' + visible + '곡';
+    }
+  }
+
+  function updateLikedCount() {
+    likedCountEl.textContent = String(Object.keys(favs).length);
+  }
+
+  function paintFavButton(btn) {
+    var id = btn.getAttribute('data-fav');
+    var on = !!favs[id];
+    btn.setAttribute('aria-pressed', String(on));
+    var title = btn.closest('.row').querySelector('.t').textContent;
+    btn.setAttribute('aria-label', on ? title + ' 찜 해제' : title + ' 찜하기');
+    btn.textContent = on ? '♥' : '♡';
+  }
+
+  rows.forEach(function (c) {
+    var btn = c.querySelector('.fav');
+    paintFavButton(btn);
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-fav');
+      if (favs[id]) {
+        delete favs[id];
+        try { localStorage.removeItem(favKey(id)); } catch (e) {}
+      } else {
+        favs[id] = true;
+        try { localStorage.setItem(favKey(id), '1'); } catch (e) {}
+      }
+      paintFavButton(btn);
+      updateLikedCount();
+      if (state.likedOnly) apply();
+    });
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var tab = t.getAttribute('data-tab');
+      state.tab = tab;
+      state.sub = defaults(tab);
+      state.likedOnly = false;
+      saveState();
+      renderChips();
+      apply();
+    });
+  });
+
+  likedToggle.addEventListener('click', function () {
+    state.likedOnly = !state.likedOnly;
+    saveState();
+    apply();
+  });
+
+  var todayWeatherSub = '추운 겨울날';
+
+  function applyInitialData(d) {
+    if (!d || typeof d !== 'object') return;
+    var ht = document.getElementById('heroTitle');
+    var hd = document.getElementById('heroDesc');
+    if (ht && d.hero_title) ht.innerHTML = d.hero_title;
+    if (hd && d.hero_desc) hd.textContent = d.hero_desc;
+    if (d.weather_category && WEATHERS.indexOf(d.weather_category) >= 0) {
+      todayWeatherSub = d.weather_category;
+    }
+  }
+
+  if (window.initialData) {
+    applyInitialData(window.initialData);
+  } else {
+    var now = new Date();
+    var wd = ['일','월','화','수','목','금','토'][now.getDay()];
+    var hd = document.getElementById('heroDesc');
+    if (hd) {
+      hd.textContent = '오늘(' + (now.getMonth() + 1) + '/' + now.getDate() + '(' + wd + ')) 서울·안산 날씨 감성부터 달리기·드라이브까지 80곡을 골랐어요. 각 목록 상단의 ▶ 전체듣기로 지금 고른 목록을 바로 연속 재생할 수 있어요.';
+    }
+  }
+
+  todayBtn.addEventListener('click', function () {
+    state.tab = 'weather';
+    state.sub = todayWeatherSub;
+    state.likedOnly = false;
+    saveState();
+    renderChips();
+    apply();
+    var el = document.querySelector('.tabs');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      fetch('api/load').then(function (r) { return r.ok ? r.json() : null; }).then(applyInitialData).catch(function () {});
+    }
+  });
+
+  updateLikedCount();
+  renderChips();
+  apply();
+})();
+</script>
+</body>
+</html>

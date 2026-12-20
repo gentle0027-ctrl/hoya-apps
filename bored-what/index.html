@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<script>
+/* [Cloudflare Pages 정적 스냅샷용 fetch 심(shim)]
+   원본 미니앱의 백엔드(app.py) 응답을 data.json 스냅샷으로 대체합니다. */
+(function () {
+  var APP = "bored-what";
+  var STATIC_DATA = {"items":[{"cat":"영화","desc":"일별 박스오피스 1위(누적 147만명+). 연말 극장가 압도적 1위 블록버스터.","end_date":"2027-02-28","env":"실내","free":false,"id":"mv-avengers","period":"2026.12.16 개봉 · 상영중","place":"전국 멀티플렉스 (CGV·메가박스·롯데시네마)","price":"유료 (약 15,000원)","region":"전국","title":"어벤져스: 둠스데이","url":"https://www.cinepick.kr/box-office/daily","weekend":true},{"cat":"영화","desc":"박스오피스 2위. 거대한 사막 서사시의 완결편, IMAX 관람 추천작.","end_date":"2027-02-20","env":"실내","free":false,"id":"mv-dune3","period":"2026.12.16 개봉 · 상영중","place":"전국 IMAX·돌비 시네마 및 일반관","price":"유료 (약 15,000원)","region":"전국","title":"듄: 파트 3","url":"https://www.cinepick.kr/box-office/daily","weekend":true},{"cat":"영화","desc":"박스오피스 3위. 가볍게 웃으며 보기 좋은 유쾌한 겨울 애니메이션.","end_date":"2027-01-15","env":"실내","free":false,"id":"mv-shinchan","period":"2026.12.03 개봉 · 상영중","place":"전국 멀티플렉스","price":"유료 (약 14,000원)","region":"전국","title":"극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스","url":"https://www.cinepick.kr/box-office/daily","weekend":true},{"cat":"영화","desc":"겨울 감성 짙은 화제작, 연말이 끝나기 전 보기 좋은 작품.","end_date":"2026-12-31","env":"실내","free":false,"id":"mv-snow","period":"2026.11.18 개봉 · 누적 136만","place":"전국 멀티플렉스","price":"유료 (약 14,000원)","region":"전국","title":"폭설","url":"https://www.cinepick.kr/box-office/daily","weekend":true},{"cat":"축제","desc":"대형 크리스마스트리와 조명 꽃밭, 오로라·반딧불이 산책길과 회전목마(~12.27)를 무료로 즐겨요.","end_date":"2026-12-31","env":"야외","free":true,"id":"as-light","period":"2026.12 ~ 2026.12.31","place":"안산 호수공원 · 안산문화광장 일대","price":"무료","region":"안산","title":"2026 안산 겨울 빛의 나라","url":"https://www.kyeonggi.com/article/20261217580533","weekend":true},{"cat":"전시","desc":"안산 화랑유원지 안에서 따뜻하게 즐기는 현대미술 특별전.","end_date":"2027-02-14","env":"실내","free":true,"id":"as-art","period":"진행중 ~ 2027.02.14","place":"경기도미술관 (안산시 단원구)","price":"무료/관람안내","region":"안산","title":"경기도미술관 개관 20주년 특별전 \u003c사랑노동아시아하기>","url":"https://www.kyeonggi.com/article/20261217580533","weekend":true},{"cat":"지역스팟","desc":"안산에서 차로 30분, 썰물 때 바닷길이 열리는 풍력발전기 일몰 명소.","end_date":"2099-12-31","env":"야외","free":true,"id":"as-daebu","period":"상시 (물때 확인)","place":"안산시 단원구 대부황금로 (탄도항)","price":"무료","region":"안산","title":"대부도 탄도항 일몰 · 누에섬 등대","url":"https://map.naver.com/p/search/탄도항","weekend":true},{"cat":"공연","desc":"낮에는 야외 전통놀이 무료 체험, 오후 4시에는 따뜻한 연말 재즈 콘서트!","end_date":"2026-12-19","env":"실내","free":true,"id":"gg-suwon-k","period":"2026.12.19 (오늘 오후 4시)","place":"수원 정조테마공연장","price":"무료","region":"경기·수원","title":"2026 정조 K 스테이지 & 재즈 콘서트 '크리스마스 멜로디'","url":"https://www.kyeonggi.com/article/20261217580533","weekend":true},{"cat":"뮤지컬","desc":"일요일 오후 무료로 즐기는 감성 뮤지컬 무대.","end_date":"2026-12-20","env":"실내","free":true,"id":"gg-musical-free","period":"2026.12.20 (일) 오후 5시","place":"수원 빛누리아트홀","price":"무료 (사전예매)","region":"경기·수원","title":"경기 대학생 뮤지컬 페스티벌 \u003c내 마음의 풍금>","url":"https://www.kyeonggi.com/article/20261217580533","weekend":true},{"cat":"전시","desc":"상파울루 피나코테카 미술관 공동기획 미디어아트 전시. 무료 관람.","end_date":"2027-03-28","env":"실내","free":true,"id":"gg-njp","period":"진행중 ~ 2027.03.28","place":"용인 백남준아트센터","price":"무료","region":"경기·수원","title":"백남준아트센터 \u003c하늘의 잔물결을 따라>","url":"https://www.kyeonggi.com/article/20261217580533","weekend":true},{"cat":"공연","desc":"피아노 트리오와 성악 중창단이 들려주는 무료 연말 클래식 콘서트.","end_date":"2026-12-20","env":"실내","free":true,"id":"gg-seongnam","period":"2026.12.19 ~ 12.20","place":"성남물빛정원 뮤직홀","price":"무료","region":"경기·수원","title":"성남물빛정원 뮤직홀 연말 음악회 '아듀, 2026'","url":"https://www.kyeonggi.com/article/20261217580533","weekend":true},{"cat":"뮤지컬","desc":"화려한 재즈 넘버와 압도적 퍼포먼스, 12월 개막 화제의 대극장 뮤지컬.","end_date":"2027-03-14","env":"실내","free":false,"id":"sl-chicago","period":"2026.12.05 ~ 2027.03.14","place":"LG아트센터 서울 (강서구 마곡)","price":"유료 (70,000원~)","region":"서울","title":"뮤지컬 \u003c시카고>","url":"https://tickets.interpark.com/contents/ranking?genre=MUSICAL","weekend":true},{"cat":"뮤지컬","desc":"여섯 왕비가 팝 콘서트처럼 노래하는 80분 노인터미션 에너지 폭발 뮤지컬.","end_date":"2027-03-01","env":"실내","free":false,"id":"sl-six","period":"2026.12.15 ~ 2027.03.01","place":"홍익대 대학로 아트센터 대극장","price":"유료 (77,000원~)","region":"서울","title":"식스 더 뮤지컬 (SIX THE MUSICAL)","url":"https://tickets.interpark.com/contents/ranking?genre=MUSICAL","weekend":true},{"cat":"뮤지컬","desc":"12월에만 볼 수 있는 따뜻한 연말 한정 가족·연인 뮤지컬.","end_date":"2026-12-27","env":"실내","free":false,"id":"sl-carol","period":"2026.12.02 ~ 2026.12.27","place":"세종문화회관 M씨어터","price":"유료 (40,000원~)","region":"서울","title":"서울시뮤지컬단 \u003c크리스마스 캐럴>","url":"https://seouljigeum.com/cal/2026-12-stage","weekend":true},{"cat":"뮤지컬","desc":"컴퓨터 과학의 아버지 앨런 튜링의 삶을 다룬 대학로 신작 화제작.","end_date":"2027-03-14","env":"실내","free":false,"id":"sl-turing","period":"2026.12.16 ~ 2027.03.14","place":"예스24아트원 1관 (대학로)","price":"유료 (66,000원~)","region":"서울","title":"뮤지컬 \u003c앨런 튜링>","url":"https://tickets.interpark.com/contents/ranking?genre=MUSICAL","weekend":true},{"cat":"연극","desc":"박효주·장희진·전소민 출연, 고레에다 히로카즈 원작의 잔잔하고 따뜻한 힐링극.","end_date":"2027-03-14","env":"실내","free":false,"id":"sl-seaside","period":"2026.12.17 ~ 2027.03.14","place":"예술의전당 자유소극장","price":"유료 (60,000원~)","region":"서울","title":"연극 \u003c바닷마을 다이어리>","url":"https://tickets.interpark.com/contents/ranking?genre=DRAMA","weekend":true},{"cat":"연극","desc":"장진 감독 특유의 유쾌한 코미디가 터지는 믿고 보는 대학로 인기 연극.","end_date":"2027-02-14","env":"실내","free":false,"id":"sl-flower","period":"2026.12.11 ~ 2027.02.14","place":"예스24 스테이지 (대학로)","price":"유료 (55,000원~)","region":"서울","title":"연극 \u003c꽃의 비밀> (앵콜)","url":"https://tickets.interpark.com/contents/ranking?genre=DRAMA","weekend":true},{"cat":"연극","desc":"12월 31일 막을 내리는 대학로 예매 상위권 코믹 휴먼 연극.","end_date":"2026-12-31","env":"실내","free":false,"id":"sl-mangwon","period":"진행중 ~ 2026.12.31","place":"대학로 일대 소극장","price":"유료 (30,000원~)","region":"서울","title":"연극 \u003c망원동 브라더스>","url":"https://tickets.interpark.com/contents/ranking?genre=DRAMA","weekend":true},{"cat":"공연","desc":"연말 분위기 끝판왕! 크리스마스 시즌 놓치면 아쉬운 클래식 발레 공연.","end_date":"2026-12-30","env":"실내","free":false,"id":"sl-nutcracker","period":"2026.12.11 ~ 2026.12.30","place":"예술의전당 / 세종문화회관","price":"유료 (30,000원~)","region":"서울","title":"국립발레단 & 유니버설발레단 \u003c호두까기인형>","url":"https://seouljigeum.com/cal/2026-12-stage","weekend":true},{"cat":"전시","desc":"이번 주말(12.20) 마감! 삼청동 나들이와 함께 즐기기 좋은 전시.","end_date":"2026-12-20","env":"실내","free":false,"id":"sl-mmca","period":"진행중 ~ 2026.12.20","place":"국립현대미술관 서울관 / 성북구립미술관","price":"무료~5,000원","region":"서울","title":"MMCA 필름앤비디오 2026 & 성북 서세옥·서도호 특별전","url":"https://culture.go.kr/portal/cltInfo/locCltEvt/list.do?menuNo=200168","weekend":true},{"cat":"축제","desc":"초대형 미디어아트와 겨울 빛 조형물을 무료로 구경하는 강남 핫플 축제.","end_date":"2026-12-27","env":"야외","free":true,"id":"sl-coex","period":"2026.12.03 ~ 2026.12.27","place":"코엑스 K-POP 광장 (강남구)","price":"무료","region":"서울","title":"2026 강남아이즈 미디어 윈터페스타","url":"https://seouljigeum.com/cal/2026-12-stage","weekend":true},{"cat":"전시","desc":"12월 27일까지 무료 관람 가능한 묵직하고 깊이 있는 역사 특별전.","end_date":"2026-12-27","env":"실내","free":true,"id":"sl-gogung","period":"진행중 ~ 2026.12.27","place":"국립고궁박물관 (경복궁역)","price":"무료","region":"서울","title":"국립고궁박물관 \u003c독대: 안중근이 남긴 여덟 글자>","url":"https://culture.go.kr/portal/cltInfo/locCltEvt/list.do?menuNo=200168","weekend":true},{"cat":"지역스팟","desc":"무계획으로 가도 볼거리·사진찍을 곳·팝업이 넘치는 주말 대표 핫플.","end_date":"2099-12-31","env":"실내","free":true,"id":"spot-seongsu","period":"상시 (주말 팝업 다수)","place":"서울 성동구 성수동2가","price":"무료 입장","region":"서울","title":"성수동 연무장길 팝업스토어 & 카페 투어","url":"https://map.naver.com/p/search/성수동%20팝업스토어","weekend":true},{"cat":"지역스팟","desc":"고층 빌딩 야경이 반짝이는 수상 산책로. 드라이브 겸 가볍게 다녀오기 좋아요.","end_date":"2099-12-31","env":"야외","free":true,"id":"spot-songdo","period":"상시","place":"인천 연수구 송도동","price":"무료 (보트 유료)","region":"인천","title":"송도 센트럴파크 야경 산책 & 트라이보울","url":"https://map.naver.com/p/search/송도%20센트럴파크","weekend":true},{"cat":"맛집","desc":"안산에서 빵지순례·식사까지 한 번에 해결하는 인기 로컬 코스.","end_date":"2099-12-31","env":"실내","free":false,"id":"food-miondang","period":"영업중","place":"안산시 단원구 고잔동","price":"1~2만원대","region":"안산","title":"밀온당 안산본점 & 고잔동 로데오 맛집 투어","url":"https://map.naver.com/p/search/밀온당%20안산","weekend":true},{"cat":"맛집","desc":"겨울 저녁에 딱 어울리는 감성 골목 맛집과 분위기 있는 2차 코스.","end_date":"2099-12-31","env":"실내","free":false,"id":"food-euljiro","period":"상시","place":"서울 중구 을지로3가 일대","price":"2~4만원대","region":"서울","title":"을지로 힙지로 노포·와인바 골목 투어","url":"https://map.naver.com/p/search/을지로3가%20맛집","weekend":true},{"cat":"축제","desc":"한국관광공사 축제 목록에서 실시간으로 가져온 시즌 축제예요.","end_date":"2027-01-31","env":"야외","free":true,"id":"vk-0-2427","live":true,"period":"겨울·연말 시즌 축제","place":"한국관광공사 대한민국 구석구석 추천 축제 (전국)","price":"무료/현장확인","region":"전국","title":"상주곶감축제","url":"https://korean.visitkorea.or.kr/kfes/list/wntyFstvlList.do","weekend":true},{"cat":"축제","desc":"한국관광공사 축제 목록에서 실시간으로 가져온 시즌 축제예요.","end_date":"2027-01-31","env":"야외","free":true,"id":"vk-1-7854","live":true,"period":"겨울·연말 시즌 축제","place":"한국관광공사 대한민국 구석구석 추천 축제 (전국)","price":"무료/현장확인","region":"전국","title":"정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제","url":"https://korean.visitkorea.or.kr/kfes/list/wntyFstvlList.do","weekend":true},{"cat":"축제","desc":"한국관광공사 축제 목록에서 실시간으로 가져온 시즌 축제예요.","end_date":"2027-01-31","env":"야외","free":true,"id":"vk-2-1481","live":true,"period":"겨울·연말 시즌 축제","place":"한국관광공사 대한민국 구석구석 추천 축제 (전국)","price":"무료/현장확인","region":"전국","title":"대천겨울바다사랑축제","url":"https://korean.visitkorea.or.kr/kfes/list/wntyFstvlList.do","weekend":true},{"cat":"축제","desc":"한국관광공사 축제 목록에서 실시간으로 가져온 시즌 축제예요.","end_date":"2027-01-31","env":"야외","free":true,"id":"vk-3-6335","live":true,"period":"겨울·연말 시즌 축제","place":"한국관광공사 대한민국 구석구석 추천 축제 (전국)","price":"무료/현장확인","region":"전국","title":"' + result.cntntsNm + '","url":"https://korean.visitkorea.or.kr/kfes/list/wntyFstvlList.do","weekend":true},{"cat":"여행상품","desc":"마이리얼트립 실시간 인기 여행·투어·티켓 기획전.","end_date":"2027-12-31","env":"야외","free":false,"id":"mrt-0","live":true,"period":"예약 가능","place":"마이리얼트립 투어·티켓","price":"특가·할인 확인","region":"전국","title":"시드니에서 특별한 연말 20% 할인","url":"https://www.myrealtrip.com/experiences","weekend":true},{"cat":"여행상품","desc":"마이리얼트립 실시간 인기 여행·투어·티켓 기획전.","end_date":"2027-12-31","env":"야외","free":false,"id":"mrt-1","live":true,"period":"예약 가능","place":"마이리얼트립 투어·티켓","price":"특가·할인 확인","region":"전국","title":"멜버른에 반하고, 빅토리아에 빠지다","url":"https://www.myrealtrip.com/experiences","weekend":true},{"cat":"여행상품","desc":"마이리얼트립 실시간 인기 여행·투어·티켓 기획전.","end_date":"2027-12-31","env":"야외","free":false,"id":"mrt-2","live":true,"period":"예약 가능","place":"마이리얼트립 투어·티켓","price":"특가·할인 확인","region":"전국","title":"퀸즐랜드 여름 여행 테마파크부터 리프까지","url":"https://www.myrealtrip.com/experiences","weekend":true},{"cat":"여행상품","desc":"마이리얼트립 실시간 인기 여행·투어·티켓 기획전.","end_date":"2027-12-31","env":"야외","free":false,"id":"mrt-3","live":true,"period":"예약 가능","place":"마이리얼트립 투어·티켓","price":"특가·할인 확인","region":"전국","title":"뉴질랜드 여름 여행 인기 투어·티켓 모음","url":"https://www.myrealtrip.com/experiences","weekend":true},{"cat":"여행상품","desc":"마이리얼트립 실시간 인기 여행·투어·티켓 기획전.","end_date":"2027-12-31","env":"야외","free":false,"id":"mrt-4","live":true,"period":"예약 가능","place":"마이리얼트립 투어·티켓","price":"특가·할인 확인","region":"전국","title":"퍼스·서호주 인기 투어·티켓 모음","url":"https://www.myrealtrip.com/experiences","weekend":true},{"cat":"여행상품","desc":"마이리얼트립 실시간 인기 여행·투어·티켓 기획전.","end_date":"2027-12-31","env":"야외","free":false,"id":"mrt-5","live":true,"period":"예약 가능","place":"마이리얼트립 투어·티켓","price":"특가·할인 확인","region":"전국","title":"올겨울 일본 여행, 최대 17만원 아끼기","url":"https://www.myrealtrip.com/experiences","weekend":true}],"today":"2026-12-20","weekday":"일"};
+  var REC = {};
+  var HOT = {};
+  window.__STATIC_DATA__ = STATIC_DATA;
+  window.initialData = STATIC_DATA;
+  var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(obj, status) {
+    return new Response(JSON.stringify(obj), {
+      status: status || 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+  function param(url, name) {
+    var q = url.indexOf("?");
+    if (q < 0) return "";
+    var parts = url.slice(q + 1).split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var k = kv[0] || "";
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var raw = kv.slice(1).join("=") || "";
+        try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+      }
+    }
+    return "";
+  }
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      if (!origFetch) { dataPromise = Promise.resolve(STATIC_DATA); return dataPromise; }
+      dataPromise = origFetch("./data.json?t=" + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+        .then(function (d) { return mapData(d); })
+        .catch(function () { return STATIC_DATA; });
+    }
+    return dataPromise;
+  }
+  function mapData(d) {
+    if (!d || typeof d !== "object") return d;
+    return d;
+  }
+  function handle(ep, url, D) {
+    
+    if (ep === "load") return jsonResponse(D);
+    if (ep === "search") return jsonResponse({ query: param(url, "q") || "", items: [] });
+
+    return jsonResponse({ ok: false, message: "이 기능은 정적 스냅샷에서 지원되지 않아요." }, 404);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var path = url.split("?")[0];
+    var m = path.match(/(?:^|\/)api\/([A-Za-z0-9_]+)$/);
+    if (!m) return origFetch ? origFetch(input, init) : Promise.reject(new Error("offline"));
+    var ep = m[1];
+    return loadData().then(function (D) { return handle(ep, url, D); });
+  };
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>심심해 뭐할까?</title>
+<style>
+  :root {
+    --bg: #F6F5F1; --card: #FFFFFF; --text: #1A1A1A; --sub: #666660;
+    --line: rgba(0,0,0,.09); --sep: rgba(0,0,0,.14); --panel: rgba(0,0,0,.035);
+    --key: #FF5A36; --on-key: #FFFFFF; --accent-bg: #FFF1ED;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --card: #1F1F1D; --text: #F2F0EA; --sub: #A2A098;
+      --line: rgba(255,255,255,.10); --sep: rgba(255,255,255,.18); --panel: rgba(255,255,255,.05);
+      --key: #FF6B4A; --on-key: #141413; --accent-bg: rgba(255,107,74,.14);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Pretendard, -apple-system, sans-serif; }
+  body { padding: 14px 14px calc(28px + env(safe-area-inset-bottom)); max-width: 960px; margin: 0 auto; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .h-title { font-size: 22px; font-weight: 800; margin: 0 0 4px; letter-spacing: -.02em; }
+  .h-sub { font-size: 13px; color: var(--sub); margin: 0; }
+  .rand-btn {
+    flex-shrink: 0; border: none; border-radius: 14px; padding: 11px 14px;
+    background: var(--key); color: var(--on-key); font-size: 13.5px; font-weight: 800;
+    cursor: pointer; min-height: 44px;
+  }
+  .rand-btn:active { transform: scale(.97); }
+  .rand-box {
+    display: none; padding: 14px; border-radius: 16px; margin-bottom: 12px;
+    background: var(--accent-bg); border: 1.5px solid var(--key);
+  }
+  .rand-box.show { display: block; }
+  .rand-tag { font-size: 12px; font-weight: 800; color: var(--key); margin-bottom: 4px; }
+  .rand-name { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+  .rand-meta { font-size: 12.5px; color: var(--sub); margin-bottom: 8px; }
+  .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-in {
+    flex: 1; min-width: 0; height: 44px; border-radius: 12px; border: 1.5px solid var(--sep);
+    background: var(--card); color: var(--text); padding: 0 12px; font-size: 14px;
+  }
+  .search-go {
+    height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--sep);
+    background: var(--card); color: var(--text); font-weight: 700; font-size: 13.5px; cursor: pointer;
+  }
+  .filters {
+    background: var(--card); border: 1.5px solid var(--sep); border-radius: 16px;
+    padding: 4px 12px; margin-bottom: 12px;
+  }
+  .frow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 9px 2px; border-top: 1.5px solid var(--sep);
+  }
+  .frow:first-child { border-top: none; }
+  .frow:nth-child(even) { background: var(--panel); margin: 0 -8px; padding: 9px 10px; border-radius: 10px; }
+  .flabel { font-size: 11.5px; font-weight: 800; color: var(--sub); min-width: 48px; }
+  .chip {
+    min-height: 36px; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--sep);
+    background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); border-color: transparent; font-weight: 700; }
+  .res-bar { display: flex; justify-content: space-between; align-items: center; margin: 8px 2px 10px; font-size: 13px; color: var(--sub); }
+  .link-btn { background: none; border: none; color: var(--key); font-weight: 700; font-size: 13px; cursor: pointer; padding: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
+  }
+  .card:active { transform: scale(.99); }
+  .c-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .bd { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: var(--panel); color: var(--text); }
+  .bd.free { background: rgba(22,163,74,.14); color: #16A34A; }
+  .bd.live { background: var(--accent-bg); color: var(--key); }
+  .c-title { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+  .c-place { font-size: 12.5px; color: var(--sub); }
+  .c-desc { font-size: 13px; color: var(--text); opacity: .88; line-height: 1.45; }
+  .c-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); }
+  .fav-btn { border: none; background: none; font-size: 17px; cursor: pointer; padding: 4px 6px; min-height: 36px; }
+  .sheet-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none;
+    align-items: flex-end; justify-content: center; z-index: 50;
+  }
+  .sheet-bg.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 560px; background: var(--card); border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 82vh; overflow-y: auto;
+  }
+  .s-title { font-size: 18px; font-weight: 800; margin: 0 0 8px; }
+  .s-row { font-size: 13.5px; margin: 6px 0; color: var(--sub); }
+  .s-desc { font-size: 14px; line-height: 1.55; margin: 12px 0; padding: 12px; border-radius: 12px; background: var(--panel); }
+  .s-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btn-main {
+    flex: 1; min-width: 140px; text-align: center; text-decoration: none;
+    padding: 12px 14px; border-radius: 12px; background: var(--key); color: var(--on-key);
+    font-weight: 800; font-size: 14px; border: none; cursor: pointer;
+  }
+  .btn-sub {
+    padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--sep);
+    background: var(--card); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <h1 class="h-title">🎲 심심해 뭐할까?</h1>
+      <p class="h-sub" id="subText">오늘 즐길 공연·전시·축제·영화·맛집·지역스팟을 모아봤어요.</p>
+    </div>
+    <button class="rand-btn" id="randBtn" type="button">🎲 랜덤 추천</button>
+  </div>
+
+  <div class="rand-box" id="randBox">
+    <div class="rand-tag" id="randTag">오늘의 딱 1곳 추천</div>
+    <div class="rand-name" id="randName"></div>
+    <div class="rand-meta" id="randMeta"></div>
+    <button class="btn-sub" id="randDetailBtn" type="button" style="padding:7px 12px;font-size:12.5px;">자세히 보기</button>
+  </div>
+
+  <div class="search-bar">
+    <input class="search-in" id="qInput" type="search" placeholder="예: 성수 팝업, 안산 카페, 호두까기인형…">
+    <button class="search-go" id="qLiveBtn" type="button">실시간 찾기</button>
+  </div>
+
+  <div class="filters">
+    <div class="frow" id="regRow"><span class="flabel">지역</span></div>
+    <div class="frow" id="catRow"><span class="flabel">종류</span></div>
+    <div class="frow" id="moodRow"><span class="flabel">조건</span></div>
+    <div class="frow" id="sortRow"><span class="flabel">정렬</span></div>
+  </div>
+
+  <div class="res-bar">
+    <span id="resCount">0곳</span>
+    <button class="link-btn" id="resetBtn" type="button">필터 초기화</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="sheet-bg" id="sheetBg">
+    <div class="sheet">
+      <div class="badges" id="sBadges" style="margin-bottom:8px;"></div>
+      <h2 class="s-title" id="sTitle"></h2>
+      <div class="s-row" id="sPlace"></div>
+      <div class="s-row" id="sPeriod"></div>
+      <div class="s-row" id="sPrice"></div>
+      <div class="s-desc" id="sDesc"></div>
+      <div class="s-acts">
+        <a class="btn-main" id="sPromptBtn" href="prompt:심심해 뭐할까 앱에서 내가 고른 놀거리 링크 보내줘">💬 채팅으로 링크 받기</a>
+        <button class="btn-sub" id="sFavBtn" type="button">⭐ 찜하기</button>
+        <button class="btn-sub" id="sCloseBtn" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var init = window.initialData || { today: '', weekday: '', items: [] };
+  var ITEMS = (init.items || []).slice();
+  var REGIONS = ['안산', '서울', '경기·수원', '인천', '강원', '부산·남부', '제주', '전국'];
+  var CATS = ['공연', '전시', '축제', '영화', '연극', '뮤지컬', '맛집', '지역스팟', '여행상품'];
+  var MOODS = [
+    { id: 'free', label: '🆓 무료' },
+    { id: 'indoor', label: '🏠 실내' },
+    { id: 'outdoor', label: '🌳 야외' },
+    { id: 'fav', label: '⭐ 찜한 곳' }
+  ];
+  var SORTS = [
+    { id: 'rec', label: '추천순' },
+    { id: 'end', label: '마감임박순' },
+    { id: 'free', label: '무료우선' },
+    { id: 'name', label: '가나다순' }
+  ];
+
+  var state = { regs: [], cats: [], moods: [], sort: 'rec', q: '', cur: null };
+  var favs = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('bw_fav_') === 0 && localStorage.getItem(k) === '1') favs[k.slice(7)] = true;
+    }
+  } catch (e) {}
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  if (init.today) {
+    document.getElementById('subText').textContent = init.today + ' (' + init.weekday + ') 기준 · 공연·전시·축제·영화·맛집·여행 실시간 모음';
+  }
+
+  function makeChips(rowId, list, group) {
+    var row = document.getElementById(rowId);
+    list.forEach(function (it) {
+      var id = typeof it === 'string' ? it : it.id;
+      var lb = typeof it === 'string' ? it : it.label;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = lb;
+      b.setAttribute('data-' + group, id);
+      b.setAttribute('aria-pressed', (group === 'sort' && state.sort === id) ? 'true' : 'false');
+      row.appendChild(b);
+    });
+  }
+
+  makeChips('regRow', REGIONS, 'reg');
+  makeChips('catRow', CATS, 'cat');
+  makeChips('moodRow', MOODS, 'mood');
+  makeChips('sortRow', SORTS, 'sort');
+
+  function toggleArr(arr, v) {
+    var idx = arr.indexOf(v);
+    if (idx === -1) arr.push(v); else arr.splice(idx, 1);
+  }
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    var out = ITEMS.filter(function (it) {
+      if (state.regs.length && state.regs.indexOf(it.region) === -1) return false;
+      if (state.cats.length && state.cats.indexOf(it.cat) === -1) return false;
+      if (state.moods.indexOf('free') !== -1 && !it.free) return false;
+      if (state.moods.indexOf('indoor') !== -1 && it.env !== '실내') return false;
+      if (state.moods.indexOf('outdoor') !== -1 && it.env !== '야외') return false;
+      if (state.moods.indexOf('fav') !== -1 && !favs[it.id]) return false;
+      if (q) {
+        var hs = (it.title + ' ' + it.place + ' ' + it.desc + ' ' + it.cat + ' ' + it.region).toLowerCase();
+        var toks = q.split(/\s+/).filter(Boolean);
+        for (var j = 0; j < toks.length; j++) if (hs.indexOf(toks[j]) === -1) return false;
+      }
+      return true;
+    });
+    if (state.sort === 'end') out.sort(function (a, b) { return (a.end_date || '9999').localeCompare(b.end_date || '9999'); });
+    else if (state.sort === 'free') out.sort(function (a, b) { return (b.free ? 1 : 0) - (a.free ? 1 : 0); });
+    else if (state.sort === 'name') out.sort(function (a, b) { return a.title.localeCompare(b.title, 'ko'); });
+    return out;
+  }
+
+  function render() {
+    document.querySelectorAll('[data-reg]').forEach(function (b) { b.setAttribute('aria-pressed', state.regs.indexOf(b.getAttribute('data-reg')) !== -1 ? 'true' : 'false'); });
+    document.querySelectorAll('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', state.cats.indexOf(b.getAttribute('data-cat')) !== -1 ? 'true' : 'false'); });
+    document.querySelectorAll('[data-mood]').forEach(function (b) { b.setAttribute('aria-pressed', state.moods.indexOf(b.getAttribute('data-mood')) !== -1 ? 'true' : 'false'); });
+    document.querySelectorAll('[data-sort]').forEach(function (b) { b.setAttribute('aria-pressed', state.sort === b.getAttribute('data-sort') ? 'true' : 'false'); });
+
+    var list = filtered();
+    document.getElementById('resCount').textContent = '총 ' + list.length + '곳';
+    var grid = document.getElementById('grid');
+    if (!list.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub);">조건에 맞는 결과가 없어요. 위 <b>실시간 찾기</b> 버튼을 눌러 지도에서 더 찾아보세요!</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function (it) {
+      return '<div class="card" data-id="' + esc(it.id) + '">' +
+        '<div class="c-top"><div class="badges">' +
+          '<span class="bd">' + esc(it.cat) + '</span>' +
+          '<span class="bd">' + esc(it.region) + '</span>' +
+          (it.free ? '<span class="bd free">무료</span>' : '') +
+          (it.live ? '<span class="bd live">실시간</span>' : '') +
+        '</div><button class="fav-btn" data-fav="' + esc(it.id) + '" type="button">' + (favs[it.id] ? '⭐' : '☆') + '</button></div>' +
+        '<div class="c-title">' + esc(it.title) + '</div>' +
+        '<div class="c-place">📍 ' + esc(it.place) + '</div>' +
+        '<div class="c-desc">' + esc(it.desc) + '</div>' +
+        '<div class="c-foot"><span>🗓 ' + esc(it.period) + '</span><span>' + esc(it.price) + '</span></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function openSheet(it) {
+    state.cur = it;
+    try { localStorage.setItem('bw_selected', JSON.stringify({ title: it.title, place: it.place, url: it.url })); } catch (e) {}
+    document.getElementById('sBadges').innerHTML = '<span class="bd">' + esc(it.cat) + '</span><span class="bd">' + esc(it.region) + '</span><span class="bd">' + esc(it.env) + '</span>';
+    document.getElementById('sTitle').textContent = it.title;
+    document.getElementById('sPlace').textContent = '📍 장소: ' + it.place;
+    document.getElementById('sPeriod').textContent = '🗓 일정: ' + it.period;
+    document.getElementById('sPrice').textContent = '💳 비용: ' + it.price;
+    document.getElementById('sDesc').textContent = it.desc;
+    document.getElementById('sFavBtn').textContent = favs[it.id] ? '⭐ 찜 해제' : '⭐ 찜하기';
+    document.getElementById('sheetBg').classList.add('open');
+  }
+
+  function toggleFav(id) {
+    if (favs[id]) { delete favs[id]; try { localStorage.removeItem('bw_fav_' + id); } catch (e) {} }
+    else { favs[id] = true; try { localStorage.setItem('bw_fav_' + id, '1'); } catch (e) {} }
+    render();
+  }
+
+  document.getElementById('regRow').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-reg]'); if (!b) return;
+    toggleArr(state.regs, b.getAttribute('data-reg')); render();
+  });
+  document.getElementById('catRow').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]'); if (!b) return;
+    toggleArr(state.cats, b.getAttribute('data-cat')); render();
+  });
+  document.getElementById('moodRow').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mood]'); if (!b) return;
+    toggleArr(state.moods, b.getAttribute('data-mood')); render();
+  });
+  document.getElementById('sortRow').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sort]'); if (!b) return;
+    state.sort = b.getAttribute('data-sort'); render();
+  });
+
+  document.getElementById('qInput').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+  document.getElementById('qLiveBtn').addEventListener('click', function () {
+    var btn = this; btn.textContent = '찾는 중…'; btn.disabled = true;
+    var url = 'api/search?q=' + encodeURIComponent(state.q) + '&region=' + encodeURIComponent(state.regs[0] || '') + '&cat=' + encodeURIComponent(state.cats[0] || '');
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      var seen = {}; ITEMS.forEach(function (x) { seen[x.title] = true; });
+      (d.items || []).forEach(function (x) { if (!seen[x.title]) { ITEMS.unshift(x); seen[x.title] = true; } });
+      render();
+    }).finally(function () { btn.textContent = '실시간 찾기'; btn.disabled = false; });
+  });
+
+  document.getElementById('randBtn').addEventListener('click', function () {
+    var list = filtered();
+    if (!list.length) list = ITEMS;
+    var pick = list[Math.floor(Math.random() * list.length)];
+    if (!pick) return;
+    state.cur = pick;
+    document.getElementById('randName').textContent = '[' + pick.cat + ' · ' + pick.region + '] ' + pick.title;
+    document.getElementById('randMeta').textContent = pick.place + ' · ' + pick.price;
+    document.getElementById('randBox').classList.add('show');
+  });
+  document.getElementById('randDetailBtn').addEventListener('click', function () { if (state.cur) openSheet(state.cur); });
+
+  document.getElementById('grid').addEventListener('click', function (e) {
+    var fb = e.target.closest('[data-fav]');
+    if (fb) { e.stopPropagation(); toggleFav(fb.getAttribute('data-fav')); return; }
+    var card = e.target.closest('[data-id]');
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var found = ITEMS.find(function (x) { return x.id === id; });
+    if (found) openSheet(found);
+  });
+
+  document.getElementById('sFavBtn').addEventListener('click', function () {
+    if (!state.cur) return;
+    toggleFav(state.cur.id);
+    this.textContent = favs[state.cur.id] ? '⭐ 찜 해제' : '⭐ 찜하기';
+  });
+  document.getElementById('sCloseBtn').addEventListener('click', function () { document.getElementById('sheetBg').classList.remove('open'); });
+  document.getElementById('sheetBg').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    state.regs = []; state.cats = []; state.moods = []; state.sort = 'rec'; state.q = '';
+    document.getElementById('qInput').value = '';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

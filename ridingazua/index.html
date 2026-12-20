@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script>
+/* [Cloudflare Pages 정적 스냅샷용 fetch 심(shim)]
+   원본 미니앱의 백엔드(app.py) 응답을 data.json 스냅샷으로 대체합니다. */
+(function () {
+  var APP = "ridingazua";
+  var STATIC_DATA = {"courses":[{"author":"임거상","description":"융건릉 버거킹","elevM":389,"id":272612,"lengthKm":66.3,"modifiedTs":1795610554,"name":"쌍개울~화성~어천저수지~융건릉(버거킹)","regions":["화성시 병점구","화성시 효행구","군포시","안양시 만안구","안양시 동안구"],"tags":[],"url":"https://www.ridingazua.cc/c/272612"},{"author":"잭슨","description":"","elevM":681,"id":119777,"lengthKm":51.5,"modifiedTs":1713526067,"name":"고잔역-시화호수로-오이도-소래포구-갯골생태공원-인천수목원-호수공원-송내역","regions":["부천시 소사구","시흥시","부평구","남동구","안산시 단원구"],"tags":[],"url":"https://www.ridingazua.cc/c/119777"},{"author":"Enhakore","description":"","elevM":0,"id":146146,"lengthKm":3964.7,"modifiedTs":1726630793,"name":"전국둘레길 라이딩.gpx","regions":["검단구","서해구","화성시 만세구","김포시","파주시"],"tags":[],"url":"https://www.ridingazua.cc/c/146146"},{"author":"가당찮다","description":"","elevM":452,"id":193923,"lengthKm":83.7,"modifiedTs":1753967038,"name":"궁평1","regions":["화성시 효행구","화성시 만세구","군포시","안산시 상록구"],"tags":[],"url":"https://www.ridingazua.cc/c/193923"},{"author":"로사마린","description":"","elevM":28126,"id":123893,"lengthKm":3635.8,"modifiedTs":1715046133,"name":"남한 외곽 종주","regions":["제물포구","검단구","서해구","화성시 만세구","김포시"],"tags":[],"url":"https://www.ridingazua.cc/c/123893"},{"author":"","description":"융건릉 버거킹","elevM":389,"id":272611,"lengthKm":66.3,"modifiedTs":1795608576,"name":"쌍개울~화성~어천저수지~융건릉(버거킹)","regions":["화성시 병점구","화성시 효행구","군포시","안양시 만안구","안양시 동안구"],"tags":[],"url":"https://www.ridingazua.cc/c/272611"},{"author":"체리마도니","description":"","elevM":219,"id":272250,"lengthKm":51.4,"modifiedTs":1795259808,"name":"오이도가는길 왕복","regions":["화성시 효행구","화성시 만세구","의왕시","안산시 상록구","수원시 권선구"],"tags":[],"url":"https://www.ridingazua.cc/c/272250"},{"author":"안상갑","description":"","elevM":1260,"id":257387,"lengthKm":741.9,"modifiedTs":1787813662,"name":"서해안종주","regions":["제물포구","서해구","화성시 만세구","평택시","시흥시"],"tags":["서해안종주","서해안","목포","군산","서해갑문","땅끝"],"url":"https://www.ridingazua.cc/c/257387"},{"author":"불곰 kakao","description":"","elevM":1475,"id":271939,"lengthKm":203.8,"modifiedTs":1796787607,"name":"PT-225 화성빵지순례 CP3출발-1","regions":["화성시 효행구","화성시 만세구","군포시","평택시","시흥시"],"tags":[],"url":"https://www.ridingazua.cc/c/271939"},{"author":"하늘보는풀잎","description":"61_서해안 #1 임진각 - 아라갑문_N 62_서해안 #2 아라갑문 - 제부도유원지_N 63_서해안 #3 화성 제부도 - 서산 해미읍성_N 64_서해안 #4 서산 해미읍성 - 보령터미널_N 65_서해안 #5 보령터미","elevM":2888,"id":264084,"lengthKm":787.2,"modifiedTs":1791633261,"name":"전국 순환코스-서해안","regions":["제물포구","서해구","화성시 만세구","김포시","평택시"],"tags":[],"url":"https://www.ridingazua.cc/c/264084"},{"author":"연기우먼","description":"","elevM":26304,"id":139240,"lengthKm":2027.4,"modifiedTs":1723169408,"name":"대한민국한바퀴.gpx","regions":["화성시 만세구","안성시","광명시","하남시","남양주시"],"tags":[],"url":"https://www.ridingazua.cc/c/139240"},{"author":"Enhakore","description":"","elevM":0,"id":146147,"lengthKm":3964.7,"modifiedTs":1726630905,"name":"전국둘레길-라이딩.gpx","regions":["검단구","서해구","화성시 만세구","김포시","파주시"],"tags":[],"url":"https://www.ridingazua.cc/c/146147"},{"author":"choi","description":"","elevM":851,"id":271006,"lengthKm":203.7,"modifiedTs":1795417191,"name":"PT-225 화성빵지순례 (CP3출발)","regions":["화성시 효행구","화성시 만세구","군포시","평택시","시흥시"],"tags":[],"url":"https://www.ridingazua.cc/c/271006"},{"author":"봄비63","description":"","elevM":9634,"id":207799,"lengthKm":1590.2,"modifiedTs":1760327349,"name":"잔차와함께전국을_코리아둘레길_서해안일주전체_강화도_정서진_당진_서천_군산_영광_목포_ver3_20210910_2025_10_11_15_12_40.gpx","regions":["화성시 동탄구","검단구","부천시 소사구","서해구","화성시 병점구"],"tags":[],"url":"https://www.ridingazua.cc/c/207799"},{"author":"현법 낙주","description":"","elevM":301,"id":222628,"lengthKm":53.3,"modifiedTs":1772149963,"name":"쌍개울 왕송 송라 어천리 내리(53km)","regions":["화성시 효행구","군포시","의왕시","안양시 동안구","안산시 상록구"],"tags":[],"url":"https://www.ridingazua.cc/c/222628"},{"author":"showsama","description":"","elevM":690,"id":182966,"lengthKm":64.3,"modifiedTs":1748703138,"name":"가오리_빽다방.gpx","regions":["화성시 효행구","화성시 만세구","군포시","안양시 만안구","안양시 동안구"],"tags":[],"url":"https://www.ridingazua.cc/c/182966"},{"author":"울사","description":"","elevM":28126,"id":105218,"lengthKm":3635.8,"modifiedTs":1700101816,"name":"국토외각","regions":["제물포구","검단구","서해구","화성시 만세구","김포시"],"tags":[],"url":"https://www.ridingazua.cc/c/105218"},{"author":"술푼달팽이","description":"","elevM":845,"id":272227,"lengthKm":203.9,"modifiedTs":1795234996,"name":"PT-225_화성빵지순례","regions":["화성시 효행구","화성시 만세구","군포시","평택시","시흥시"],"tags":[],"url":"https://www.ridingazua.cc/c/272227"},{"author":"윤또면","description":"인천종합터미널 출발 포승 - 삽교 - 홍성 - 대천 - 장항 - 군산 - 줄포 - 상하 - 무안 - 신안 경유 목포종합버스터미널 도착 이동거리 285.7km 획득고도 974m","elevM":2280,"id":268360,"lengthKm":548.9,"modifiedTs":1792664681,"name":"대한민국 서해안 일주 548K","regions":["화성시 만세구","평택시","시흥시","미추홀구","남동구"],"tags":[],"url":"https://www.ridingazua.cc/c/268360"},{"author":"Arbji","description":"","elevM":137,"id":252216,"lengthKm":74.4,"modifiedTs":1785199218,"name":"오이도순환-Aug26","regions":["화성시 효행구","화성시 만세구","군포시","시흥시","안양시 만안구"],"tags":[],"url":"https://www.ridingazua.cc/c/252216"},{"author":"노스트레스","description":"","elevM":811,"id":269886,"lengthKm":132.9,"modifiedTs":1793498097,"name":"PT-화성역사기행","regions":["화성시 병점구","화성시 효행구","화성시 만세구","군포시","오산시"],"tags":[],"url":"https://www.ridingazua.cc/c/269886"},{"author":"술푼달팽이","description":"","elevM":1039,"id":229285,"lengthKm":301.6,"modifiedTs":1775620361,"name":"S300k-w_20260330","regions":["화성시 만세구","안성시","광주시","광명시","하남시"],"tags":[],"url":"https://www.ridingazua.cc/c/229285"},{"author":"쥐곰쥐","description":"","elevM":502,"id":262169,"lengthKm":140.9,"modifiedTs":1790645312,"name":"서부순환_2026 Revised","regions":["화성시 효행구","화성시 만세구","시흥시","의왕시","안양시 만안구"],"tags":[],"url":"https://www.ridingazua.cc/c/262169"},{"author":"우리소리","description":"","elevM":877,"id":238988,"lengthKm":200.9,"modifiedTs":1779283854,"name":"우리소리-S200k-w Gravel_260514","regions":["화성시 효행구","화성시 만세구","군포시","광명시","시흥시"],"tags":[],"url":"https://www.ridingazua.cc/c/238988"},{"author":"오늘은좋은날","description":"인천소래포구 새우상앞 출발 도착","elevM":742,"id":232432,"lengthKm":126.1,"modifiedTs":1776916617,"name":"사자코스 126km 상승742.4m","regions":["화성시 만세구","시흥시","남동구","옹진군","안산시 단원구"],"tags":[],"url":"https://www.ridingazua.cc/c/232432"},{"author":"Soohee","description":"","elevM":344,"id":230446,"lengthKm":265.0,"modifiedTs":1776143347,"name":"섬트래킹","regions":["영종구","제물포구","검단구","서해구","김포시"],"tags":["대한민국","인천","인천특산물"],"url":"https://www.ridingazua.cc/c/230446"},{"author":"chaconne","description":"쌍개울-어천리-내리-융건릉","elevM":431,"id":202443,"lengthKm":63.2,"modifiedTs":1758000056,"name":"융건릉","regions":["화성시 병점구","화성시 효행구","군포시","안양시 만안구","안양시 동안구"],"tags":[],"url":"https://www.ridingazua.cc/c/202443"},{"author":"어떤날도","description":"","elevM":527,"id":190546,"lengthKm":95.7,"modifiedTs":1752044961,"name":"비봉 화성호 덕우지 어천지 순환(96km/527m)","regions":["화성시 효행구","화성시 만세구","군포시","의왕시","안양시 만안구"],"tags":[],"url":"https://www.ridingazua.cc/c/190546"},{"author":"어떤날도","description":"","elevM":301,"id":182582,"lengthKm":53.3,"modifiedTs":1748578334,"name":"쌍개울 왕송 송라 어천리 내리(53km)","regions":["화성시 효행구","군포시","의왕시","안양시 동안구","안산시 상록구"],"tags":[],"url":"https://www.ridingazua.cc/c/182582"},{"author":"데라켄","description":"","elevM":1507,"id":70490,"lengthKm":165.9,"modifiedTs":1681172503,"name":"스트라바 한반도그리기(166km 1546m).gpx","regions":["부천시 소사구","부천시 원미구","부천시 오정구","화성시 효행구","화성시 만세구"],"tags":["한반도","스트라바"],"url":"https://www.ridingazua.cc/c/70490"}],"defaultOrder":"desc","defaultRegion":"ansan","defaultSort":"popular","myStats":{"elev":51292,"km":8627,"link":7,"private":80,"public":9,"total":96},"note":"공개 코스(안산·서울·수도권·강원·충청 인기 95개)의 ‘열기 ↗’는 라이딩가즈아의 그 코스 페이지로 바로 열립니다. 그 밖의 공개 코스와 ⭐ 내 코스는 ‘주소’를 누르면 코스 주소 시트가 열리고 주소가 자동으로 복사돼요. 거기서 ‘라이딩가즈아 열기 ↗’로 사이트를 열거나 ‘채팅으로 링크 받기’를 눌러 링크를 받을 수도 있습니다. ‘거리순’·‘고도순’을 한 번 더 누르면 반대 순서(짧은 순·낮은 순)로 뒤집힙니다. 왼쪽 그림은 코스 선을 줄여 그린 모양(아래 띠는 고도 변화)이고, 비공개 코스는 자물쇠 자리표시로 나옵니다. GPX 받기를 누르면 기기의 저장·공유 시트가 열리고, 비공개 코스는 라이딩가즈아에서 ‘링크 공개’로 바꾸면 바로 받을 수 있어요.","ok":true,"order":"desc","page":1,"pageCount":65,"q":"","region":"ansan","regions":[{"key":"my","label":"⭐ 내 코스 (96)"},{"key":"ansan","label":"안산"},{"key":"seoul","label":"서울"},{"key":"gg","label":"수도권(경기)"},{"key":"incheon","label":"인천"},{"key":"gangwon","label":"강원"},{"key":"chungcheong","label":"충청"},{"key":"gyeongbuk","label":"경북"},{"key":"gyeongnam","label":"경남"},{"key":"jeonbuk","label":"전북"},{"key":"jeonnam","label":"전남·광주"},{"key":"jeju","label":"제주"},{"key":"all","label":"전국"}],"sort":"popular","sorts":[{"key":"popular","label":"🔥 인기순"},{"key":"recent","label":"🆕 최신 공개"},{"key":"distance","label":"📏 거리순"},{"key":"elevation","label":"⛰️ 고도순"}],"totalCourses":1935};
+  var REC = {"courses":[{"author":"불곰 kakao","description":"","elevM":1131,"id":274141,"lengthKm":201.7,"modifiedTs":1797667077,"name":"평택200 (Concept)","regions":["화성시 효행구","화성시 만세구","평택시","시흥시","옹진군"],"tags":[],"url":"https://www.ridingazua.cc/c/274141"},{"author":"접착제","description":"","elevM":301,"id":274246,"lengthKm":67.7,"modifiedTs":1797555012,"name":"남동-대부도-영흥도입구","regions":["시흥시","남동구","옹진군","안산시 단원구"],"tags":[],"url":"https://www.ridingazua.cc/c/274246"},{"author":"불곰 kakao","description":"","elevM":1494,"id":274208,"lengthKm":203.6,"modifiedTs":1797501605,"name":"PT-225 화성빵지순례 CP3출발","regions":["화성시 효행구","화성시 만세구","군포시","평택시","시흥시"],"tags":[],"url":"https://www.ridingazua.cc/c/274208"},{"author":"불곰 kakao","description":"","elevM":900,"id":274205,"lengthKm":207.8,"modifiedTs":1797499907,"name":"PT-152 경기남서부일주","regions":["화성시 동탄구","화성시 만세구","안성시","광명시","오산시"],"tags":[],"url":"https://www.ridingazua.cc/c/274205"},{"author":"불곰 kakao","description":"","elevM":1475,"id":271939,"lengthKm":203.8,"modifiedTs":1796787607,"name":"PT-225 화성빵지순례 CP3출발-1","regions":["화성시 효행구","화성시 만세구","군포시","평택시","시흥시"],"tags":[],"url":"https://www.ridingazua.cc/c/271939"},{"author":"루이","description":"","elevM":1462,"id":273184,"lengthKm":203.9,"modifiedTs":1796192568,"name":"PT-225 화성빵지순례 CP1출발","regions":["화성시 효행구","화성시 만세구","군포시","평택시","시흥시"],"tags":[],"url":"https://www.ridingazua.cc/c/273184"},{"author":"똘솔","description":"","elevM":376,"id":272639,"lengthKm":70.8,"modifiedTs":1795658030,"name":"25와이크_시흥_로컬라이드_10개","regions":["시흥시","안산시 단원구"],"tags":[],"url":"https://www.ridingazua.cc/c/272639"},{"author":"임거상","description":"융건릉 버거킹","elevM":389,"id":272612,"lengthKm":66.3,"modifiedTs":1795610554,"name":"쌍개울~화성~어천저수지~융건릉(버거킹)","regions":["화성시 병점구","화성시 효행구","군포시","안양시 만안구","안양시 동안구"],"tags":[],"url":"https://www.ridingazua.cc/c/272612"},{"author":"임거상","description":"","elevM":593,"id":222410,"lengthKm":81.3,"modifiedTs":1795610488,"name":"화성 제암리","regions":["화성시 효행구","화성시 만세구","군포시","의왕시","안양시 만안구"],"tags":[],"url":"https://www.ridingazua.cc/c/222410"},{"author":"임거상","description":"","elevM":631,"id":222525,"lengthKm":95.2,"modifiedTs":1795610464,"name":"화성 제암리","regions":["화성시 효행구","화성시 만세구","군포시","안양시 만안구","안양시 동안구"],"tags":[],"url":"https://www.ridingazua.cc/c/222525"},{"author":"잭슨","description":"","elevM":681,"id":119777,"lengthKm":51.5,"modifiedTs":1713526067,"name":"고잔역-시화호수로-오이도-소래포구-갯골생태공원-인천수목원-호수공원-송내역","regions":["부천시 소사구","시흥시","부평구","남동구","안산시 단원구"],"tags":[],"url":"https://www.ridingazua.cc/c/119777"},{"author":"Enhakore","description":"","elevM":0,"id":146146,"lengthKm":3964.7,"modifiedTs":1726630793,"name":"전국둘레길 라이딩.gpx","regions":["검단구","서해구","화성시 만세구","김포시","파주시"],"tags":[],"url":"https://www.ridingazua.cc/c/146146"},{"author":"가당찮다","description":"","elevM":452,"id":193923,"lengthKm":83.7,"modifiedTs":1753967038,"name":"궁평1","regions":["화성시 효행구","화성시 만세구","군포시","안산시 상록구"],"tags":[],"url":"https://www.ridingazua.cc/c/193923"},{"author":"로사마린","description":"","elevM":28126,"id":123893,"lengthKm":3635.8,"modifiedTs":1715046133,"name":"남한 외곽 종주","regions":["제물포구","검단구","서해구","화성시 만세구","김포시"],"tags":[],"url":"https://www.ridingazua.cc/c/123893"},{"author":"","description":"융건릉 버거킹","elevM":389,"id":272611,"lengthKm":66.3,"modifiedTs":1795608576,"name":"쌍개울~화성~어천저수지~융건릉(버거킹)","regions":["화성시 병점구","화성시 효행구","군포시","안양시 만안구","안양시 동안구"],"tags":[],"url":"https://www.ridingazua.cc/c/272611"}],"ok":true,"period":"week","region":"ansan","source":"all","strava":[{"club":"안산 투게더 라이딩","date":"2026-12-18","distanceKm":74.0,"elevationM":444,"id":"sc-327662-gungpyeong","matchedCourse":{"author":"한여자의남자","description":"","elevM":290,"id":43269,"lengthKm":105.3,"modifiedTs":1656984705,"name":"궁평항왕복","regions":["화성시 만세구","오산시","평택시"],"tags":["오산대학교","궁평항","왕복"],"url":"https://www.ridingazua.cc/c/43269"},"period":"week","region":"ansan","regionLabel":"안산 · 화성","riders":4,"segments":["남양교 TO 궁평항 by NCC","궁평항 업힐 피니쉬 300m"],"title":"안산 단원구 → 남양교 → 궁평항 왕복","url":"https://www.strava.com/activities/21385058599"},{"club":"안산 투게더 라이딩","date":"2026-12-18","distanceKm":24.7,"elevationM":288,"id":"sc-327662-danwon-mtb","matchedCourse":{"author":"JHP","description":"","elevM":827,"id":15695,"lengthKm":37.0,"modifiedTs":1622615068,"name":"봉수산 광덕산 임도","regions":["아산시"],"tags":["그래블","봉수산","광덕산","송악저수지","외암마을"],"url":"https://www.ridingazua.cc/c/15695"},"period":"week","region":"ansan","regionLabel":"안산 단원구 · 광덕산","riders":3,"segments":["광덕산 빨래판업힐 0.51km"],"title":"단원구 → 광덕산 빨래판업힐 순환","url":"https://www.strava.com/activities/21384589259"}]};
+  var HOT = {};
+  window.__STATIC_DATA__ = STATIC_DATA;
+  window.initialData = STATIC_DATA;
+  var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(obj, status) {
+    return new Response(JSON.stringify(obj), {
+      status: status || 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+  function param(url, name) {
+    var q = url.indexOf("?");
+    if (q < 0) return "";
+    var parts = url.slice(q + 1).split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var k = kv[0] || "";
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var raw = kv.slice(1).join("=") || "";
+        try { return decodeURIComponent(raw.replace(/\+/g, " ")); } catch (e) { return raw; }
+      }
+    }
+    return "";
+  }
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      if (!origFetch) { dataPromise = Promise.resolve(STATIC_DATA); return dataPromise; }
+      dataPromise = origFetch("./data.json?t=" + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+        .then(function (d) { return mapData(d); })
+        .catch(function () { return STATIC_DATA; });
+    }
+    return dataPromise;
+  }
+  function mapData(d) {
+    if (!d || typeof d !== "object") return d;
+    return d;
+  }
+  function handle(ep, url, D) {
+    
+    if (ep === "load") return jsonResponse(D);
+    if (ep === "courses") {
+      var region = param(url, "region") || D.defaultRegion || "ansan";
+      var sort = param(url, "sort") || D.defaultSort || "popular";
+      var order = param(url, "order") || "desc";
+      var q = (param(url, "q") || "").trim().toLowerCase();
+      var page = Math.max(1, parseInt(param(url, "page") || "1", 10) || 1);
+      if (region === "my") {
+        return jsonResponse({ ok: true, region: region, sort: sort, order: order, q: q, page: 1, pageCount: 1, totalCourses: 0, courses: [] });
+      }
+      var REG = {
+        ansan: ["안산"],
+        seoul: ["서울", "종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구", "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"],
+        gg: ["수원", "성남", "의정부", "안양", "부천", "광명", "평택", "동두천", "안산", "고양", "과천", "구리", "남양주", "오산", "시흥", "군포", "의왕", "하남", "용인", "파주", "이천", "안성", "김포", "화성", "양주", "포천", "연천", "가평", "양평", "여주"],
+        incheon: ["인천", "제물포구", "검단구", "서해구", "미추홀", "연수구", "남동구", "부평구", "계양구", "강화", "옹진"],
+        gangwon: ["강원", "춘천", "원주", "강릉", "동해", "태백", "속초", "삼척", "영월", "평창", "정선", "철원", "화천", "양구", "인제", "양양", "홍천", "횡성"],
+        chungcheong: ["충북", "충남", "청주", "충주", "제천", "보은", "옥천", "영동", "증평", "진천", "괴산", "음성", "단양", "천안", "공주", "보령", "아산", "서산", "논산", "계룡", "당진", "금산", "부여", "서천", "청양", "홍성", "예산", "태안", "세종", "대전"],
+        gyeongbuk: ["경북", "포항", "경주", "김천", "안동", "구미", "영주", "영천", "상주", "문경", "경산", "칠곡", "예천", "봉화", "울진", "영양", "영덕", "청송", "의성", "군위", "성주", "고령", "울릉"],
+        gyeongnam: ["경남", "창원", "진주", "통영", "사천", "김해", "밀양", "거제", "양산", "의령", "함안", "창녕", "고성", "남해", "하동", "산청", "함양", "거창", "합천"],
+        jeonbuk: ["전북", "전주", "군산", "익산", "정읍", "남원", "김제", "완주", "진안", "무주", "장수", "임실", "순창", "고창", "부안"],
+        jeonnam: ["전남", "광주", "목포", "여수", "순천", "나주", "광양", "담양", "곡성", "구례", "고흥", "보성", "화순", "장흥", "강진", "해남", "영암", "무안", "함평", "영광", "장성", "완도", "진도", "신안"],
+        jeju: ["제주", "서귀포"]
+      };
+      var list = (D.courses || []).slice();
+      if (region && region !== "all" && region !== "ansan") {
+        var keys = REG[region];
+        if (keys) {
+          list = list.filter(function (c) {
+            var hay = ((c.regions || []).join(" ") + " " + (c.name || "") + " " + (c.description || "")).toLowerCase();
+            for (var i = 0; i < keys.length; i++) { if (hay.indexOf(keys[i].toLowerCase()) !== -1) return true; }
+            return false;
+          });
+        } else { list = []; }
+      }
+      if (q) {
+        list = list.filter(function (c) {
+          return ((c.name || "") + " " + (c.description || "") + " " + (c.regions || []).join(" ") + " " + (c.tags || []).join(" ")).toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      var key = sort === "recent" ? "modifiedTs" : sort === "distance" ? "lengthKm" : sort === "elevation" ? "elevM" : null;
+      if (key) {
+        list.sort(function (a, b) {
+          var diff = (Number(a[key]) || 0) - (Number(b[key]) || 0);
+          return order === "asc" ? diff : -diff;
+        });
+      } else if (order === "asc") { list = list.slice().reverse(); }
+      var size = 30;
+      var slice = list.slice((page - 1) * size, page * size);
+      return jsonResponse({ ok: true, region: region, sort: sort, order: order, q: q, page: page, pageCount: Math.max(1, Math.ceil(list.length / size)), totalCourses: list.length, courses: slice });
+    }
+    if (ep === "recommend") {
+      var rRegion = param(url, "region") || "ansan";
+      var rPeriod = param(url, "period") || "week";
+      var rSource = param(url, "source") || "all";
+      if (REC && REC.ok && rRegion === "ansan" && rPeriod === "week" && rSource === "all") return jsonResponse(REC);
+      return jsonResponse({ ok: true, region: rRegion, period: rPeriod, source: rSource, strava: [], courses: [] });
+    }
+    if (ep === "gpx") return jsonResponse({ ok: false, code: "static", message: "정적 스냅샷 버전에서는 GPX 다운로드를 지원하지 않아요." }, 503);
+    if (ep === "thumb") return new Response(null, { status: 404 });
+    if (ep === "health") return jsonResponse({ ok: true, static: true });
+
+    return jsonResponse({ ok: false, message: "이 기능은 정적 스냅샷에서 지원되지 않아요." }, 404);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var path = url.split("?")[0];
+    var m = path.match(/(?:^|\/)api\/([A-Za-z0-9_]+)$/);
+    if (!m) return origFetch ? origFetch(input, init) : Promise.reject(new Error("offline"));
+    var ep = m[1];
+    return loadData().then(function (D) { return handle(ep, url, D); });
+  };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>라이딩가즈아 코스</title>
+<!-- 2026-12-18: 🏆 대회 · 그란폰도 탭 제거 — 대회 일정은 전용 미니앱으로 옮겼다. 이 화면은 코스 검색 · GPX 전용. -->
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --ink: #111827;
+    --muted: #6b7280;
+    --border: #e2e5ec;
+    --accent: #ff4d1c;
+    --accent-soft: rgba(255, 77, 28, 0.12);
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --hero-bg: #14171f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0e14;
+      --surface: #151922;
+      --surface-2: #1e2430;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262d3d;
+      --accent: #ff5c33;
+      --accent-soft: rgba(255, 92, 51, 0.16);
+      --hero-bg: #191f2b;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 16px calc(30px + env(safe-area-inset-bottom));
+  }
+  .hidden, [hidden] { display: none !important; }
+
+  /* ── 머리 ── */
+  .c-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 12px;
+  }
+  .c-brand {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .c-title {
+    margin: 3px 0 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .c-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-bottom: 3px;
+  }
+
+  /* ── 내 코스 요약 ── */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--hero-bg);
+    color: #f9fafb;
+    border-radius: 18px;
+    padding: 15px 17px;
+    margin-bottom: 14px;
+  }
+  .hero-label { font-size: 11px; font-weight: 700; color: #9ca3af; }
+  .hero-num {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .hero-num span { font-family: 'Pretendard', sans-serif; font-size: 12px; color: #9ca3af; }
+  .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+  .hero-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hero-pill.prv { color: #cbd5e1; background: rgba(255,255,255,0.1); }
+  .hero-pill.lnk { color: #fcd34d; background: rgba(245,158,11,0.18); }
+  .hero-pill.pub { color: #6ee7b7; background: rgba(16,185,129,0.18); }
+  .hero-foot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #9ca3af;
+  }
+  .hero-foot b { color: #e5e7eb; font-weight: 700; }
+
+  /* ── 검색 ── */
+  .search-row { position: relative; margin-bottom: 10px; }
+  .search-row input {
+    width: 100%;
+    height: 46px;
+    padding: 10px 42px 10px 38px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .search-row input::-webkit-search-cancel-button { display: none; }
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    pointer-events: none;
+    opacity: 0.75;
+  }
+  .search-clear {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  /* ── 칩 · 정렬 ── */
+  .chip-row, .sort-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 0 8px;
+  }
+  .c-chip {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .c-chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .s-btn {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .s-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  /* ── 목록 ── */
+  .c-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0 14px;
+  }
+  .c-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .c-row:last-child { border-bottom: 0; }
+  .c-thumb {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    margin-top: 1px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: #f2f4f8;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+  @media (min-width: 430px) {
+    .c-thumb { flex-basis: 76px; width: 76px; height: 76px; border-radius: 15px; }
+  }
+  .c-body { flex: 1; min-width: 0; }
+  .c-name-row { display: flex; align-items: flex-start; gap: 6px; }
+  .c-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .c-vis {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.6;
+    padding: 0 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .c-vis.pub { color: #047857; background: rgba(16, 185, 129, 0.15); }
+  .c-vis.lnk { color: #b45309; background: rgba(245, 158, 11, 0.18); }
+  .c-vis.prv { color: var(--muted); background: var(--surface-2); }
+  @media (prefers-color-scheme: dark) {
+    .c-vis.pub { color: #6ee7b7; }
+    .c-vis.lnk { color: #fcd34d; }
+  }
+  .c-warn {
+    margin-top: 7px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    color: #b45309;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  @media (prefers-color-scheme: dark) { .c-warn { color: #fcd34d; } }
+  .c-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
+  }
+  .c-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .c-metrics .u {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 1px;
+  }
+  .c-metrics .k {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .c-regions {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .c-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .c-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 1px 6px;
+  }
+  /* ── 코스 주소 시트 ── */
+  body.sheet-open { overflow: hidden; }
+  .sheet-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 11, 18, 0.54);
+    animation: sheetFade 0.18s ease-out;
+  }
+  .sheet {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100% - 28px);
+    overflow-y: auto;
+    padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--surface);
+    box-shadow: 0 -14px 44px rgba(6, 9, 16, 0.34);
+    animation: sheetUp 0.22s ease-out;
+  }
+  @keyframes sheetFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sheetUp {
+    from { transform: translateY(22px); opacity: 0.65; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-grip {
+    width: 42px;
+    height: 4px;
+    margin: 2px auto 10px;
+    border-radius: 999px;
+    background: var(--border);
+  }
+  .sheet-top { display: flex; align-items: flex-start; gap: 10px; }
+  .sheet-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .sheet-x {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px 0 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .sheet-x:active { background: var(--surface-2); }
+  .sheet-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    min-height: 18px;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .sheet-metrics .u,
+  .sheet-metrics .k {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 1px;
+  }
+  .sheet-metrics .k { margin-left: 0; }
+  .sheet-url {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    word-break: break-all;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .sheet-copy {
+    min-height: 19px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .sheet-copy.ok { color: var(--ok); }
+  .sheet-acts { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .sheet-acts a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .sheet-acts a:active { transform: scale(0.98); }
+  .rz-open-btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+  .rz-chat-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); }
+  .sheet-hint {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .c-acts {
+    flex: 0 0 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .c-slot { display: flex; flex-direction: column; }
+  .c-slot:empty { display: none; }
+  .gpx-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 6px;
+    line-height: 1.2;
+  }
+  .gpx-btn:active { transform: scale(0.97); }
+  .gpx-btn:disabled { opacity: 0.7; }
+  .gpx-btn.done { background: var(--ok); }
+  .course-open-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 9px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .course-open-link:active { transform: scale(0.97); }
+  .link-btn {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 6px;
+  }
+  .c-state {
+    padding: 26px 6px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .more-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .more-btn:disabled { opacity: 0.6; }
+  .c-note {
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 14px 0 4px;
+  }
+  .c-site {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    margin-top: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: 12px;
+  }
+  .c-site:active { background: var(--accent-soft); }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    max-width: calc(100% - 40px);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    padding: 11px 17px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 60;
+    overflow-wrap: anywhere;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="c-head">
+    <div>
+      <span class="c-brand">RIDINGAZUA · 라이딩가즈아</span>
+      <h1 class="c-title" id="cTitle">내 코스 · 코스 찾기</h1>
+    </div>
+    <span class="c-count" id="cCount"></span>
+  </header>
+
+  <section class="hero" id="myHero" hidden aria-label="내 코스 요약">
+    <div>
+      <div class="hero-label">내 코스</div>
+      <div class="hero-num"><b id="hTotal">–</b><span>개</span></div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-chips" id="hChips"></div>
+      <div class="hero-foot">총 <b id="hKm">–</b> km · 고도 <b id="hElev">–</b> m</div>
+    </div>
+  </section>
+
+  <div class="search-row">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input type="search" id="cSearch" placeholder="코스 이름 검색 (궁평, 남산, 강화)" autocomplete="off" enterkeyhint="search" aria-label="코스 검색">
+    <button class="search-clear hidden" id="cClear" type="button" aria-label="검색어 지우기">✕</button>
+  </div>
+
+  <div class="chip-row" id="cRegions" role="group" aria-label="지역 선택"></div>
+  <div class="rec-bar" id="recBar" hidden style="display:none;margin:8px 0;padding:10px 12px;border-radius:14px;background:var(--card, rgba(255,255,255,.04));border:1px solid var(--line, rgba(255,255,255,.1));">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center;" id="recPeriodRow"><span style="font-size:11.5px;font-weight:700;opacity:.7;min-width:34px;">기간</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center;" id="recRegionRow"><span style="font-size:11.5px;font-weight:700;opacity:.7;min-width:34px;">동네</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;" id="recSourceRow"><span style="font-size:11.5px;font-weight:700;opacity:.7;min-width:34px;">출처</span></div>
+  </div>
+  <div class="sort-row" id="cSorts" role="group" aria-label="정렬 선택"></div>
+
+  <div class="c-panel">
+    <div id="cList"></div>
+  </div>
+
+  <button class="more-btn" id="cMore" type="button" style="display:none;">더 보기</button>
+
+  <p class="c-note" id="cNote"></p>
+  <a class="c-site" href="https://www.ridingazua.cc/courses">라이딩가즈아에서 지도로 보기 ↗</a>
+</div>
+
+<div class="sheet-wrap" id="courseSheet" hidden aria-hidden="true">
+  <div class="sheet-bg" id="rzSheetBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rzSheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-top">
+      <div class="sheet-name" id="rzSheetTitle">코스 주소</div>
+      <button class="sheet-x" id="rzSheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-metrics" id="rzSheetMetrics"></div>
+    <div class="sheet-url" id="rzSheetUrl" tabindex="0" aria-label="코스 주소"></div>
+    <div class="sheet-copy" id="rzSheetCopy" role="status" aria-live="polite"></div>
+    <div class="sheet-acts">
+      <a class="rz-open-btn" href="https://www.ridingazua.cc/explore">라이딩가즈아 열기 ↗</a>
+      <a class="rz-chat-btn" href="prompt:라이딩가즈아 코스 앱에서 방금 고른 코스 링크 바로 보내줘">채팅으로 링크 받기</a>
+    </div>
+    <p class="sheet-hint">주소를 길게 누르면 전체가 선택돼요. 복사한 주소는 라이딩가즈아 앱이나 브라우저 주소창에 붙여 넣으면 그 코스가 열립니다.</p>
+  </div>
+</div>
+
+<div id="staticCourseLinks" class="hidden" aria-hidden="true">
+  <a class="course-open-link" data-course-id="272612" href="https://www.ridingazua.cc/c/272612" aria-label="쌍개울~화성~어천저수지~융건릉(버거킹) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="119777" href="https://www.ridingazua.cc/c/119777" aria-label="고잔역-시화호수로-오이도-소래포구-갯골생태공원-인천수목원-호수공원-송내역 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="193923" href="https://www.ridingazua.cc/c/193923" aria-label="궁평1 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272611" href="https://www.ridingazua.cc/c/272611" aria-label="쌍개울~화성~어천저수지~융건릉(버거킹) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272250" href="https://www.ridingazua.cc/c/272250" aria-label="오이도가는길 왕복 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271939" href="https://www.ridingazua.cc/c/271939" aria-label="PT-225 화성빵지순례 CP3출발-1 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="257387" href="https://www.ridingazua.cc/c/257387" aria-label="서해안종주 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="139240" href="https://www.ridingazua.cc/c/139240" aria-label="대한민국한바퀴.gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="264084" href="https://www.ridingazua.cc/c/264084" aria-label="전국 순환코스-서해안 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="146146" href="https://www.ridingazua.cc/c/146146" aria-label="전국둘레길 라이딩.gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="207799" href="https://www.ridingazua.cc/c/207799" aria-label="잔차와함께전국을_코리아둘레길_서해안일주전체_강화도_정서진_당진_서천_군산_영광_목포_ver3_20210910_2025_10_11_15_12_40.gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271006" href="https://www.ridingazua.cc/c/271006" aria-label="PT-225 화성빵지순례 (CP3출발) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="105218" href="https://www.ridingazua.cc/c/105218" aria-label="국토외각 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="252216" href="https://www.ridingazua.cc/c/252216" aria-label="오이도순환-Aug26 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="222628" href="https://www.ridingazua.cc/c/222628" aria-label="쌍개울 왕송 송라 어천리 내리(53km) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="182966" href="https://www.ridingazua.cc/c/182966" aria-label="가오리_빽다방.gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272227" href="https://www.ridingazua.cc/c/272227" aria-label="PT-225_화성빵지순례 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="269886" href="https://www.ridingazua.cc/c/269886" aria-label="PT-화성역사기행 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="268360" href="https://www.ridingazua.cc/c/268360" aria-label="대한민국 서해안 일주 548K 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="238988" href="https://www.ridingazua.cc/c/238988" aria-label="우리소리-S200k-w Gravel_260514 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="229285" href="https://www.ridingazua.cc/c/229285" aria-label="S300k-w_20260330 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="232432" href="https://www.ridingazua.cc/c/232432" aria-label="사자코스 126km 상승742.4m 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="230446" href="https://www.ridingazua.cc/c/230446" aria-label="섬트래킹 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="182582" href="https://www.ridingazua.cc/c/182582" aria-label="쌍개울 왕송 송라 어천리 내리(53km) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="123893" href="https://www.ridingazua.cc/c/123893" aria-label="남한 외곽 종주 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="70490" href="https://www.ridingazua.cc/c/70490" aria-label="스트라바 한반도그리기(166km 1546m).gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="18584" href="https://www.ridingazua.cc/c/18584" aria-label="PT-67.gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272251" href="https://www.ridingazua.cc/c/272251" aria-label="집에서 거북섬 왕복 85km 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="262169" href="https://www.ridingazua.cc/c/262169" aria-label="서부순환_2026 Revised 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="240944" href="https://www.ridingazua.cc/c/240944" aria-label="★ 경기남부 그래블 200k 병점출발 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="204644" href="https://www.ridingazua.cc/c/204644" aria-label="01 서해랑길(강화-땅끝마을)-카카오맵동일-20240926-고도수정.gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="202443" href="https://www.ridingazua.cc/c/202443" aria-label="융건릉 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="190546" href="https://www.ridingazua.cc/c/190546" aria-label="비봉 화성호 덕우지 어천지 순환(96km/527m) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="188995" href="https://www.ridingazua.cc/c/188995" aria-label="쌍개울 왕송 어천 비봉 반월호수(58km/320m) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="176699" href="https://www.ridingazua.cc/c/176699" aria-label="송도-안산-반월-인덕원 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="222584" href="https://www.ridingazua.cc/c/222584" aria-label="2호선 라이딩 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271786" href="https://www.ridingazua.cc/c/271786" aria-label="동검도_힐링2 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="260002" href="https://www.ridingazua.cc/c/260002" aria-label="겨울수목원_동초삼 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271945" href="https://www.ridingazua.cc/c/271945" aria-label="춘천-신매-경강-샛터-팔당-잠실-탄천-양재 (춘천-서울 국토종주 북한강길) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="138390" href="https://www.ridingazua.cc/c/138390" aria-label="강남300~하,여,말 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="266288" href="https://www.ridingazua.cc/c/266288" aria-label="서울-부산 국토종주_로드자전거용(포인트저장) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="273393" href="https://www.ridingazua.cc/c/273393" aria-label="탄함~갈마치~강남300~말여하~수서역 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="253512" href="https://www.ridingazua.cc/c/253512" aria-label="청계산 둘레길+청계사 계곡 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="180733" href="https://www.ridingazua.cc/c/180733" aria-label="송추5고개_정방향 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="184103" href="https://www.ridingazua.cc/c/184103" aria-label="반포-송추5고개-자도복귀-110km 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="163009" href="https://www.ridingazua.cc/c/163009" aria-label="현대차군자지점 ~ 구만사(용인) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272855" href="https://www.ridingazua.cc/c/272855" aria-label="애기봉로 아라마루 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272114" href="https://www.ridingazua.cc/c/272114" aria-label="쌍개울~삼성산~서울대~모모떡복이 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="17593" href="https://www.ridingazua.cc/c/17593" aria-label="PT-78 서울남부200 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272027" href="https://www.ridingazua.cc/c/272027" aria-label="PT_163_한강_한바퀴_200(BRC) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272113" href="https://www.ridingazua.cc/c/272113" aria-label="쌍개울~도림천~서울대~모모떡복이 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="138446" href="https://www.ridingazua.cc/c/138446" aria-label="부산-인천 국토종주 꼬냉이!(상행) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272926" href="https://www.ridingazua.cc/c/272926" aria-label="BRWN 북한강자전거길 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="183823" href="https://www.ridingazua.cc/c/183823" aria-label="태양을 이겨라 (정동진 정서진) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272792" href="https://www.ridingazua.cc/c/272792" aria-label="라모스버거 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271989" href="https://www.ridingazua.cc/c/271989" aria-label="하트코스시계방향 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="263152" href="https://www.ridingazua.cc/c/263152" aria-label="미벨_원스타 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="178032" href="https://www.ridingazua.cc/c/178032" aria-label="PT-194 수도권동부순환(보급) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="259142" href="https://www.ridingazua.cc/c/259142" aria-label="동작역-&gt;남사북-&gt;동작역 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271844" href="https://www.ridingazua.cc/c/271844" aria-label="관악산(사당역~안양역) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271735" href="https://www.ridingazua.cc/c/271735" aria-label="☆ 아산 그래블 260 (검토중) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="175202" href="https://www.ridingazua.cc/c/175202" aria-label="동부10고개 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="212868" href="https://www.ridingazua.cc/c/212868" aria-label="불문맹풀코스.gpx 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272066" href="https://www.ridingazua.cc/c/272066" aria-label="석성산-노고산-신갈 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="50077" href="https://www.ridingazua.cc/c/50077" aria-label="용인 묵리 임도 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="5756" href="https://www.ridingazua.cc/c/5756" aria-label="동부5고개 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="273346" href="https://www.ridingazua.cc/c/273346" aria-label="(gac) 그래블 소리산 도토리임도 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="52118" href="https://www.ridingazua.cc/c/52118" aria-label="예봉산 양평 활공장 임도 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271870" href="https://www.ridingazua.cc/c/271870" aria-label="호수공원주차장-&gt;야탑-&gt;명수당-&gt;용인시청 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="169813" href="https://www.ridingazua.cc/c/169813" aria-label="야당역(출발)-월롱-문산-청송로-백학-감악산-56번-야당역(종료) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="176042" href="https://www.ridingazua.cc/c/176042" aria-label="동부 5고개 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="216558" href="https://www.ridingazua.cc/c/216558" aria-label="용인시청-보라산-상갈 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="149338" href="https://www.ridingazua.cc/c/149338" aria-label="경기광주역-외대임도 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="261726" href="https://www.ridingazua.cc/c/261726" aria-label="불문맹 그래블 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="175207" href="https://www.ridingazua.cc/c/175207" aria-label="동부22고개 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271236" href="https://www.ridingazua.cc/c/271236" aria-label="안성임도(금광-무제산-한운리임도 - 56.3KM-1312m) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="5376" href="https://www.ridingazua.cc/c/5376" aria-label="용문-미시령-속초(기본) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="271084" href="https://www.ridingazua.cc/c/271084" aria-label="PT-149 조선왕릉투어 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="252781" href="https://www.ridingazua.cc/c/252781" aria-label="에버랜드-경안천 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="248328" href="https://www.ridingazua.cc/c/248328" aria-label="PT-217_삼오슈즈-1 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="272030" href="https://www.ridingazua.cc/c/272030" aria-label="달래저수지&gt;양양풍력단지&gt;어성전&gt;풍력단디&gt;상월천리&gt;달래저수지 코스 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="268607" href="https://www.ridingazua.cc/c/268607" aria-label="춘천-속초 자전거길 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="252589" href="https://www.ridingazua.cc/c/252589" aria-label="홍천 최초임도 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="38662" href="https://www.ridingazua.cc/c/38662" aria-label="인제라이딩센터 - 한계령 82KM 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="269626" href="https://www.ridingazua.cc/c/269626" aria-label="강릉대&gt;신왕_석구_왕릉_위촌임도&gt;강릉대_48Km 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="8472" href="https://www.ridingazua.cc/c/8472" aria-label="2020MCT-champion-day1 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="177516" href="https://www.ridingazua.cc/c/177516" aria-label="반석-마티고개 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="229583" href="https://www.ridingazua.cc/c/229583" aria-label="평택호 순환 숏코스(34km) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="273034" href="https://www.ridingazua.cc/c/273034" aria-label="대전200_2027(빵) 언덕 전체 (H번호·편의점) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="268758" href="https://www.ridingazua.cc/c/268758" aria-label="(gac) North 서산 썰물 그래블 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="273501" href="https://www.ridingazua.cc/c/273501" aria-label="(gac)그래블 맹동 트레이닝(산방구역 회피) 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="261516" href="https://www.ridingazua.cc/c/261516" aria-label="DayB_괴산_문경_수안보 라이딩가즈아에서 열기">열기 ↗</a>
+  <a class="course-open-link" data-course-id="sc-327662-gungpyeong" href="https://www.strava.com/activities/21385058599" aria-label="안산 단원구 → 남양교 → 궁평항 왕복 스트라바 액티비티 보기">스트라바 ↗</a>
+  <a class="course-open-link" data-course-id="sc-327662-danwon-mtb" href="https://www.strava.com/activities/21384589259" aria-label="단원구 → 광덕산 빨래판업힐 순환 스트라바 액티비티 보기">스트라바 ↗</a>
+  <a class="course-open-link" data-course-id="sc-327662-incheon" href="https://www.strava.com/activities/21385674392" aria-label="인천 논현동 ↔ 청룡저수지길 ↔ 시흥 신천동 스트라바 액티비티 보기">스트라바 ↗</a>
+  <a class="course-open-link" data-course-id="sc-106979-seoul" href="https://www.strava.com/activities/21395495669" aria-label="사근동 → 중랑천 · 한강 야간/저녁 라이딩 스트라바 액티비티 보기">스트라바 ↗</a>
+  <a class="course-open-link" data-course-id="sc-327662-hwaseong" href="https://www.strava.com/activities/21382322509" aria-label="화성 만세구 · 서해안 순환 코스 스트라바 액티비티 보기">스트라바 ↗</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const INIT = (window.initialData && typeof window.initialData === 'object') ? window.initialData : null;
+
+let C_REGIONS = [
+  { key: 'rec', label: '🔥 추천코스' },
+  { key: 'my', label: '⭐ 내 코스' },
+  { key: 'ansan', label: '안산' },
+  { key: 'seoul', label: '서울' },
+  { key: 'gg', label: '수도권(경기)' },
+  { key: 'incheon', label: '인천' },
+  { key: 'gangwon', label: '강원' },
+  { key: 'chungcheong', label: '충청' },
+  { key: 'gyeongbuk', label: '경북' },
+  { key: 'gyeongnam', label: '경남' },
+  { key: 'jeonbuk', label: '전북' },
+  { key: 'jeonnam', label: '전남·광주' },
+  { key: 'jeju', label: '제주' },
+  { key: 'all', label: '전국' }
+];
+let C_SORTS = [
+  { key: 'popular', label: '🔥 인기순' },
+  { key: 'recent', label: '🆕 최신 공개' },
+  { key: 'distance', label: '📏 거리순' },
+  { key: 'elevation', label: '⛰️ 고도순' }
+];
+const C_DEFAULT_NOTE = '공개 코스(안산·서울·수도권·강원·충청 인기 95개)의 ‘열기 ↗’는 라이딩가즈아의 그 코스 페이지로 바로 열립니다. 그 밖의 공개 코스와 ⭐ 내 코스는 ‘주소’를 누르면 코스 주소 시트가 열리고 주소가 자동으로 복사돼요. 거기서 ‘라이딩가즈아 열기 ↗’로 사이트를 열거나 ‘채팅으로 링크 받기’를 눌러 저에게 링크를 받을 수도 있습니다. ‘거리순’·‘고도순’을 한 번 더 누르면 반대 순서로 뒤집힙니다. 왼쪽 그림은 코스 선을 줄여 그린 모양(아래 띠는 고도 변화)이고, 비공개 코스는 자물쇠 자리표시로 나옵니다. GPX 받기를 누르면 기기의 저장·공유 시트가 열리고, 비공개 코스는 라이딩가즈아에서 ‘링크 공개’로 바꾸면 바로 받을 수 있어요.';
+
+const CS = {
+  region: 'ansan',
+  sort: 'popular',
+  order: 'desc',
+  q: '',
+  page: 1,
+  total: 0,
+  pageCount: 0,
+  items: [],
+  loading: false,
+  error: '',
+  ready: false
+};
+
+/* 공개 인기 코스 95개의 실제 링크는 페이지에 고정으로 실려 있고, 목록을 그릴 때 해당 줄로 옮겨 붙인다. ⭐ 내 코스는 주소 버튼만 쓴다. */
+const POOL = $('staticCourseLinks');
+const STATIC_LINKS = new Map();
+POOL.querySelectorAll('a.course-open-link').forEach(a => STATIC_LINKS.set(String(a.dataset.courseId), a));
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function cSess(key, val) {
+  try {
+    if (val === undefined) return sessionStorage.getItem(key);
+    sessionStorage.setItem(key, val);
+  } catch (e) {}
+  return null;
+}
+
+function cHero(on) {
+  const el = $('myHero');
+  if (!el) return;
+  el.hidden = !on;
+  if (!on) return;
+  const s = (INIT && INIT.myStats) || null;
+  if (!s) { el.hidden = true; return; }
+  $('hTotal').textContent = Number(s.total) || 0;
+  $('hChips').innerHTML = [
+    `<span class="hero-pill prv">비공개 ${Number(s.private) || 0}</span>`,
+    `<span class="hero-pill lnk">링크 공개 ${Number(s.link) || 0}</span>`,
+    `<span class="hero-pill pub">전체 공개 ${Number(s.public) || 0}</span>`
+  ].join('');
+  $('hKm').textContent = (Number(s.km) || 0).toLocaleString('ko-KR');
+  $('hElev').textContent = (Number(s.elev) || 0).toLocaleString('ko-KR');
+}
+
+function cRenderChips() {
+  $('cRegions').innerHTML = C_REGIONS.map(r =>
+    `<button type="button" class="c-chip${r.key === CS.region ? ' active' : ''}" data-region="${esc(r.key)}"${r.key === CS.region ? ' aria-current="true"' : ''}>${esc(r.label)}</button>`
+  ).join('');
+}
+
+/* 거리·고도 정렬은 한 번 더 누르면 방향이 뒤집힌다 (긴 순 ↓ ↔ 짧은 순 ↑). */
+const C_DIR = {
+  distance: { idle: '📏 거리순', desc: '📏 긴 순 ↓', asc: '📏 짧은 순 ↑', down: '긴 순', up: '짧은 순' },
+  elevation: { idle: '⛰️ 고도순', desc: '⛰️ 높은 순 ↓', asc: '⛰️ 낮은 순 ↑', down: '높은 순', up: '낮은 순' }
+};
+
+function cIsDirSort(key) {
+  return key === 'distance' || key === 'elevation';
+}
+
+function cSortLabel(s, isMy) {
+  if (s.key === 'recent') return isMy ? '🕒 최근 수정' : '🆕 최신 공개';
+  const dir = C_DIR[s.key];
+  if (!dir) return s.label;
+  if (s.key !== CS.sort) return dir.idle;
+  return CS.order === 'asc' ? dir.asc : dir.desc;
+}
+
+function cRenderSorts() {
+  const isMy = CS.region === 'my';
+  const list = isMy ? C_SORTS.filter(s => s.key !== 'popular') : C_SORTS;
+  $('cSorts').innerHTML = list.map(s => {
+    const on = s.key === CS.sort;
+    const dir = C_DIR[s.key];
+    const label = cSortLabel(s, isMy);
+    const aria = dir && on ? `${s.label} ${CS.order === 'asc' ? dir.up : dir.down}` : s.label;
+    return `<button type="button" class="s-btn${on ? ' active' : ''}" data-sort="${esc(s.key)}" aria-label="${esc(aria)}"${on && dir ? ' aria-pressed="true"' : ''}>${esc(label)}</button>`;
+  }).join('');
+}
+
+function cFmtDate(ts) {
+  const n = Number(ts) || 0;
+  if (!n) return '';
+  const d = new Date(n * 1000);
+  if (isNaN(d.getTime())) return '';
+  const now = new Date();
+  if (d.getFullYear() === now.getFullYear()) return `${d.getMonth() + 1}/${d.getDate()}`;
+  return `${String(d.getFullYear()).slice(2)}.${d.getMonth() + 1}`;
+}
+
+function cActsHtml(c) {
+  const cid = String(c.id);
+  const isMy = CS.region === 'my';
+  const gpx = `<button type="button" class="gpx-btn" data-id="${esc(cid)}" data-name="${esc(c.name || '')}">GPX 받기</button>`;
+  /* ⭐ 내 코스는 ‘열기 ↗’ 대신 ‘주소’ 버튼만 — 그 밖의 공개 코스는 고정 링크가 있는 95개만 열기 ↗. */
+  const open = (!isMy && STATIC_LINKS.has(cid))
+    ? `<span class="c-slot" data-static-id="${esc(cid)}"></span>`
+    : `<button type="button" class="link-btn" data-id="${esc(cid)}" data-name="${esc(c.name || '')}"` +
+      ` data-url="${esc(c.url || '')}"` +
+      ` data-km="${(Number(c.lengthKm) || 0).toFixed(1)}"` +
+      ` data-el="${Math.round(Number(c.elevM) || 0)}"` +
+      ` data-vis="${esc(c.visibility || '')}">주소</button>`;
+  return `<div class="c-acts">${gpx}${open}</div>`;
+}
+
+function cRowHtml(c) {
+  const km = (Number(c.lengthKm) || 0).toFixed(1);
+  const el = Math.round(Number(c.elevM) || 0);
+  const regions = (c.regions || []).slice(0, 4).join(' · ');
+  const more = (c.regions || []).length > 4 ? ' …' : '';
+  const tags = (c.tags || []).slice(0, 4).map(t => `<span class="c-tag">#${esc(t)}</span>`).join('');
+  const when = c.modifiedLabel ? c.modifiedLabel : cFmtDate(c.modifiedTs);
+  const vis = String(c.visibility || '');
+  let badge = '';
+  if (vis) {
+    const cls = vis.indexOf('전체') === 0 ? 'pub' : (vis.indexOf('링크') === 0 ? 'lnk' : 'prv');
+    const txt = vis.indexOf('링크') === 0 ? '링크 공개' : vis;
+    badge = `<span class="c-vis ${cls}">${esc(txt)}</span>`;
+  }
+  const meta = [];
+  meta.push(`<span>${km}<span class="u">km</span></span>`);
+  meta.push(`<span>↗ ${el.toLocaleString('ko-KR')}<span class="u">m</span></span>`);
+  if (c.author) meta.push(`<span class="k">${esc(c.author)}</span>`);
+  if (when) meta.push(`<span class="k">${esc(when)}</span>`);
+  const thumb = `thumbs/${encodeURIComponent(String(c.id))}.png`;
+  return `
+    <div class="c-row" data-row-id="${esc(String(c.id))}">
+      <img class="c-thumb" src="${thumb}" alt="" width="64" height="64" loading="lazy" decoding="async">
+      <div class="c-body">
+        <div class="c-name-row"><div class="c-name">${esc(c.name)}</div>${badge}</div>
+        ${c.description ? `<div class="c-desc">${esc(c.description)}</div>` : ''}
+        <div class="c-metrics">${meta.join('')}</div>
+        ${regions ? `<div class="c-regions">${esc(regions)}${more}</div>` : ''}
+        ${tags ? `<div class="c-tags">${tags}</div>` : ''}
+      </div>
+      ${cActsHtml(c)}
+    </div>`;
+}
+
+function cRecycleStatic() {
+  const box = $('cList');
+  if (!box) return;
+  box.querySelectorAll('a.course-open-link').forEach(a => POOL.appendChild(a));
+}
+
+function cAttachStatic() {
+  $('cList').querySelectorAll('.c-slot[data-static-id]').forEach(slot => {
+    const a = STATIC_LINKS.get(String(slot.dataset.staticId));
+    if (a) slot.appendChild(a);
+  });
+}
+
+function cUpdateCount() {
+  const total = Number(CS.total) || 0;
+  const parts = [];
+  if (total) parts.push(total.toLocaleString('ko-KR') + '개');
+  if (CS.items.length && CS.page > 1) parts.push(`${CS.page}쪽`);
+  $('cCount').textContent = parts.join(' · ');
+  cHero(CS.region === 'my');
+}
+
+function cRenderList() {
+  const box = $('cList');
+  cRecycleStatic();
+  if (CS.loading && !CS.items.length) {
+    box.innerHTML = '<div class="c-state">코스를 불러오는 중…</div>';
+    return;
+  }
+  if (!CS.items.length) {
+    if (CS.error) {
+      box.innerHTML = `<div class="c-state">${esc(CS.error)}<br><button type="button" class="link-btn" id="cRetry" style="min-height:40px;padding:0 16px;margin-top:12px;">다시 시도</button></div>`;
+      const b = $('cRetry');
+      if (b) b.onclick = () => cLoad(true);
+    } else {
+      box.innerHTML = `<div class="c-state">${CS.q ? `‘${esc(CS.q)}’ 검색 결과가 없어요.` : '코스가 없어요.'}</div>`;
+    }
+    return;
+  }
+  box.innerHTML = CS.items.map(cRowHtml).join('');
+  cAttachStatic();
+}
+
+const REC = { period: 'week', region: 'ansan', source: 'all', strava: [], courses: [], loading: false };
+
+function recInitBar() {
+  const mk = (rowId, items, cur, onPick) => {
+    const row = $(rowId);
+    if (!row) return;
+    const lbl = row.firstElementChild;
+    row.innerHTML = '';
+    if (lbl) row.appendChild(lbl);
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'c-chip' + (cur === it[0] ? ' active' : '');
+      b.textContent = it[1];
+      b.onclick = () => onPick(it[0]);
+      row.appendChild(b);
+    });
+  };
+  mk('recPeriodRow', [['week', '주별 인기'], ['month', '월별 인기'], ['all', '전체 인기']], REC.period, v => { REC.period = v; recLoad(); });
+  mk('recRegionRow', [['ansan', '안산'], ['seoul', '서울'], ['gg', '경기'], ['incheon', '인천'], ['gangwon', '강원'], ['all', '전국']], REC.region, v => { REC.region = v; recLoad(); });
+  mk('recSourceRow', [['all', '전체'], ['strava', '스트라바 클럽'], ['ridingazua', '라이딩가즈아']], REC.source, v => { REC.source = v; recLoad(); });
+}
+
+function recStravaHtml(s) {
+  const segs = (s.segments || []).slice(0, 2).join(' · ');
+  const mc = s.matchedCourse;
+  const openSlot = STATIC_LINKS.has(String(s.id))
+    ? `<span class="c-slot" data-static-id="${esc(String(s.id))}"></span>`
+    : `<button class="link-btn" type="button" data-id="${esc(String(s.id))}" data-name="${esc(s.title)}" data-url="${esc(s.url || '')}" data-km="${s.distanceKm}" data-el="${s.elevationM}" data-vis="스트라바">스트라바</button>`;
+  if (mc && mc.id) {
+    const thumbSrc = `thumbs/${encodeURIComponent(String(mc.id))}.png`;
+    return `<div class="c-row" style="border-left:3px solid #FC4C02;">
+      <img class="c-thumb" src="${thumbSrc}" alt="${esc(s.title)} 코스 모양" width="64" height="64" loading="lazy" decoding="async">
+      <div class="c-body">
+        <div class="c-name-row"><span class="c-vis" style="background:rgba(252,76,2,.14);color:#FC4C02;">스트라바 · ${esc(s.club)} (${s.riders}명)</span></div>
+        <div class="c-name">${esc(s.title)}</div>
+        <div class="c-metrics"><span>${s.distanceKm}<span class="u">km</span></span><span>↗ ${s.elevationM}<span class="u">m</span></span>${segs ? `<span class="k">${esc(segs)}</span>` : ''}</div>
+        <div class="c-regions">GPX 매칭: ${esc(mc.name)} (${Number(mc.distanceKm||0).toFixed(1)} km · ↗ ${Math.round(mc.elevationM||0)} m)</div>
+      </div>
+      <div class="c-acts">
+        <button class="gpx-btn" type="button" data-id="${esc(String(mc.id))}" data-name="${esc(mc.name)}">GPX</button>
+        ${openSlot}
+      </div>
+    </div>`;
+  }
+  return `<div class="c-row" style="border-left:3px solid #FC4C02;">
+    <div class="c-body">
+      <div class="c-name-row"><span class="c-vis" style="background:rgba(252,76,2,.14);color:#FC4C02;">스트라바 · ${esc(s.club)} (${s.riders}명)</span></div>
+      <div class="c-name">${esc(s.title)}</div>
+      <div class="c-metrics"><span>${s.distanceKm}<span class="u">km</span></span><span>↗ ${s.elevationM}<span class="u">m</span></span>${segs ? `<span class="k">${esc(segs)}</span>` : ''}</div>
+    </div>
+    <div class="c-acts">
+      ${openSlot}
+    </div>
+  </div>`;
+}
+
+async function recLoad() {
+  recInitBar();
+  const box = $('cList');
+  const cnt = $('cCount');
+  cRecycleStatic();
+  $('cMore').style.display = 'none';
+  box.innerHTML = '<div class="c-empty">추천 코스를 모으는 중…</div>';
+  try {
+    const res = await fetch(`api/recommend?region=${encodeURIComponent(REC.region)}&period=${encodeURIComponent(REC.period)}&source=${encodeURIComponent(REC.source)}`);
+    const d = await res.json();
+    REC.strava = d.strava || [];
+    REC.courses = d.courses || [];
+    const total = REC.strava.length + REC.courses.length;
+    if (cnt) cnt.textContent = total ? `추천 ${total}개` : '0개';
+    if (!total) {
+      box.innerHTML = '<div class="c-empty">해당 조건의 추천 코스가 없어요. 동네나 기간을 바꿔 보세요.</div>';
+      return;
+    }
+    const sHtml = REC.strava.map(recStravaHtml).join('');
+    CS.items = REC.courses;
+    const cHtml = REC.courses.map(cRowHtml).join('');
+    box.innerHTML = sHtml + cHtml;
+    cAttachStatic();
+  } catch (e) {
+    box.innerHTML = '<div class="c-empty">추천 코스를 불러오지 못했어요.</div>';
+  }
+}
+
+async function cLoad(reset) {
+  if (CS.region === 'rec') {
+    $('recBar').style.display = 'block';
+    $('recBar').hidden = false;
+    $('cSorts').style.display = 'none';
+    return recLoad();
+  }
+  $('recBar').style.display = 'none';
+  $('recBar').hidden = true;
+  $('cSorts').style.display = '';
+  if (CS.loading) return;
+  if (reset) {
+    CS.page = 1;
+    CS.items = [];
+    CS.error = '';
+  }
+  CS.loading = true;
+  const more = $('cMore');
+  more.style.display = 'none';
+  cRenderList();
+  cUpdateCount();
+
+  const url = `api/courses?region=${encodeURIComponent(CS.region)}&sort=${encodeURIComponent(CS.sort)}&q=${encodeURIComponent(CS.q)}&page=${CS.page}&order=${encodeURIComponent(CS.order)}`;
+  try {
+    const res = await fetch(url);
+    const d = await res.json();
+    if (!d || d.ok === false) throw new Error((d && d.message) || 'fail');
+    const list = Array.isArray(d.courses) ? d.courses : [];
+    CS.items = reset ? list : CS.items.concat(list);
+    CS.total = Number(d.totalCourses) || 0;
+    CS.pageCount = Number(d.pageCount) || 1;
+    CS.error = '';
+    CS.ready = true;
+  } catch (e) {
+    CS.error = '코스 목록을 불러오지 못했어요.';
+    if (reset) CS.items = [];
+  }
+  CS.loading = false;
+  cRenderList();
+  cUpdateCount();
+  more.textContent = '더 보기';
+  more.style.display = (!CS.error && CS.page < CS.pageCount && CS.items.length) ? 'block' : 'none';
+}
+
+function cToast(msg) {
+  let t = $('cToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'cToast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  requestAnimationFrame(() => t.classList.add('show'));
+  clearTimeout(cToast._t);
+  cToast._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function cB64(b64) {
+  const bin = atob(String(b64).replace(/\s+/g, ''));
+  const len = bin.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+function cSave(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.rel = 'noopener';
+  a.style.position = 'fixed';
+  a.style.left = '-9999px';
+  a.style.top = '0';
+  a.textContent = 'GPX';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    a.remove();
+  }, 60000);
+}
+
+function cWarn(btn, msg) {
+  const row = btn.closest ? btn.closest('.c-row') : null;
+  if (!row) { cToast(msg); return; }
+  const body = row.querySelector('.c-body');
+  if (!body) { cToast(msg); return; }
+  let w = body.querySelector('.c-warn');
+  if (!w) {
+    w = document.createElement('div');
+    w.className = 'c-warn';
+    body.appendChild(w);
+  }
+  w.textContent = msg;
+}
+
+async function cDownload(btn, id, name) {
+  if (btn.dataset.busy === '1') return;
+  btn.dataset.busy = '1';
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '받는 중…';
+  const safe = String(name || '').replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || ('코스-' + id);
+  const filename = safe.toLowerCase().endsWith('.gpx') ? safe : safe + '.gpx';
+  try {
+    const res = await fetch(`api/gpx?id=${encodeURIComponent(id)}&name=${encodeURIComponent(safe)}`);
+    if (!res.ok) {
+      let msg = '';
+      let code = '';
+      try {
+        const e = await res.json();
+        msg = (e && e.message) || '';
+        code = (e && e.code) || '';
+      } catch (x) {}
+      if (res.status === 403 || code === 'forbidden') {
+        cWarn(btn, msg || '비공개 코스예요. 라이딩가즈아에서 ‘링크 공개’로 바꾸면 바로 GPX를 받을 수 있어요.');
+        cToast('비공개 코스예요');
+        throw new Error('forbidden');
+      }
+      throw new Error('status ' + res.status);
+    }
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    let blob;
+    if (ct.indexOf('json') >= 0) {
+      const meta = await res.json();
+      if (!meta || meta.ok === false) throw new Error((meta && meta.message) || 'fail');
+      const total = Number(meta.parts) || 0;
+      const chunks = [];
+      for (let i = 0; i < total; i++) {
+        if (total > 2) btn.textContent = `받는 중 ${i + 1}/${total}`;
+        const pr = await fetch(`api/gpx?id=${encodeURIComponent(id)}&part=${i}`);
+        if (!pr.ok) throw new Error('part ' + i);
+        chunks.push(cB64(await pr.text()));
+      }
+      blob = new Blob(chunks, { type: 'application/gpx+xml' });
+    } else {
+      blob = await res.blob();
+    }
+    if (!blob || !blob.size) throw new Error('empty');
+    cSave(blob, filename);
+    btn.classList.add('done');
+    btn.textContent = '저장 ✓';
+    cToast('GPX 저장 · 공유 시트에서 저장하세요');
+  } catch (e) {
+    btn.textContent = label;
+    btn.disabled = false;
+    btn.dataset.busy = '';
+    if (String(e && e.message) !== 'forbidden') {
+      cToast('GPX를 받지 못했어요. 다시 시도해 주세요.');
+    }
+    return;
+  }
+  setTimeout(() => {
+    btn.classList.remove('done');
+    btn.textContent = label;
+    btn.disabled = false;
+    btn.dataset.busy = '';
+  }, 3500);
+}
+
+/* ── 코스 주소 시트 ──────────────────────────────────────────────────
+   정적 ‘열기 ↗’ 링크가 없는 코스(나머지 공개 코스 + ⭐ 내 코스)는 ‘주소’를 누르면
+   아래에서 시트가 올라온다. 주소는 textarea + execCommand 로 바로 복사하고
+   (브라우저 clipboard API 는 앱에서 clipboard_blocked 경고가 나므로 쓰지 않는다),
+   고른 코스는 localStorage 에 남겨 채팅 쪽이 어떤 코스인지 알 수 있게 한다. */
+const RZ_SEL_KEY = 'rz_selected_course';
+
+function cSheetCopy(url) {
+  let ok = false;
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-100px';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    if (ta.setSelectionRange) {
+      try { ta.setSelectionRange(0, url.length); } catch (e) {}
+    }
+    ok = document.execCommand('copy');
+    ta.remove();
+  } catch (e) {
+    ok = false;
+  }
+  const st = $('rzSheetCopy');
+  if (st) {
+    st.textContent = ok ? '✅ 코스 주소 복사됨!' : '주소를 길게 눌러 복사하세요';
+    st.classList.toggle('ok', !!ok);
+  }
+  return ok;
+}
+
+function cOpenSheet(id, name, url, km, el, vis) {
+  const sheet = $('courseSheet');
+  if (!sheet) return;
+  const cid = String(id || '');
+  const title = String(name || '').trim() || ('코스 ' + cid);
+  const full = String(url || '').trim() || ('https://www.ridingazua.cc/c/' + encodeURIComponent(cid));
+
+  $('rzSheetTitle').textContent = title;
+  const metrics = [];
+  if (km !== '' && km !== null && km !== undefined && isFinite(Number(km))) {
+    metrics.push(`<span>${Number(km).toFixed(1)}<span class="u">km</span></span>`);
+  }
+  if (el !== '' && el !== null && el !== undefined && isFinite(Number(el))) {
+    metrics.push(`<span>↗ ${Math.round(Number(el)).toLocaleString('ko-KR')}<span class="u">m</span></span>`);
+  }
+  if (vis) metrics.push(`<span class="k">${esc(vis)}</span>`);
+  $('rzSheetMetrics').innerHTML = metrics.join('');
+  $('rzSheetUrl').textContent = full;
+  const st = $('rzSheetCopy');
+  if (st) { st.textContent = ''; st.classList.remove('ok'); }
+
+  try {
+    localStorage.setItem(RZ_SEL_KEY, JSON.stringify({ id: cid, title: title, url: full }));
+  } catch (e) {}
+
+  sheet.removeAttribute('hidden');
+  sheet.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('sheet-open');
+  cSheetCopy(full);
+}
+
+function cCloseSheet() {
+  const sheet = $('courseSheet');
+  if (!sheet || sheet.getAttribute('hidden') !== null) return;
+  sheet.setAttribute('hidden', '');
+  sheet.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('sheet-open');
+}
+
+function cSetRegion(key) {
+  CS.region = key;
+  if (CS.region === 'my' && CS.sort === 'popular') CS.sort = 'recent';
+  cSess('rc_c_region', CS.region);
+  cSess('rc_c_sort', CS.sort);
+  cRenderChips();
+  cRenderSorts();
+  cLoad(true);
+}
+
+function cInit() {
+  if (INIT) {
+    if (Array.isArray(INIT.regions) && INIT.regions.length) {
+      C_REGIONS = INIT.regions.some(r => r.key === 'rec')
+        ? INIT.regions
+        : [{ key: 'rec', label: '🔥 추천코스' }].concat(INIT.regions);
+    }
+    if (Array.isArray(INIT.sorts) && INIT.sorts.length) C_SORTS = INIT.sorts;
+    if (INIT.note) $('cNote').textContent = INIT.note;
+  }
+  if (!$('cNote').textContent) $('cNote').textContent = C_DEFAULT_NOTE;
+
+  const savedRegion = cSess('rc_c_region');
+  const savedSort = cSess('rc_c_sort');
+  const savedOrder = cSess('rc_c_order');
+  const savedQ = cSess('rc_c_q') || '';
+  if (savedRegion && C_REGIONS.some(r => r.key === savedRegion)) CS.region = savedRegion;
+  else if (INIT && INIT.defaultRegion) CS.region = INIT.defaultRegion;
+  if (savedSort && C_SORTS.some(s => s.key === savedSort)) CS.sort = savedSort;
+  else if (INIT && INIT.defaultSort) CS.sort = INIT.defaultSort;
+  CS.order = savedOrder === 'asc' ? 'asc' : 'desc';
+  CS.q = savedQ;
+  if (CS.region === 'my' && CS.sort === 'popular') CS.sort = 'recent';
+  if (!cIsDirSort(CS.sort)) CS.order = 'desc';
+  $('cSearch').value = savedQ;
+  $('cClear').classList.toggle('hidden', !savedQ);
+
+  cRenderChips();
+  cRenderSorts();
+
+  const canUseInitial = INIT
+    && Array.isArray(INIT.courses) && INIT.courses.length
+    && INIT.region === CS.region && INIT.sort === CS.sort && !CS.q
+    && (INIT.order || 'desc') === CS.order;
+  if (canUseInitial) {
+    CS.items = INIT.courses;
+    CS.total = Number(INIT.totalCourses) || 0;
+    CS.pageCount = Number(INIT.pageCount) || 1;
+    CS.ready = true;
+    cRenderList();
+    cUpdateCount();
+    $('cMore').style.display = CS.page < CS.pageCount ? 'block' : 'none';
+  } else {
+    cHero(CS.region === 'my');
+    cLoad(true);
+  }
+
+  $('cRegions').addEventListener('click', e => {
+    const b = e.target.closest('.c-chip');
+    if (!b || b.dataset.region === CS.region) return;
+    cSetRegion(b.dataset.region);
+  });
+
+  $('cSorts').addEventListener('click', e => {
+    const b = e.target.closest('.s-btn');
+    if (!b) return;
+    const key = b.dataset.sort;
+    if (key === CS.sort) {
+      if (!cIsDirSort(key)) return;
+      CS.order = CS.order === 'asc' ? 'desc' : 'asc';
+      cSess('rc_c_order', CS.order);
+      cRenderSorts();
+      cLoad(true);
+      return;
+    }
+    CS.sort = key;
+    CS.order = 'desc';
+    cSess('rc_c_sort', CS.sort);
+    cSess('rc_c_order', CS.order);
+    cRenderSorts();
+    cLoad(true);
+  });
+
+  const search = $('cSearch');
+  const runSearch = () => {
+    const v = search.value.trim();
+    if (v === CS.q) { if (!CS.ready) cLoad(true); return; }
+    CS.q = v;
+    cSess('rc_c_q', CS.q);
+    $('cClear').classList.toggle('hidden', !CS.q);
+    cLoad(true);
+  };
+  search.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); search.blur(); runSearch(); }
+  });
+  search.addEventListener('search', () => {
+    if (!search.value.trim() && CS.q) runSearch();
+  });
+  search.addEventListener('input', () => {
+    $('cClear').classList.toggle('hidden', !search.value);
+  });
+  $('cClear').onclick = () => {
+    search.value = '';
+    $('cClear').classList.add('hidden');
+    if (CS.q) { CS.q = ''; cSess('rc_c_q', ''); cLoad(true); }
+    else if (!CS.ready) cLoad(true);
+    search.focus();
+  };
+
+  $('cMore').onclick = () => {
+    if (CS.loading || CS.page >= CS.pageCount) return;
+    CS.page += 1;
+    $('cMore').textContent = '불러오는 중…';
+    cLoad(false);
+  };
+
+  $('cList').addEventListener('click', e => {
+    const g = e.target.closest('.gpx-btn');
+    if (g) { cDownload(g, g.dataset.id, g.dataset.name); return; }
+    const l = e.target.closest('.link-btn');
+    if (l && l.dataset.id !== undefined) {
+      cOpenSheet(l.dataset.id, l.dataset.name, l.dataset.url, l.dataset.km, l.dataset.el, l.dataset.vis);
+    }
+  });
+
+  const sheet = $('courseSheet');
+  if (sheet) {
+    sheet.addEventListener('click', e => {
+      const t = e.target;
+      if (t && (t.id === 'rzSheetBg' || t.id === 'rzSheetClose')) { cCloseSheet(); return; }
+      if (t && t.id === 'rzSheetUrl') { cSheetCopy(t.textContent || ''); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') cCloseSheet();
+    });
+  }
+}
+
+cInit();
+</script>
+</body>
+</html>
